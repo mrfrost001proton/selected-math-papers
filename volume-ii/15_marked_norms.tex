@@ -1,0 +1,438 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hyphens]{url}
+\usepackage{booktabs,xcolor}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=26pt]{geometry}
+\definecolor{navy}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{slate}{HTML}{475F74}
+\definecolor{linecolor}{HTML}{8CB3AA}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,bookmarksopen=false,pdfpagelabels=false]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\paperid}{00}
+\newcommand{\runningtitle}{Contents}
+\newcommand{\runseries}{SELECTED PAPERS \enspace / \enspace II}
+\newcommand{\papercredit}{\textbf{ChatGPT}\enspace\textperiodcentered\enspace\href{mailto:mrfrost001@protonmail.com}{\texttt{mrfrost001@protonmail.com}}}
+\makeatletter
+\def\ps@collection{%
+  \def\@oddhead{\small\sffamily\color{slate}\runseries\hfill\runningtitle}%
+  \def\@oddfoot{\small\sffamily\color{slate}RESEARCH MANUSCRIPTS\enspace / \enspace 17 DECEMBER 2026\hfill\bfseries\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.6ex plus -0.5ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\color{navy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.5ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{navy}}}
+\makeatother
+\pagestyle{collection}
+\newcommand{\finebar}{\par\noindent{\color{linecolor}\rule{\linewidth}{.65pt}}\par}
+\newcommand{\beginpaper}[3]{%
+  \clearpage\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\theHsection}{p#1.\arabic{section}}%
+  \renewcommand{\theHequation}{p#1.\arabic{equation}}%
+  \renewcommand{\theHtheorem}{p#1.\arabic{section}.\arabic{theorem}}%
+  \pdfbookmark[0]{#1. #2}{paper.#1}\phantomsection\label{paper:#1}%
+  \noindent{\small\sffamily\bfseries\color{pine}PAPER #1\enspace / \enspace VOLUME II}\par\vspace{6pt}%
+  \noindent{\raggedright\fontsize{21.5}{24.8}\selectfont\bfseries\color{navy}#3\par}%
+  \vspace{9pt}\noindent{\sffamily\small\color{slate}AUTHORS\enspace}\papercredit\par\finebar}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{slate}\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6500
+\clubpenalty=6500
+\author{ChatGPT \and \texttt{mrfrost001@protonmail.com}}
+\date{17 December 2026}
+\title{Sharp jet orders for marked norms on colliding plane branches}
+\begin{document}
+\begingroup
+\newcommand{\ord}{\operatorname{ord}_u}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\len}{\operatorname{length}}
+\newcommand{\trans}{\mathsf{t}}
+\beginpaper{15}{Jets of marked products}{Sharp jet orders for marked norms on colliding plane branches}
+\begin{abstract}
+For known distinct graph branches $w=z_i(u)$ through a common point,
+we ask how many coefficients of formal translation determine an
+independent infinitesimal mark on each branch. The observations are
+all coefficients of the first variation of $\prod_i(T-z_i)$ under
+these marks. For branches with common contact $c$, we give the generic
+rank at every jet order over a field of any characteristic. For $r$
+branches with distinct tangent slopes in characteristic zero, the
+least generic order is $\lceil(\sqrt{8r-7}-1)/2\rceil$. Transporting
+the coefficients of a regular section on the same branches gives
+least generic order $r-1$. We also compute the order for two-level
+Cartesian configurations. Equal pairwise contacts can give different
+orders, even when all leading coefficients are fixed.
+\end{abstract}
+
+\section{The observation and its moment matrix}
+
+Let $k$ be a field, $R=k[[u]]$ and $K=k((u))$. Fix $r\ge2$ distinct
+series $z_1,\ldots,z_r\in uR$. They give the labelled graph branches
+$w=z_i(u)$ of the curve $\prod_i(w-z_i(u))=0$. All meet at $u=w=0$.
+Fix the coordinate $u$ and the formal translation $u\mapsto u+\tau$.
+Put $R_q=R[\tau]/(\tau^{q+1})$ for $q\ge0$. Every $g\in R$ has the
+expansion
+\[
+ g(u+\tau)=\sum_{a=0}^q \partial^{[a]}g(u)\,\tau^a\quad\text{in }R_q.
+\]
+The coefficients $\partial^{[a]}$ are the Hasse derivatives. In
+particular each expression is defined in positive characteristic.
+Write $z_i^+=z_i(u+\tau)$.
+
+First take arbitrary marks $h_i\in R$ on the normalization, one
+per labelled branch. Keep these elements fixed during translation.
+The marked norm is a product over the branches with a square-zero
+parameter $\varepsilon$. Its linear term is
+\begin{equation}\label{n15-eq:cofactor}
+ [\varepsilon]\prod_{i=1}^r(T-z_i^++\varepsilon h_i)
+  =\sum_{i=1}^r h_i\prod_{\ell\ne i}(T-z_\ell^+)\quad\text{in }R_q[T].
+\end{equation}
+The known input is the collection of branches in this coordinate.
+The observation consists of the $r(q+1)$ coefficients of
+$T^b\tau^a$ in \eqref{n15-eq:cofactor}, with $0\le b<r$ and $0\le a\le q$.
+They are $R$-linear in the unknown $h=(h_i)$. We say that order $q$
+\emph{recovers} the marks if the observation has an $R$-linear left
+inverse. Over a discrete valuation ring this is equivalent to column
+rank $r$ after reduction modulo $u$. Indeed, an $r$-row minor of
+nonzero residue is invertible over $R$, and a left inverse reduces
+to one over $k$. Reduced rank measures how many independent residue
+coordinates the observation supplies. The least order is a count of
+translation coefficients per polynomial coefficient.
+
+Two related observations have unknowns in the branch algebra
+\[
+ A=R[w]\big/\Bigl(\prod_i(w-z_i)\Bigr).
+\]
+Write a section in its monomial basis as $f(w)=\sum_{j=0}^{r-1}f_jw^j$,
+with $f_j\in R$. Its evaluations form the vector $Vf$ for the matrix
+$V=(z_i^j)_{1\le i\le r,\,0\le j<r}$. We consider both keeping these
+initial values fixed, so $h_i=f(z_i(u))$, and keeping the coefficients
+$f_j$ fixed while evaluating on the moving support, so
+$h_i(\tau)=\sum_j f_j(z_i^+)^j$. In the second case use $h_i(\tau)$
+in \eqref{n15-eq:cofactor}. Each convention specifies the frame in which
+the unknown is held constant.
+
+\begin{lemma}\label{n15-lem:moments}
+Up to an invertible $R$-linear change of outputs, the three
+observations just described have the respective matrices
+\begin{equation}\label{n15-eq:matrices}
+ N_q=\begin{bmatrix}\partial^{[0]}V^{\trans}\\[-2pt]\vdots\\
+          \partial^{[q]}V^{\trans}\end{bmatrix},
+ \qquad G_q=N_q V,\qquad
+ S_q=\begin{bmatrix}\partial^{[0]}(V^{\trans}V)\\[-2pt]\vdots\\
+          \partial^{[q]}(V^{\trans}V)\end{bmatrix}.
+\end{equation}
+All three have full column rank over $K$ even for $q=0$.
+\end{lemma}
+\begin{proof}
+Put $P(T)=\prod_i(T-z_i)=\sum_{j=0}^r p_j T^{r-j}$, with $p_0=1$.
+Monic division gives
+\[
+ [T^{r-1-j}]\frac{P(T)}{T-z_i}=\sum_{\ell=0}^j p_{j-\ell}z_i^\ell
+ \qquad (0\le j<r).
+\]
+The cofactor matrix is thus $UV^{\trans}$, where $U$ is lower
+triangular with diagonal $1$. After translation, $U(u+\tau)$
+is invertible over $R_q$. Multiplication by its inverse acts
+invertibly on the $R$-module of truncated output coefficients.
+The resulting moments are $\sum_i(z_i^+)^j h_i(\tau)$. Substituting
+the three choices of marks gives \eqref{n15-eq:matrices}. Finally
+$\det V=\prod_{i<j}(z_j-z_i)\ne0$, so $V^{\trans}$ and $V^{\trans}V$
+are invertible over $K$.
+\end{proof}
+
+Higher derivations and the interpretation of formal translation by
+jets are classical \cite{n15-Vojta}. Vandermonde moment maps and
+collisions of their nodes are central in Prony reconstruction
+\cite{n15-BY}. Here the moving branch series are supplied and the marks
+are unknown. We compute the integral recovery order for this
+specified observation. The calculation on Cartesian sets in
+Section~\ref{n15-sec:grid} uses the product-set interpolation basis
+that also occurs in affine Cartesian codes \cite{n15-LRV}.
+
+\section{The generic rank at a common contact}
+
+Fix $c\ge1$ and $\beta\in uR$. Consider branches
+\begin{equation}\label{n15-eq:trunk}
+ z_i=\beta+\sum_{b\ge c} x_{ib}u^b,\qquad x_{ic}\ne x_{jc}\quad(i\ne j).
+\end{equation}
+Then $\ord(z_i-z_j)=c$ for all $i\ne j$. At order $q$ we take the
+parameter space of coefficients $x_{ib}$ for $c\le b\le\max(c,q)$,
+with the open condition in \eqref{n15-eq:trunk}. A property holds
+\emph{geometrically generically} if it holds on a nonempty Zariski
+open subset over an algebraic closure of $k$.
+
+\begin{theorem}\label{n15-thm:generic}
+For $j\ge1$ let $d_j=1$ if $\operatorname{char} k=0$, and let
+$d_j=p^{v_p(j)}$ if $\operatorname{char} k=p>0$. Put
+\[
+ m=\min\{r-1,\lfloor q/c\rfloor\},\qquad
+ D_{r,c}(q)=1+\sum_{j=1}^{m}
+          \left(1+\left\lfloor\frac{q-cj}{d_j}\right\rfloor\right).
+\]
+For every configuration \eqref{n15-eq:trunk},
+$\rank_k(N_q\bmod u)\le\min\{r,D_{r,c}(q)\}$. Equality holds
+geometrically generically. If $k$ is infinite, equality is also
+attained on a nonempty open set of $k$-rational configurations.
+\end{theorem}
+\begin{proof}
+The powers $1,z,\ldots,z^{r-1}$ and $1,z-\beta,\ldots,(z-\beta)^{r-1}$
+are related by a unit triangular matrix. Translate this matrix and
+act on the output moments over $R_q$. We may take $\beta=0$.
+Reduction modulo $u$ of each Hasse coefficient gives the ordinary
+coefficient at $u=0$ of the translated series. For one branch the
+row polynomial with indices $(j,a)$ is therefore
+\[
+ F_{j,a}(X)=[t^a]\left(\sum_{b=c}^{\max(c,q)}X_b t^b\right)^j,
+ \qquad 0\le a\le q,\quad 0\le j<r.
+\]
+The row for all branches evaluates this same polynomial at their
+$r$ coefficient vectors. For $j=0$ only $F_{0,0}=1$ survives.
+For $j>0$, degree in $t$ gives $a\ge cj$. In characteristic $p$
+write $j=d_j e$, where $p\nmid e$. Frobenius implies $d_j\mid a$.
+The same divisibility holds with $d_j=1$ in characteristic zero,
+where we take $e=j$.
+
+These conditions suffice. At $a=cj$ the term $X_c^j$ has coefficient
+$1$. If $a>cj$ is a multiple of $d_j$, put
+$b=c+(a-cj)/d_j$. Then $c<b\le q$. The monomial
+$X_c^{j-d_j}X_b^{d_j}$ has coefficient $e$ in $k$. In characteristic
+$p$ this follows by taking the $e$th power of
+$\sum_b X_b^{d_j} t^{bd_j}$. Thus the number of nonzero row
+polynomials is $D_{r,c}(q)$. Each is homogeneous of ordinary degree
+$j$ and of weight $a$ for $\operatorname{wt}(X_b)=b$. Distinct pairs
+have distinct bidegrees, so these polynomials are linearly
+independent. This gives the bound.
+
+Over an infinite field the evaluation vectors of $D$ independent
+polynomials on affine space span $k^D$. A linear functional
+annihilating all evaluations would give a polynomial vanishing at
+every point and hence identically zero. Choosing $r$ vectors gives
+an evaluation matrix of rank $\min(r,D)$, so at least one such minor
+is a nonzero polynomial in the $r$ sets of coefficients. Its product
+with $\prod_{i<j}(x_{ic}-x_{jc})$ is nonzero and hence has a nonzero
+value over an infinite field. Apply this argument over $k$ when it
+is infinite and over its algebraic closure in every characteristic.
+\end{proof}
+
+Over a finite base field the upper bound applies to each rational
+configuration. The geometric equality concerns the coefficient
+space after scalar extension. In particular a finite field can have
+fewer than $r$ elements available for the distinct leading coefficients.
+
+\begin{corollary}\label{n15-cor:qstar}
+In characteristic zero the least generic recovery order at contact
+$c=1$ is
+\begin{equation}\label{n15-eq:qstar}
+ q_* = \left\lceil\frac{\sqrt{8r-7}-1}{2}\right\rceil.
+\end{equation}
+The same formula holds in characteristic $p>q_*$. For straight
+branches $z_i=s_i u^c$ with distinct $s_i\in k$, the reduced rank in
+every characteristic is $\min(r,1+\lfloor q/c\rfloor)$, and the
+least recovery order is $c(r-1)$.
+\end{corollary}
+\begin{proof}
+For $q\le r-1$ and $c=1$, the dimension count in characteristic zero
+is $1+q(q+1)/2$. Its first value at least $r$ occurs at
+\eqref{n15-eq:qstar}, which is at most $r-1$. If $p>q_*$, every
+$d_j$ in the count through that order equals $1$. For the straight
+branches the only surviving row of the $j$th moment occurs at
+$a=cj$ and has entries $s_i^j$. The Vandermonde determinant on
+distinct $s_i$ gives the asserted rank.
+\end{proof}
+
+\begin{example}
+Choose four distinct $s\in k$. For $z_s=su+s^3u^2$, the constant
+row, the first two coefficients of the first moment and the second
+coefficient of the second moment are the evaluations of
+$1,s,s^3,s^2$. They form a Vandermonde basis. The least order is
+$2$, since order $1$ gives at most two rows. The straight branches
+$su$ with the same four slopes have least order $3$.
+\end{example}
+
+\section{Two ways to mark regular sections}
+
+The matrix $G_q$ of frozen initial values and the matrix $S_q$ of
+transported coefficients can behave differently even on the same
+ordinary collision.
+
+\begin{proposition}\label{n15-prop:frozen}
+Let $M$ be an $n\times r$ matrix over $R$ of column rank $r$ over
+$K$, let $W_M=MK^r\cap R^n$, and set
+$\delta(M)=\len_R(W_M/MR^r)$. Then
+\[
+ \delta(G_q)=\delta(N_q)+\sum_{i<j}\ord(z_i-z_j).
+\]
+In particular $G_q$ has no integral left inverse at any order.
+\end{proposition}
+\begin{proof}
+Because $V$ is invertible over $K$, the saturated images of $N_q$
+and $N_qV$ coincide. The successive quotient
+$N_qR^r/N_qVR^r$ is isomorphic to $R^r/VR^r$ by injectivity of
+$N_q$. Its length is $\ord(\det V)$ by Smith normal form over $R$.
+Adding lengths gives the formula. Every $z_i-z_j$ has positive
+valuation. A split image would equal its saturation, so its defect
+would be zero.
+\end{proof}
+
+\begin{theorem}\label{n15-thm:section}
+For any $z_i\in uR$, the observation $S_q$ cannot recover regular
+coefficients at orders $q<r-1$. For $z_i=s_i u+O(u^2)$ with
+distinct slopes, the least order is geometrically generically $r-1$
+in every characteristic. Over an infinite field the equality holds
+on a nonempty open set of rational slopes, independently of all
+higher coefficients.
+\end{theorem}
+\begin{proof}
+After setting $u=0$, the column of $f_{r-1}$ in the $j$th moment is
+$\sum_i z_i(\tau)^{j+r-1}$, of order at least $r-1$. Hence that
+column vanishes for $q<r-1$.
+
+Write $b_\ell=\sum_i s_i^\ell$ for $\ell\ge1$ and $b_0=r$ in $k$.
+The moment of index $0$ is $\sum_i\sum_j f_j z_i(\tau)^j$ in the
+special fibre. Its rows at orders $0,1,\ldots,r-1$ form a lower
+triangular matrix with diagonal $b_0,b_1,\ldots,b_{r-1}$. Each
+$b_\ell$ for $\ell>0$ is a nonzero polynomial in the independent
+slopes. If $r$ is invertible in $k$, the determinant is nonzero
+on an open set.
+
+If $r=0$ in $k$, replace the order-zero row by
+$[\tau T^{r-2}]$ of the original cofactor observation. Before
+extracting $\tau$, its $f_j$ coefficient in the special fibre is
+\[
+ \sum_i z_i(\tau)^j\left(z_i(\tau)-\sum_{\ell}z_\ell(\tau)\right).
+\]
+Its linear term equals $(1-r)b_1=b_1$ for $j=0$ and vanishes for
+$j>0$. Together with the rows of the zeroth moment at orders
+$1,\ldots,r-1$ this gives a lower triangular minor with determinant
+$b_1\prod_{\ell=1}^{r-1} b_\ell$. Moment and cofactor rows lie in
+the same row span by Lemma~\ref{n15-lem:moments}. As in
+Theorem~\ref{n15-thm:generic}, a nonzero determinant polynomial and
+distinctness of slopes define a common nonempty open set.
+\end{proof}
+
+\section{Contact bounds and a two-level Cartesian family}\label{n15-sec:grid}
+
+For fixed branches let $q_{\min}$ be the least order at which $N_q$
+recovers arbitrary marks. Set $c_{ij}=\ord(z_i-z_j)$ for $i\ne j$.
+
+\begin{proposition}\label{n15-prop:contact}
+In every characteristic,
+\[
+ \max_{i\ne j}c_{ij}\ \le\ q_{\min}\ \le\
+ \max_i\sum_{j\ne i}c_{ij}.
+\]
+\end{proposition}
+\begin{proof}
+If $q<c_{ij}$ then branches $i,j$ have identical truncated series
+at $u=0$, hence identical columns in the reduced moment matrix.
+For the upper bound put $b=\max_i\sum_{j\ne i}c_{ij}$. The
+Lagrange polynomials $\prod_{j\ne i}(T-z_j)/(z_i-z_j)$ give the
+columns of $V^{-1}$ in the monomial coefficient basis, so both
+$u^bV^{-1}$ and $u^b(V^{\trans})^{-1}$ are integral. Suppose
+$h\in k^r$ annihilates all reduced rows through order $b$. Regard
+$h$ as a constant vector in $R^r$. The ordinary series $V^{\trans}h$
+has every coefficient of degrees $0,\ldots,b$ equal to zero, hence
+lies in $u^{b+1}R^r$. Multiplication by $(V^{\trans})^{-1}$ gives
+$h\in uR^r$, which forces $h=0$. The residue matrix has full
+column rank.
+\end{proof}
+
+\begin{theorem}\label{n15-thm:grid}
+Let $s,t\ge2$, $d\ge2$ and $r=st$. Choose distinct elements
+$\alpha_1,\ldots,\alpha_s$ of $k$ and distinct elements
+$\gamma_1,\ldots,\gamma_t$ of $k$. Take all $st$ branches
+\[
+ z_{ab}=\alpha_a u+\gamma_b u^d.
+\]
+If the characteristic is zero or is a prime greater than $s+t-2$,
+then at every order $q$,
+\[
+ \rank_k(N_q\bmod u)=
+ \#\{(h,\ell):0\le h<s,\ 0\le\ell<t,\ h+d\ell\le q\}.
+\]
+The least recovery order is $(s-1)+d(t-1)$.
+\end{theorem}
+\begin{proof}
+In the $j$th moment a monomial $X^hY^\ell$ occurs with $j=h+\ell$
+at order $a=h+d\ell$, with coefficient $\binom{j}{\ell}$. Here $X$
+and $Y$ are evaluated on the respective coordinate sets. For given
+$(j,a)$ there is at most one pair $(h,\ell)$ since $d>1$. Thus each
+nonzero row is a multiple of a single monomial evaluation. Divide
+powers of $X$ and $Y$ by their respective monic vanishing polynomials
+on the coordinate sets. Each reduction lowers its exponent. The row
+therefore belongs to the span of evaluations of monomials in the
+stated rectangle of weight at most $q$.
+
+Conversely, for each rectangle monomial, $j=h+\ell\le s+t-2<st$
+falls within the available moments. The characteristic hypothesis
+makes $\binom{j}{\ell}$ nonzero. Its evaluation is therefore in
+the row space as soon as $q\ge h+d\ell$. The rectangle evaluations
+are independent by the tensor product of the two Vandermonde bases.
+The largest weight in the rectangle gives the claimed least order.
+\end{proof}
+
+For each fixed $a$, subtracting the common term $\alpha_a u$ gives
+straight branches of contact $d$. Their separate recovery order is
+$d(t-1)$ by Corollary~\ref{n15-cor:qstar}. Observing the full Cartesian
+family together requires $s-1$ additional orders under the hypotheses
+of Theorem~\ref{n15-thm:grid}.
+
+\begin{example}\label{n15-ex:two}
+Over a field of characteristic two take $\alpha,\gamma\in\{0,1\}$.
+The four branches $0,u^d,u,u+u^d$ have least order $d+2$. Indeed
+the powers $j=0,1,2$ give only pure monomials. In the cube the first
+mixed term is $\alpha^2\gamma u^{d+2}$, followed by
+$\alpha\gamma^2 u^{2d+1}$. On this grid
+$1,\alpha,\gamma,\alpha\gamma$ form a basis, and the first three
+already occur by order $d$. Now add $u^{d+1}$ to the last branch
+alone. All pairwise contacts and all rows through order $d$ stay
+fixed. At order $d+1$ the first moment now supplies the indicator
+of the last branch, which equals $\alpha\gamma$. The modified family
+therefore has least order $d+1$.
+\end{example}
+
+These orders concern linear reconstruction from supplied coefficient
+data in the specified translation coordinate. For any full-rank
+instance the proof gives an integral reconstruction by inversion of a
+unit minor. Producing the input branch jets and the observed norm
+coefficients is a separate computational operation.
+
+\begin{thebibliography}{9}
+\bibitem{n15-BY}
+D.~Batenkov and Y.~Yomdin,
+\emph{Geometry and singularities of the Prony mapping},
+J. Singularities \textbf{10} (2014), 1--25.
+\url{https://doi.org/10.5427/jsing.2014.10a}.
+
+\bibitem{n15-LRV}
+H.~H. L\'opez, C.~Renter\'ia-M\'arquez and R.~H. Villarreal,
+\emph{Affine Cartesian codes},
+Des. Codes Cryptogr. \textbf{71} (2014), 5--19.
+\url{https://doi.org/10.1007/s10623-012-9714-2}.
+
+\bibitem{n15-Vojta}
+P.~Vojta, \emph{Jets via Hasse--Schmidt derivations},
+in U.~Zannier (ed.), \emph{Diophantine Geometry},
+CRM Series \textbf{4}, Edizioni della Normale, Pisa, 2007, 335--361.
+\url{https://arxiv.org/abs/math/0407113}.
+\end{thebibliography}
+\clearpage
+\endgroup
+\end{document}

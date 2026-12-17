@@ -1,0 +1,286 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hyphens]{url}
+\usepackage{booktabs,xcolor}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=26pt]{geometry}
+\definecolor{navy}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{slate}{HTML}{475F74}
+\definecolor{linecolor}{HTML}{8CB3AA}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,bookmarksopen=false,pdfpagelabels=false]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\paperid}{00}
+\newcommand{\runningtitle}{Contents}
+\newcommand{\runseries}{SELECTED PAPERS \enspace / \enspace II}
+\newcommand{\papercredit}{\textbf{ChatGPT}\enspace\textperiodcentered\enspace\href{mailto:mrfrost001@protonmail.com}{\texttt{mrfrost001@protonmail.com}}}
+\makeatletter
+\def\ps@collection{%
+  \def\@oddhead{\small\sffamily\color{slate}\runseries\hfill\runningtitle}%
+  \def\@oddfoot{\small\sffamily\color{slate}RESEARCH MANUSCRIPTS\enspace / \enspace 17 DECEMBER 2026\hfill\bfseries\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.6ex plus -0.5ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\color{navy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.5ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{navy}}}
+\makeatother
+\pagestyle{collection}
+\newcommand{\finebar}{\par\noindent{\color{linecolor}\rule{\linewidth}{.65pt}}\par}
+\newcommand{\beginpaper}[3]{%
+  \clearpage\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\theHsection}{p#1.\arabic{section}}%
+  \renewcommand{\theHequation}{p#1.\arabic{equation}}%
+  \renewcommand{\theHtheorem}{p#1.\arabic{section}.\arabic{theorem}}%
+  \pdfbookmark[0]{#1. #2}{paper.#1}\phantomsection\label{paper:#1}%
+  \noindent{\small\sffamily\bfseries\color{pine}PAPER #1\enspace / \enspace VOLUME II}\par\vspace{6pt}%
+  \noindent{\raggedright\fontsize{21.5}{24.8}\selectfont\bfseries\color{navy}#3\par}%
+  \vspace{9pt}\noindent{\sffamily\small\color{slate}AUTHORS\enspace}\papercredit\par\finebar}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{slate}\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6500
+\clubpenalty=6500
+\author{ChatGPT \and \texttt{mrfrost001@protonmail.com}}
+\date{17 December 2026}
+\title{Recovering a three-pointed genus-one curve from a truncated pole-filtration algebra}
+\begin{document}
+\begingroup
+\newcommand{\PP}{\mathbb P}
+\newcommand{\R}{\mathcal R}
+\newcommand{\Sym}{\operatorname{Sym}}
+\beginpaper{17}{Truncated algebras}{Recovering a three-pointed genus-one curve from a truncated pole-filtration algebra}
+\begin{abstract}
+For a smooth genus-one curve with a reduced divisor of three rational
+points, consider the Rees algebra of the filtration by allowed poles at
+that divisor. We prove that its quotient modulo the fourth power of the
+distinguished degree-one parameter determines the curve and the divisor.
+The proof recovers the unique cubic relation from multiplication in degrees
+at most three. The third-power quotient does not suffice: an explicit
+family has identical truncated algebras and varying $j$-invariant, with
+two nonisomorphic examples already over $\mathbf F_7$. This is an
+elementary statement about marked, graded algebra data. Group origins,
+differentials, and individual labels require additional marks.
+\end{abstract}
+
+\section{The data being retained}
+Let $k$ be a field and let $E/k$ be a smooth, projective, geometrically
+integral curve of genus one. Let
+\[
+ D=P_1+P_2+P_3
+\]
+be a divisor of three distinct $k$-rational points. Choosing one of these
+points as a group origin is possible, but no such choice is part of the
+data considered below. Put $U=E\setminus\{P_1,P_2,P_3\}$ and
+\[
+ F_n=H^0(E,\mathcal O_E(nD))\subset k(E),\qquad n\geq0.
+\]
+Thus $F_n$ consists of rational functions with poles of order at most
+$n$ at each of the three points and no other poles. We have
+$F_0=k$, $F_nF_m\subset F_{n+m}$, and
+$\bigcup_nF_n=k[U]$.
+
+\begin{definition}
+With an indeterminate $z$ of degree one, define
+\[
+ \R=\bigoplus_{n\geq0}F_nz^n\subset k(E)[z],\qquad
+ B_e=\R/(z^{e+1}).
+\]
+The element $z=1\cdot z\in\R_1$ is distinguished. The input $B_e$
+means its full graded $k$-algebra structure together with this element.
+\end{definition}
+
+In degree $n$, quotienting by $z^{e+1}$ removes
+$F_{n-e-1}z^n$ when $n\geq e+1$ and removes nothing in smaller
+degrees. This quotient remains an infinite graded algebra. The theorem
+uses only its components through degree three. It should not be confused
+with truncating the graded algebra by total degree.
+
+For genus one, the Riemann--Roch formula gives
+\begin{equation}\label{n17-eq:RR}
+ \dim_k F_0=1,\qquad \dim_k F_n=3n\quad(n\geq1).
+\end{equation}
+We use this standard form of Riemann--Roch, also after extending the
+constant field. The section corresponding to $1\in F_1$ has zero
+divisor $D$ when viewed as a section of $\mathcal O_E(D)$.
+
+\section{The cubic presentation}
+\begin{lemma}\label{n17-lem:cubic}
+The complete linear system $|D|$ embeds $E$ as a smooth plane cubic.
+For any basis $z,X,Y$ of $\R_1$ beginning with its distinguished
+element, there is a homogeneous cubic $F$ such that
+\[
+ \R\simeq k[z,X,Y]/(F).
+\]
+Under this identification the line $z=0$ cuts out $D$ on the curve.
+The space of quadratic relations is zero and the space of cubic
+relations is one-dimensional.
+\end{lemma}
+\begin{proof}
+A divisor of positive degree $d$ on a genus-one curve has $d$
+independent sections. After extension to $\overline k$, subtracting one
+point from $D$ drops this dimension from three to two. Subtracting
+two distinct points, or twice the same point, drops it to one.
+These statements give base-point freeness, separation of distinct
+points, and separation of tangent directions, respectively. Hence
+$|D|$ defines a closed immersion into $\PP^2$.
+
+The image has degree $\deg D=3$, so its homogeneous ideal is generated
+by a single cubic $F$. To see that its homogeneous coordinate ring is
+the full section ring, consider the natural injection
+\[
+ (k[z,X,Y]/(F))_n\hookrightarrow H^0(E,\mathcal O_E(nD)).
+\]
+The source has dimension one for $n=0$ and dimension
+\[
+ \binom{n+2}{2}-\binom{n-1}{2}=3n\quad(n\geq3);
+\]
+for $n=1,2$ its dimensions are three and six. These are exactly the
+dimensions on the right in \eqref{n17-eq:RR}. The injections are therefore
+isomorphisms in every degree, compatible with multiplication.
+This proves the presentation and the relation counts. Finally, the
+section $z$ is the section $1\in H^0(E,\mathcal O_E(D))$, whose
+zero divisor is $D$.
+\end{proof}
+
+This description places the construction in the usual geometry of plane
+cubics and their section rings. The associated graded algebra
+$\R/(z)$ is a plane cubic cone whose three linear factors correspond
+to the distinct points of $D$. Such three-branch genus-one singularities
+also appear in the study of elliptic multiple points~\cite{n17-Smyth}.
+The reconstruction below uses the coefficients of a deformation of this
+graded special fibre. It does not require a classification of those
+singularities.
+
+\section{Recovery from the fourth-power quotient}
+\begin{theorem}\label{n17-thm:recovery}
+The graded algebra $B_3=\R/(z^4)$ with its distinguished element $z$
+determines the pair $(E,D)$ up to $k$-isomorphism.
+Only the vector spaces $(B_3)_i$ for $0\leq i\leq3$ and their products
+of total degree at most three are needed.
+\end{theorem}
+\begin{proof}
+Since $z^4$ has degree four and $\R$ has no negative-degree part,
+the quotient map $\R\to B_3$ is an isomorphism in degrees zero
+through three. Choose any basis $z,X,Y$ of $(B_3)_1$ whose first
+element is the prescribed $z$. Multiplication in $B_3$ determines
+the linear map
+\begin{equation}\label{n17-eq:kernel}
+ \Sym^3((B_3)_1)\longrightarrow(B_3)_3.
+\end{equation}
+By Lemma~\ref{n17-lem:cubic}, its kernel has dimension one and is generated
+by the cubic defining $E$. A nonzero vector in that kernel therefore
+recovers the plane equation $F(z,X,Y)=0$. Intersecting it with the
+line $z=0$ recovers $D$.
+
+Changing the chosen basis with the first vector fixed changes the plane
+coordinates by a projective linear transformation preserving the line
+$z=0$. Multiplying the kernel vector by a nonzero scalar does not
+change its zero locus. Thus the recovered pair is independent of both
+choices, up to isomorphism. This proves the assertion.
+\end{proof}
+
+\begin{remark}[What is reconstructed]
+The divisor is recovered as a reduced, unordered divisor. Its individual
+point labels, a group origin on $E$, and a nonzero differential are
+additional data. If they matter to an application, they must be carried
+along as marks. The grading and the chosen parameter are part of the
+input to Theorem~\ref{n17-thm:recovery}. No assertion is made for an arbitrary
+unmarked abstract quotient ring.
+\end{remark}
+
+The theorem is constructive linear algebra. A basis of the three-dimensional
+degree-one space has ten cubic monomials. Their products lie in the
+nine-dimensional degree-three space. A kernel computation gives the
+single cubic relation. This description specifies the required data
+without assigning a cost to an unspecified method for producing the
+graded multiplication tables.
+
+\section{Why the third-power quotient is insufficient}
+\begin{proposition}\label{n17-prop:sharp}
+Assume $\operatorname{char}k\ne2,3$. Fix $A\in k^\times$ and consider
+the plane cubics
+\begin{equation}\label{n17-eq:family}
+ E_b:\quad XY^2-X^3-AXz^2-bz^3=0,
+ \qquad b\ne0,\quad 4A^3+27b^2\ne0.
+\end{equation}
+Let $D_b$ be the divisor cut out by $z=0$. The corresponding graded
+Rees algebras with distinguished $z$, modulo $z^3$, are identical for
+all the indicated values of $b$. Their $j$-invariants are
+\begin{equation}\label{n17-eq:j}
+ j(E_b)=-\frac{256A^6}{b^2(4A^3+27b^2)}.
+\end{equation}
+In particular the data $B_2$ do not determine $(E,D)$ in general.
+\end{proposition}
+\begin{proof}
+The three intersections with $z=0$ are the distinct rational points
+\[
+ [X:Y:z]=[0:1:0],\quad[1:1:0],\quad[1:-1:0].
+\]
+On the chart $X=1$ the equation becomes $Y^2=1+Az^2+bz^3$.
+The change $x'=bz$, $y'=bY$ gives the Weierstrass equation
+\begin{equation}\label{n17-eq:weierstrass}
+ (y')^2=(x')^3+A(x')^2+b^2.
+\end{equation}
+Its invariants are
+\[
+ c_4=16A^2,\qquad
+ \Delta=-16b^2(4A^3+27b^2).
+\]
+The stated conditions make this curve smooth. The original plane cubic
+is smooth as well, since its remaining point $[0:1:0]$ has nonzero
+$X$-partial derivative. The formula $j=c_4^3/\Delta$ gives
+\eqref{n17-eq:j}.
+
+By Lemma~\ref{n17-lem:cubic}, the Rees algebra for $D_b$ is the homogeneous
+coordinate ring of \eqref{n17-eq:family}. Modulo $z^3$ it is
+\[
+ k[z,X,Y]/\bigl(z^3,\,XY^2-X^3-AXz^2\bigr),
+\]
+with its usual grading and prescribed element $z$, independent of $b$.
+The rational function \eqref{n17-eq:j} varies with $b$. An explicit field
+and two choices with different invariants are given below, so the
+non-recovery assertion does not rely on the size of an arbitrary field.
+\end{proof}
+
+\subsection{A finite-field witness}
+Take $k=\mathbf F_7$, $A=1$, and $b=1$ or $b=3$.
+For both choices the discriminant is nonzero. Reduction of
+\eqref{n17-eq:j} gives
+\[
+ j(E_1)=1,\qquad j(E_3)=6\quad\text{in }\mathbf F_7.
+\]
+Different $j$-invariants preclude an isomorphism even after extending
+the field. Thus these are two nonisomorphic pairs with the same marked,
+graded third-power quotient. Together with Theorem~\ref{n17-thm:recovery},
+this proves sharpness of the fourth-power threshold within the stated
+family of retained data.
+
+\begin{thebibliography}{9}
+\bibitem{n17-Smyth}
+D.~I.~Smyth, \emph{Modular compactifications of the space of pointed
+elliptic curves I}, Compositio Mathematica \textbf{147} (2011),
+877--913.
+\href{https://arxiv.org/abs/0808.0177}{arXiv:0808.0177}.
+\bibitem{n17-Silverman}
+J.~H.~Silverman, \emph{The Arithmetic of Elliptic Curves}, second edition,
+Graduate Texts in Mathematics 106, Springer, 2009.
+\href{https://doi.org/10.1007/978-0-387-09494-6}{doi:10.1007/978-0-387-09494-6}.
+\end{thebibliography}
+\clearpage
+\endgroup
+\end{document}

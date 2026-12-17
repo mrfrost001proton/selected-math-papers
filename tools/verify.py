@@ -15,6 +15,8 @@ import zipfile
 ROOT = Path(__file__).resolve().parents[1]
 PAPERS = ROOT / "papers"
 ZIP = ROOT / "downloads" / "selected-math-papers.zip"
+SECOND = ROOT / "volume-ii"
+ZIP_II = ROOT / "downloads" / "selected-math-papers-volume-ii.zip"
 
 
 def check(ok, message):
@@ -40,12 +42,12 @@ def manifest(path):
     return entries
 
 
-def records(name):
-    with (PAPERS / name).open(encoding="utf-8-sig", newline="") as stream:
+def records(name, directory=PAPERS):
+    with (directory / name).open(encoding="utf-8-sig", newline="") as stream:
         return list(csv.DictReader(stream))
 
 
-def check_index(rows, files):
+def check_index(rows, files, second_rows):
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     headings = {re.sub(r"[^a-z0-9 -]", "", t.lower()).replace(" ", "-")
                 for t in re.findall(r"^#+ (.+)$", text, re.MULTILINE)}
@@ -60,7 +62,7 @@ def check_index(rows, files):
             found.add(name)
     missing = targets - found - {"README.md"}
     check(not missing, f"No link for {sorted(missing)}")
-    indexed = []
+    indexed, volume_two = [], []
     for table in re.findall(r"(?:^\|[^\n]*\n?)+", text, re.MULTILINE):
         grid = [[s.strip() for s in line.strip("|").split("|")]
                 for line in table.splitlines()]
@@ -70,6 +72,25 @@ def check_index(rows, files):
               "Invalid table delimiter")
         if grid[0][0] == "No.":
             indexed.extend(grid[2:])
+        if grid[0][0] == "Paper":
+            volume_two.extend(grid[2:])
+    check(len(volume_two) == len(second_rows) == 10, "Volume II article count")
+    page = 2
+    for i, (entry, meta) in enumerate(zip(volume_two, second_rows), 13):
+        start, end = int(meta["volume_from"]), int(meta["volume_to"])
+        number = str(i)
+        check(start == page and start <= end and meta["paper"] == number,
+              f"Unexpected pages or number at {number}")
+        page = end + 1
+        check(entry == [number, f"[{meta['title']}](volume-ii/{meta['pdf']})",
+                        f"{start}–{end}", f"[TeX](volume-ii/{meta['tex']})"],
+              f"README mismatch for paper {number}")
+        check(meta["authors"] == "ChatGPT and mrfrost001@protonmail.com",
+              f"Credit mismatch at {number}")
+        for kind in ("pdf", "tex"):
+            check(files["volume-ii/" + meta[kind]] == meta["sha256_" + kind],
+                  f"Register mismatch for {meta[kind]}")
+    check(page == 47, "Volume II must end on page 46")
     check(len(indexed) == len(rows), "Paper count mismatch")
     page = 1
     for i, (entry, meta) in enumerate(zip(indexed, rows)):
@@ -106,6 +127,37 @@ def check_map(rows):
     return len(entries)
 
 
+def check_second(files, rows):
+    entries = manifest(SECOND / "SHA256SUMS.txt")
+    entries["SHA256SUMS.txt"] = digest(SECOND / "SHA256SUMS.txt")
+    check(entries == {k[len("volume-ii/"):]: v for k, v in files.items()
+                      if k.startswith("volume-ii/")}, "Volume II manifest mismatch")
+    with zipfile.ZipFile(ZIP_II) as archive:
+        check(sorted(archive.namelist()) == sorted(entries), "Volume II ZIP contents")
+        for name, value in entries.items():
+            check(sha256(archive.read(name)).hexdigest() == value,
+                  f"Volume II archive mismatch for {name}")
+    index = (SECOND / "index.html").read_text(encoding="utf-8")
+    urls = set(re.findall(r'href="([^"]+)"', index))
+    check(all(u in entries or u.startswith("mailto:") for u in urls),
+          "Unknown link in offline index")
+    volume = (SECOND / "volume_ii.tex").read_text(encoding="utf-8")
+    citations = (SECOND / "citations.bib").read_text(encoding="utf-8")
+    pos = 0
+    for record in rows:
+        number = record["paper"]
+        check({record["pdf"], record["tex"]} <= urls, f"Missing paper {number}")
+        check("selected2026paper" + number + "," in citations and
+              "volume-ii/" + record["pdf"] in citations, f"Missing citation for {number}")
+        tex = (SECOND / record["tex"]).read_text(encoding="utf-8")
+        body = tex.split(r"\begin{document}", 1)[-1].split(r"\end{document}", 1)[0].strip()
+        check(r"\beginpaper{" + number + "}" in body, f"Wrong article number {number}")
+        check(volume.count(body) == 1 and volume.find(body) >= pos,
+              f"Volume II source mismatch at {number}")
+        pos = volume.index(body) + len(body)
+    return len(entries)
+
+
 def main():
     files = manifest(ROOT / "SHA256SUMS")
     edition = manifest(PAPERS / "SHA256SUMS.txt")
@@ -119,14 +171,16 @@ def main():
         for name, value in edition.items():
             check(sha256(archive.read(name)).hexdigest() == value, f"ZIP mismatch for {name}")
     rows = records("papers.csv")
-    check_index(rows, files)
+    second_rows = records("papers.csv", SECOND)
+    check_index(rows, files, second_rows)
+    second_count = check_second(files, second_rows)
     count = check_map(rows)
-    print(f"Verified {len(files)} SHA-256 records and {len(edition)} archived files.")
-    print(f"Checked {len(rows)} index entries and {count} equation references.")
+    print(f"Verified {len(files)} SHA-256 records and {len(edition)+second_count} archived files.")
+    print(f"Checked {len(rows)+len(second_rows)} index entries and {count} Volume I equation references.")
 
 
 if __name__ == "__main__":
     try:
         main()
-    except (ValueError, KeyError, OSError, csv.Error, zipfile.BadZipFile) as error:
+    except (ValueError, KeyError, OSError, csv.Error, zipfile.BadZipFile, IndexError) as error:
         sys.exit(f"Verification failed. {error}")

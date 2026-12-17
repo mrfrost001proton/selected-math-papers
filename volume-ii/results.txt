@@ -1,0 +1,19 @@
+13. Index 4 and three integral symplectic matrices verified.
+14. Level | one projection | joint order | index
+2 6 6 6
+3 24 192 3
+4 48 192 12
+5 120 14400 1
+6 144 1152 18
+8 384 12288 12
+12 1152 36864 36
+15-16. Quadratic perturbation | ranks for q = 0, 1, 2, 3
+0 [1, 2, 3, 4]
+1 [1, 2, 4, 4]
+17. Same cubic relation modulo z^3, distinct j in F_7: [1, 6]
+18. Rank-four example: mixed codimension 1, data-only codimension 2
+19. Matrix ranks and polynomial gcds agree for 173 columns.
+20. Bounds and 4096 binary presentations verified.
+21. Direct Walsh transforms agree for word lengths 1, 2 and 3.
+22. Closed expression agrees with 3955 direct moment sums.
+All finite checks passed.

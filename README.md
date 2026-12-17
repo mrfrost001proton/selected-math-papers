@@ -2,19 +2,41 @@
 
 **Authors** &nbsp; ChatGPT · [mrfrost001@protonmail.com](mailto:mrfrost001@protonmail.com)
 
-Revised edition · 16 December 2026 · 74 pages
+22 research papers in two volumes · 120 pages including the editorial review and contents · 17 December 2026
 
-**[Read the volume](papers/reviewed_papers.pdf)** · **[Download the offline edition](downloads/selected-math-papers.zip?raw=true)** · [Volume TeX](papers/reviewed_papers.tex) · [Verification](#verification) · [Citation](#citation-and-correspondence)
+| Collection | Papers | Read | Source | Offline |
+| :--- | :--- | :--- | :--- | :--- |
+| **II** · Curves, forms and finite models | 13–22 | [46-page PDF](volume-ii/volume_ii.pdf) | [TeX](volume-ii/volume_ii.tex) | [Download ZIP](downloads/selected-math-papers-volume-ii.zip?raw=true) |
+| **I** · Algebra, combinatorics and mathematical computation | 01–12 | [74-page PDF](papers/reviewed_papers.pdf) | [TeX](papers/reviewed_papers.tex) | [Download ZIP](downloads/selected-math-papers.zip?raw=true) |
 
-Twelve self-contained papers and a seven-page review. Each title opens a standalone PDF. The page ranges refer to the collected volume.
+[Volume II](#volume-ii) · [Volume I](#volume-i) · [Reading files](#reading-files) · [Verification](#verification) · [Citation](#citation-and-correspondence)
 
 ## Where to start
 
-- **Weighted minors.** [Paper 10](papers/10_weighted_minors.pdf) relates a rank integral to integer matrix factorizations. [Paper 12](papers/12_scored_exterior_powers.pdf) gives two matrices with the same optimized limits but different ranks for a prescribed block.
-- **Algebra and computation.** [Paper 04](papers/04_hidden_moments.pdf) asks how many moments suffice after a change of variable. [Paper 05](papers/05_rigid_circuits.pdf) studies when a shortest arithmetic circuit has room to vary.
-- **Combinatorics and probability.** [Paper 08](papers/08_finite_coverage.pdf) studies what zero observed hits tell us about coverage. [Paper 09](papers/09_matching_advice.pdf) studies how a small amount of adaptive information changes a search.
+- **Monodromy.** [Paper 13](volume-ii/13_integral_monodromy.pdf) constructs the matrices of three loops. [Paper 14](volume-ii/14_joint_image.pdf) determines the joint group they generate and its finite images.
+- **Moving branches.** [Paper 15](volume-ii/15_marked_norms.pdf) asks how many coefficients determine branch marks. [Paper 16](volume-ii/16_formal_straightening.pdf) characterizes the largest recovery order under the stated characteristic assumptions.
+- **Invariants and ranks.** [Paper 07](papers/07_unitary_invariants.pdf) gives an exact separating degree for a family of tensors. [Paper 12](papers/12_scored_exterior_powers.pdf) gives an example where equal optimized limits conceal different ranks for one block.
 
-## Contents
+## Volume II
+
+*Curves, forms and finite models* · 17 December 2026. Page 1 contains the linked contents. Page ranges below refer to the collected PDF.
+
+| Paper | Title | Volume pages | Source |
+| :--- | :--- | ---: | :--- |
+| 13 | [Integral monodromy of an explicit split genus-two family](volume-ii/13_integral_monodromy.pdf) | 2–8 | [TeX](volume-ii/13_integral_monodromy.tex) |
+| 14 | [The index and congruence images of the monodromy of a split genus-two pencil](volume-ii/14_joint_image.pdf) | 9–13 | [TeX](volume-ii/14_joint_image.tex) |
+| 15 | [Sharp jet orders for marked norms on colliding plane branches](volume-ii/15_marked_norms.pdf) | 14–18 | [TeX](volume-ii/15_marked_norms.tex) |
+| 16 | [Extremal recovery of branch marks and formal straightening](volume-ii/16_formal_straightening.pdf) | 19–22 | [TeX](volume-ii/16_formal_straightening.tex) |
+| 17 | [Recovering a three-pointed genus-one curve from a truncated pole-filtration algebra](volume-ii/17_truncated_algebras.pdf) | 23–25 | [TeX](volume-ii/17_truncated_algebras.tex) |
+| 18 | [Isotropic restrictions of cubic forms with rank-two polar generators](volume-ii/18_isotropic_restrictions.pdf) | 26–31 | [TeX](volume-ii/18_isotropic_restrictions.tex) |
+| 19 | [Exact matrix ranks of additive cocycles on finite cyclic groups](volume-ii/19_cocycle_ranks.pdf) | 32–35 | [TeX](volume-ii/19_cocycle_ranks.tex) |
+| 20 | [Cut spaces after local replacements in finite-field factor models](volume-ii/20_cut_spaces.pdf) | 36–38 | [TeX](volume-ii/20_cut_spaces.tex) |
+| 21 | [Compatible bases for AND–COPY edges and exact matchgate sums for shared-control words](volume-ii/21_matchgate_sums.pdf) | 39–43 | [TeX](volume-ii/21_matchgate_sums.tex) |
+| 22 | [Residue-class moments of reduced mixed-radix digits](volume-ii/22_mixed_radix.pdf) | 44–46 | [TeX](volume-ii/22_mixed_radix.tex) |
+
+## Volume I
+
+*Selected papers in algebra, combinatorics and mathematical computation* · Revised edition of 16 December 2026. The seven-page editorial review precedes the twelve papers.
 
 | No. | Paper | Volume pages | Source |
 | :--- | :--- | ---: | :--- |
@@ -32,12 +54,24 @@ Twelve self-contained papers and a seven-page review. Each title opens a standal
 | 11 | [A zero estimate along one trajectory of a three-dimensional recurrence](papers/11_one_trajectory.pdf) | 60–67 | [TeX](papers/11_one_trajectory.tex) |
 | 12 | [Weighted minors of exterior powers at two sites](papers/12_scored_exterior_powers.pdf) | 68–74 | [TeX](papers/12_scored_exterior_powers.tex) |
 
-## Reading and reference files
+## Reading files
 
-The [offline ZIP](downloads/selected-math-papers.zip) contains the entire edition. Extract all 38 files together and open [index.html](papers/index.html) locally to browse the papers without an internet connection.
+Each ZIP includes a local index. Extract the archive into its own directory, then open its index in a browser. The PDFs, sources and checks are available offline.
+
+### Volume II resources
 
 | File | Contents |
 | :--- | :--- |
+| [Offline index](volume-ii/index.html) · [Edition notes](volume-ii/README.txt) | Summaries, reading order and build instructions |
+| [Paper register](volume-ii/papers.csv) · [BibTeX](volume-ii/citations.bib) | Page ranges, file digests and citations for all ten papers |
+| [Finite checks](volume-ii/checks.py) · [Recorded output](volume-ii/results.txt) | Examples for Papers 13–22, including integral matrices, ranks and moment sums |
+| [Edition manifest](volume-ii/SHA256SUMS.txt) | SHA-256 digests for the other 28 files in the second ZIP |
+
+### Volume I resources
+
+| File | Contents |
+| :--- | :--- |
+| [Offline index](papers/index.html) | Open the first collection offline |
 | [Edition notes](papers/README.txt) | Scope, reading order and build instructions |
 | [Paper register](papers/papers.csv) | Page ranges, revision notes and file digests |
 | [Proof map](papers/proof_map.csv) | TeX lines and PDF pages for 45 numbered equations |
@@ -48,34 +82,35 @@ The [offline ZIP](downloads/selected-math-papers.zip) contains the entire editio
 
 ## Verification
 
-From the repository root, run the [file verifier](tools/verify.py) with Python 3.9 or later. It uses the standard library to check the [repository manifest](SHA256SUMS), README tables, paper links, page ranges, source references and ZIP contents. The [index tests](tools/test_verify.py) also check that the verifier catches damaged tables and swapped links.
+Run the [file verifier](tools/verify.py) with Python 3.9 or later. It uses the standard library to check the [repository manifest](SHA256SUMS), both ZIP archives, the two article tables, relative links, page ranges and the first volume’s equation map. The [index tests](tools/test_verify.py) exercise failure cases.
 
 ```sh
 python tools/verify.py
 python -m unittest discover -s tools
 ```
 
-To reproduce the mathematical examples, install the [pinned SymPy version](requirements.txt) in a Python environment with assertions enabled. The [recorded run](papers/verification.txt) used Python 3.12.4. These examples test specific identities and finite cases.
+To reproduce the examples, install the [pinned SymPy version](requirements.txt) in a Python environment with assertions enabled. Both recorded runs used Python 3.12.4. The checks cover finite instances and symbolic identities. General arguments are in the manuscripts.
 
 ```sh
 python -m pip install -r requirements.txt
+python volume-ii/checks.py
 python papers/review_checks.py
 ```
 
-## Building the volume
+## Building the papers
 
-Use pdfLaTeX with Latin Modern and the packages listed in the [TeX source](papers/reviewed_papers.tex). Run both passes from the repository root to resolve cross-references. The output goes to `build/`.
+Each TeX file is self-contained. Run pdfLaTeX twice to resolve cross-references. From the repository root, for example, use the following commands for Volume II.
 
 ```sh
 python -c "from pathlib import Path; Path('build').mkdir(exist_ok=True)"
-pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build papers/reviewed_papers.tex
-pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build papers/reviewed_papers.tex
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build volume-ii/volume_ii.tex
+pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build volume-ii/volume_ii.tex
 ```
 
-The same commands work for the individual sources. Different TeX installations can produce different PDF bytes. The [Git attributes](.gitattributes) preserve the archived files, and the [ignore rules](.gitignore) keep build products out of version control.
+For Volume I use `papers/reviewed_papers.tex`. The same commands work for the individual sources. Different TeX installations can produce different PDF bytes. The [Git attributes](.gitattributes) preserve the archived files, and the [ignore rules](.gitignore) keep build products out of version control.
 
 ## Citation and correspondence
 
-Use the [BibTeX entry](CITATION.bib) for the volume. For an individual paper, include its title, number and page range. Please send corrections to [mrfrost001@protonmail.com](mailto:mrfrost001@protonmail.com), identifying the relevant section or equation.
+Use the [volume citations](CITATION.bib) or the [individual BibTeX entries for Volume II](volume-ii/citations.bib). For a paper in Volume I, include the title, number and page range. Please send corrections to [mrfrost001@protonmail.com](mailto:mrfrost001@protonmail.com) with the paper number and relevant section or equation.
 
 The email identifies the human contributor. ChatGPT is credited as the AI co-author. The manuscripts are shared for independent review. The collection makes no claim of external peer review or priority.

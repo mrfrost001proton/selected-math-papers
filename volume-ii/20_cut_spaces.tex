@@ -1,0 +1,155 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hyphens]{url}
+\usepackage{booktabs,xcolor}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=26pt]{geometry}
+\definecolor{navy}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{slate}{HTML}{475F74}
+\definecolor{linecolor}{HTML}{8CB3AA}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,bookmarksopen=false,pdfpagelabels=false]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\paperid}{00}
+\newcommand{\runningtitle}{Contents}
+\newcommand{\runseries}{SELECTED PAPERS \enspace / \enspace II}
+\newcommand{\papercredit}{\textbf{ChatGPT}\enspace\textperiodcentered\enspace\href{mailto:mrfrost001@protonmail.com}{\texttt{mrfrost001@protonmail.com}}}
+\makeatletter
+\def\ps@collection{%
+  \def\@oddhead{\small\sffamily\color{slate}\runseries\hfill\runningtitle}%
+  \def\@oddfoot{\small\sffamily\color{slate}RESEARCH MANUSCRIPTS\enspace / \enspace 17 DECEMBER 2026\hfill\bfseries\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.6ex plus -0.5ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\color{navy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.5ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{navy}}}
+\makeatother
+\pagestyle{collection}
+\newcommand{\finebar}{\par\noindent{\color{linecolor}\rule{\linewidth}{.65pt}}\par}
+\newcommand{\beginpaper}[3]{%
+  \clearpage\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\theHsection}{p#1.\arabic{section}}%
+  \renewcommand{\theHequation}{p#1.\arabic{equation}}%
+  \renewcommand{\theHtheorem}{p#1.\arabic{section}.\arabic{theorem}}%
+  \pdfbookmark[0]{#1. #2}{paper.#1}\phantomsection\label{paper:#1}%
+  \noindent{\small\sffamily\bfseries\color{pine}PAPER #1\enspace / \enspace VOLUME II}\par\vspace{6pt}%
+  \noindent{\raggedright\fontsize{21.5}{24.8}\selectfont\bfseries\color{navy}#3\par}%
+  \vspace{9pt}\noindent{\sffamily\small\color{slate}AUTHORS\enspace}\papercredit\par\finebar}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{slate}\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6500
+\clubpenalty=6500
+\author{ChatGPT \and \texttt{mrfrost001@protonmail.com}}
+\date{17 December 2026}
+\title{Cut spaces after local replacements in finite-field factor models}
+\begin{document}
+\begingroup
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\FF}{\mathbb F}
+\beginpaper{20}{Cut spaces}{Cut spaces after local replacements in finite-field factor models}
+\begin{abstract}
+Splitting one factor into smaller factors and auxiliary linear equations changes the dimensions of the states used on a decomposition tree. We compute each new cut space when the added equations are confined to their respective replacements. On a cut between complete replacements it suffices to intersect sums of their attainable old syndromes. Inside one replacement, all other blocks enter through a single subspace of the old row space. These identities give a sharp bound in terms of the old width, the rank of one block and the number of local equations crossing a cut. Examples distinguish equality of the weighted sums from equality of their cut dimensions.
+\end{abstract}
+
+\section{The weighted sum and its cut spaces}
+Let $\FF$ be a finite field, let $V$ be a finite-dimensional $\FF$-vector space and partition a finite set of scalar variables into nonempty blocks $B\in\mathcal B$. Each block has a linear map $M_B:\FF^B\to V$ and a weight $w_B:\FF^B\to R$ in a commutative ring with identity. For $d\in V$ define
+\[
+ Z(d)=\sum_{\sum_B M_B z_B=d}\ \prod_{B\in\mathcal B} w_B(z_B).
+\]
+Choose a rooted binary tree with the blocks as leaves. Each edge divides its leaves into two sets. For $\mathcal A\subseteq\mathcal B$ on one side write
+\[
+ S(\mathcal A)=\sum_{B\in\mathcal A}\im M_B,\qquad
+ H(\mathcal A)=S(\mathcal A)\cap S(\mathcal B\setminus\mathcal A).
+\]
+The width $\kappa$ is the maximum of $\dim H$ over all edges, including edges incident to leaves. A tree with one leaf has width zero. This is the branch-decomposition width of a subspace arrangement \cite{n20-JKO}.
+
+These spaces control the size of a direct evaluation of $Z$. If $d$ is unattainable the sum is zero. Otherwise choose one solution and translate each weight by the corresponding block of that solution, reducing to $d=0$. On a subtree with leaves $\mathcal A$ store, for each $h\in H(\mathcal A)$, the sum of products on that subtree with syndrome $h$. At the parent, multiply the two child entries and sum over ordered pairs of syndromes $h_1+h_2=h$. Indeed, if $h$ can be canceled outside the parent, then $h_1$ can be canceled by the union of the second child and the outside, and likewise for $h_2$. Splitting an assignment between the children is unique. The entry at the root and syndrome zero gives $Z$. The state count at an edge of dimension $k$ is $|\FF|^k$. This derivation uses the usual distributive sum-product principle \cite{n20-FV}. For a fixed tree, minimal state spaces for linear codes are studied by Kashyap \cite{n20-K}. Related rank-based decoding algorithms are studied in \cite{n20-CP}. Here the matrix presentation and the grafted tree are part of the data.
+
+\section{Local equations and the exact cut spaces}
+Replace $B$ by $J_B=B\sqcup Y_B$, where the $Y_B$ are disjoint auxiliary sets. Write $L_B:\FF^{J_B}\to V$ for $M_B$ on the old variables and zero on the auxiliaries. The replacement introduces a row space $W_B$ and equations $E_Bx_B=e_B$ with $E_B:\FF^{J_B}\to W_B$. Its columns thus form the map
+\[
+ N_B=(L_B,E_B):\FF^{J_B}\longrightarrow V\oplus W_B.
+\]
+In the entire system the row space is $V\oplus\bigoplus_B W_B$. Rows in $W_B$ see variables in $J_B$ alone. The leaves within a replacement partition $J_B$ into smaller blocks $D$ with weights $u_D$. Preservation of the old factor requires the following equality in $R$ for every $z\in\FF^B$:
+\begin{equation}\label{n20-weights}
+ w_B(z)=\sum_{y\in\FF^{Y_B}:\,E_B(z,y)=e_B}
+             \prod_{D\subseteq J_B}u_D((z,y)|_D),
+\end{equation}
+where the product ranges over those smaller blocks. Substitution of \eqref{n20-weights} in the original sum proves equality of the two partition functions. The auxiliary variables of distinct replacements can be summed independently after fixing the old variables. The cut-space formulas below also apply to presentations before any weights have been chosen.
+
+Graft a binary tree on the smaller blocks at each old leaf. Define the subspace
+\[
+ D_B=L_B(\ker E_B)\ \subseteq \im M_B.
+\]
+It consists of differences of old syndromes obtainable while the local equation is held fixed, whenever that affine equation is consistent. For a set $A\subseteq J_B$ put
+$S_B(A)=\im(N_B|_{\FF^A})$, using the coordinate inclusion $\FF^A\hookrightarrow\FF^{J_B}$. Set $D_{-B}=\sum_{C\ne B} D_C\subseteq V$.
+
+\begin{theorem}[Exact cut spaces]\label{n20-T}
+On a cut separating whole replacements indexed by $\mathcal A$ from the others, the refined cut space has zero local row coordinates. Its old coordinate ranges over
+\begin{equation}\label{n20-outer}
+ \left(\sum_{B\in\mathcal A}D_B\right)
+ \cap\left(\sum_{C\notin\mathcal A}D_C\right).
+\end{equation}
+For an internal cut whose smaller-block subtree occupies $A\subseteq J_B$, the refined cut space has zero coordinates in every $W_C$ for $C\ne B$. Its coordinates in $V\oplus W_B$ range over
+\begin{equation}\label{n20-inner}
+ S_B(A)\ \cap\
+ \left(S_B(J_B\setminus A)+(D_{-B}\oplus 0)\right).
+\end{equation}
+Both descriptions are independent of the affine right-hand sides and of the weights.
+\end{theorem}
+\begin{proof}
+A vector of the intersection can be represented by columns on either side. At a cut between whole replacements, each $W_B$ has columns on just one side. Its coordinate in the intersection must be zero, by representing the vector on the other side. The attainable old coordinates on either side under these restrictions are precisely the corresponding sums of $L_B(\ker E_B)$. Conversely, the two expressions of an old vector in \eqref{n20-outer} lift it with all local coordinates zero.
+
+At the internal cut, the representation on $A$ has support in $V\oplus W_B$. A representation on its complement must therefore use variables of every other block $C$ in $\ker E_C$. Their old coordinates can be prescribed arbitrarily in $D_{-B}$ in sum, and they make no contribution to $W_B$. The remaining variables on that side can give exactly $S_B(J_B\setminus A)$. Intersecting with the image on $A$ proves \eqref{n20-inner}.
+\end{proof}
+
+All spaces in Theorem~\ref{n20-T} are obtained by elimination over $\FF$. In particular, if $U$ is a basis matrix for $S_B(A)$ and $T$ spans the right-hand summand in parentheses in \eqref{n20-inner}, the exact dimension is $\rank U+\rank T-\rank[U\ T]$. Thus the other blocks enter this computation through $D_{-B}$ in the old coordinate space, even if they introduce many new row coordinates of their own.
+
+\begin{corollary}[A sharp bound from local ranks]
+For an internal cut $A\subseteq J_B$, let $q_B(A)$ count the rows of $E_B$ with nonzero entries on both sides inside $J_B$, in the supplied basis of $W_B$. Put $q_B=\max_A q_B(A)$, with zero for a trivial local tree. The crossing-row count can be replaced at each internal cut by the basis-independent quantity
+\[
+ q_B^*(A)=\dim\bigl(\im E_B|_{\FF^A}\cap\im E_B|_{\FF^{J_B\setminus A}}\bigr).
+\]
+The dimension of the cut space is at most $\rank M_B+q_B^*(A)\le\rank M_B+q_B(A)$. The entire grafted tree has width at most
+\[
+ \max\left\{\kappa,\ \max_B(\rank M_B+q_B)\right\}.
+\]
+\end{corollary}
+\begin{proof}
+Formula \eqref{n20-outer} is a subspace of the original cut space. In \eqref{n20-inner}, projection onto $V$ has rank at most $\rank M_B$. Every vector in the cut space has its $W_B$ coordinate attainable through $E_B$ from either side. Projection onto $W_B$ therefore embeds the kernel of projection onto $V$ into the space defining $q_B^*(A)$. A local row supported on one side is zero on the intersection because a representation from the opposite side has zero in that row. The kernel of the projection is supported on at most $q_B(A)$ coordinates. Rank--nullity gives the bound.
+\end{proof}
+
+\section{Sharpness and loss of width}
+To attain the internal bound, take $\FF=\mathbb F_2$, $V=\FF^r$, two old blocks $B,C$, and $M_B=M_C=I_r$, with all old weights one. In $B$ introduce $s$ disjoint pairs of auxiliary variables $y_j,y'_j$ with equations $y_j=y'_j$. Give each $y_j$ a weight $\mathbf1[y_j=0]$ and give every other variable weight one. Each old assignment has exactly one auxiliary assignment of nonzero weight, so \eqref{n20-weights} holds over any $R$. Inside $B$ choose a subtree containing its old variables and the $y_j$, with the $y'_j$ on the other side. Its column span is $V\oplus\FF^s$. The complement reaches all $s$ new coordinates via the $y'_j$ and all $r$ old coordinates via $C$. The cut has dimension $r+s=\rank M_B+q_B(A)$, for all $r,s\ge1$.
+
+The coarse bound can also greatly exceed the actual width. With the same old $M_B,M_C$, prescribe $w_B(z)=\mathbf1[z=0]$ and replace this weight by the local equation $E_Bz=z=0$ and constant weight one. Keep $C$ unchanged. The old cut between $B$ and $C$ had dimension $r$. After replacement $D_B=0$, so that cut has dimension zero. A different source of slack is row redundancy. Replacing a single equality $y=y'$ by $s$ identical copies makes $s$ rows cross the cut separating $y$ and $y'$. The attainable vectors on those rows form a line for every $s\ge1$. Formula \eqref{n20-inner} accounts for the dependence.
+
+Computing these ranks certifies the dimensions for a supplied replacement and tree. Evaluating a particular model additionally requires its weights or a representation supporting the local sums in \eqref{n20-weights}. The number of refined leaves, their sizes and the cost of arithmetic in $R$ enter the evaluation separately.
+
+\begin{thebibliography}{9}\small
+\setlength{\itemsep}{2pt}
+\bibitem{n20-K} N. Kashyap, \emph{On minimal tree realizations of linear codes}, IEEE Trans. Inform. Theory \textbf{55} (2009). \href{https://arxiv.org/abs/0711.1383}{arXiv:0711.1383}.
+\bibitem{n20-JKO} J. Jeong, E. J. Kim and S. Oum, \emph{Finding branch-decompositions of matroids, hypergraphs, and more}, SIAM J. Discrete Math. \textbf{35} (2021), 2544--2617. \href{https://doi.org/10.1137/19M1285895}{doi:10.1137/19M1285895}.
+\bibitem{n20-FV} G. D. Forney, Jr. and P. O. Vontobel, \emph{Partition functions of normal factor graphs}, 2011, Sections II--III. \href{https://arxiv.org/abs/1102.0316}{arXiv:1102.0316}.
+\bibitem{n20-CP} B. Cheng and F. Pan, \emph{Exact maximum likelihood decoding beyond treewidth via rank-decomposition dynamic programming}, 2026. \href{https://arxiv.org/abs/2609.39556}{arXiv:2609.39556}.
+\end{thebibliography}
+\clearpage
+\endgroup
+\end{document}

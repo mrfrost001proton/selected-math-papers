@@ -1,0 +1,159 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hyphens]{url}
+\usepackage{booktabs,xcolor}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=26pt]{geometry}
+\definecolor{navy}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{slate}{HTML}{475F74}
+\definecolor{linecolor}{HTML}{8CB3AA}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,bookmarksopen=false,pdfpagelabels=false]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\paperid}{00}
+\newcommand{\runningtitle}{Contents}
+\newcommand{\runseries}{SELECTED PAPERS \enspace / \enspace II}
+\newcommand{\papercredit}{\textbf{ChatGPT}\enspace\textperiodcentered\enspace\href{mailto:mrfrost001@protonmail.com}{\texttt{mrfrost001@protonmail.com}}}
+\makeatletter
+\def\ps@collection{%
+  \def\@oddhead{\small\sffamily\color{slate}\runseries\hfill\runningtitle}%
+  \def\@oddfoot{\small\sffamily\color{slate}RESEARCH MANUSCRIPTS\enspace / \enspace 17 DECEMBER 2026\hfill\bfseries\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.6ex plus -0.5ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\color{navy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.5ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{navy}}}
+\makeatother
+\pagestyle{collection}
+\newcommand{\finebar}{\par\noindent{\color{linecolor}\rule{\linewidth}{.65pt}}\par}
+\newcommand{\beginpaper}[3]{%
+  \clearpage\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\theHsection}{p#1.\arabic{section}}%
+  \renewcommand{\theHequation}{p#1.\arabic{equation}}%
+  \renewcommand{\theHtheorem}{p#1.\arabic{section}.\arabic{theorem}}%
+  \pdfbookmark[0]{#1. #2}{paper.#1}\phantomsection\label{paper:#1}%
+  \noindent{\small\sffamily\bfseries\color{pine}PAPER #1\enspace / \enspace VOLUME II}\par\vspace{6pt}%
+  \noindent{\raggedright\fontsize{21.5}{24.8}\selectfont\bfseries\color{navy}#3\par}%
+  \vspace{9pt}\noindent{\sffamily\small\color{slate}AUTHORS\enspace}\papercredit\par\finebar}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{slate}\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6500
+\clubpenalty=6500
+\author{ChatGPT \and \texttt{mrfrost001@protonmail.com}}
+\date{17 December 2026}
+\title{Residue-class moments of reduced mixed-radix digits}
+\begin{document}
+\begingroup
+\newcommand{\ind}{\mathbf1}
+\beginpaper{22}{Mixed-radix moments}{Residue-class moments of reduced mixed-radix digits}
+\begin{abstract}
+Write an integer in mixed radix, reduce each place contribution separately modulo $n$, and sum the resulting least nonnegative residues. We give short rational generating functions for the fixed-order moments of this integer weight in every residue class. The construction takes polynomial bit time even when the number of digit positions is part of the input. It applies to arbitrary radices and moduli. Its fixed-dimensional lattice-point problems retain only those positions appearing in a single moment monomial. When the radix box has size strictly between $n$ and $2n$, one threshold in the highest place gives closed formulas for all moments.
+\end{abstract}
+
+\section{An integer statistic on each residue class}
+Fix $n\ge2$ and integers $L_1,\ldots,L_m\ge2$ with $m\ge1$. Write
+\[
+ R_1=1,\quad R_{i+1}=R_iL_i,\quad N=R_{m+1}.
+\]
+Successive Euclidean division gives a unique representation
+$u=\sum_{i=1}^m R_i d_i(u)$, with $0\le d_i(u)<L_i$, for $0\le u<N$.
+Write $[x]_n$ for the least nonnegative residue of the integer $x$ and put
+\[
+ w_i(u)=[R_i d_i(u)]_n,\qquad W(u)=\sum_{i=1}^m w_i(u).
+\]
+The congruence $W(u)\equiv u\bmod n$ specifies only the residue of this weight. For integers $h\ge0$ define
+\[
+ D_{h,s}=\sum_{\substack{0\le u<N\\u\equiv s\bmod n}} W(u)^h,\qquad
+ H_h(z)=\sum_{s=0}^{n-1}D_{h,s}z^s,
+ \qquad 0\le s<n .
+\]
+We take $x^0=1$, including at zero, so $D_{0,s}$ is the multiplicity. For example, with radices $(2,3,4)$ and modulus $14$, the integers $3$ and $17$ have the same residue. The place contributions to $17$ are $1,4,12$. None wraps, so $W(17)=17$ and $D_{1,3}=20$. At the next residue the top contribution to $18$ is $18$, which wraps to $4$. Thus $D_{1,4}=8$.
+
+Encoding all digits explicitly in one polytope would give a dimension depending on $m$. Our construction uses the integer $u$ as a common index and extracts a prescribed subset of its digits with linear inequalities. We use the fixed-dimensional counting theorem of Barvinok \cite{n22-B} and the lattice-point generating function and monomial substitution theorems of Barvinok and Woods \cite{n22-BW}. Constructing polynomially weighted lattice-point generating functions by differentiation is established in \cite{n22-DHKW}. The digit constraints below keep the dimension bounded when the length of the radix list grows.
+
+\section{Short generating functions when the radix list varies}
+A short rational description here is a list of terms of the form
+$c z^a/\prod_j(1-z^{b_j})$, with rational $c$, integer $a$, nonzero integer $b_j$ and a bounded number of denominator factors. The sum of the terms equals the claimed polynomial as a rational function. Exponents and coefficients are recorded in binary.
+
+\begin{theorem}\label{n22-main}
+Fix $h\ge0$. There is an algorithm which, from the binary inputs $n,L_1,\dots,L_m$, constructs a short rational description of $H_h$ in polynomial bit time and space. For a supplied numerical $s$, it also computes $D_{h,s}$ exactly in polynomial bit time. The polynomial bounds may depend on $h$. For $h\ge1$ a construction using multiplicities alone requires at most $m^h$ polytopes of ambient dimension $2+4h$. For $h=1$ the dimension can be reduced from six to five by one weighted specialization.
+\end{theorem}
+\begin{proof}
+First suppose $h\ge1$. Expand $W(u)^h$ into its $m^h$ ordered monomials. Fix one tuple $(i_1,\ldots,i_h)$ of positions. Introduce integers $s,k$ with
+\[
+ 0\le s<n,\qquad k\ge0,\qquad 0\le u=s+nk<N.
+\]
+Here and below $u$ is a linear expression, not a further variable. For each occurrence $i=i_j$ introduce four integers $q_j,d_j,t_j,v_j$ and require
+\begin{align*}
+ &q_j\ge0,\qquad 0\le d_j<L_i,\\
+ &0\le u-R_{i+1}q_j-R_i d_j<R_i,\\
+ &0\le R_i d_j-nt_j<n,\qquad 1\le v_j\le R_i d_j-nt_j .
+\end{align*}
+All upper strict inequalities on integer expressions can be decreased by one to give closed inequalities. The resulting rational polytope is bounded. Indeed $s,k,d_j$ are bounded by inspection, $q_j$ and $t_j$ are bounded by the floor constraints and $v_j\le n-1$.
+
+For a fixed $u$, the first three variables of each occurrence are unique:
+\[
+ q_j=\lfloor u/R_{i+1}\rfloor,\quad
+ d_j=\lfloor u/R_i\rfloor-L_iq_j,\quad
+ t_j=\lfloor R_i d_j/n\rfloor.
+\]
+There are exactly $w_i(u)$ possible values of $v_j$, including zero choices if the place weight vanishes. Repeated positions have equal $q_j,d_j,t_j$ but independently chosen markers $v_j$. Thus the number of lifts of $u$ equals $\prod_{j=1}^h w_{i_j}(u)$, with every power counted correctly.
+
+Compute the generating function of all lattice points of this polytope, retaining all $2+4h$ coordinates in its exponents, by \cite[Theorem~3.1]{n22-BW}. Send the variable for $s$ to $z$ and all the others to $1$, using regularized monomial substitution \cite[Theorem~2.6]{n22-BW}. The full generating function before substitution is a polynomial because the polytope is bounded. Hence the substitution meets the regularity hypothesis even when individual rational summands have poles there. Each integer point contributes one copy of $z^s$, preserving its multiplicity. Sum the resulting lists over all ordered tuples. This yields exactly $H_h$. To obtain just one coefficient, fix $s$ in the same inequalities and count the lattice points of each resulting bounded polytope by \cite{n22-B}.
+
+For $h=0$ write $N=an+b$ with $0\le b<n$. Each residue has $a+\ind_{s<b}$ representatives. Consequently
+\[
+ H_0(z)=a(1-z^n)/(1-z)+(1-z^b)/(1-z).
+\]
+All endpoint cases, including missing residue classes when $N<n$, are covered.
+
+For the five-dimensional first-moment variant, keep $s,k,q_1,d_1,t_1$ and omit the marker inequality. Retain the inequality $0\le R_i d_1-nt_1<n$. Under monomial substitution the polynomial with all lattice points as monomials becomes
+\[
+ P_i(z,y)=\sum_{0\le u<N} z^{[u]_n}y^{R_i d_i(u)-n\lfloor R_i d_i(u)/n\rfloor}.
+\]
+The exponent map has binary integer coefficients. Then $H_1(z)=\sum_i (y\partial_y P_i)(z,1)$. Differentiating a term differentiates its numerator or one binomial denominator, producing a bounded number of terms with at most one extra denominator factor. The new rational coefficients arise by multiplying the old rational coefficients by binary integer exponents. Numerator and denominator bit lengths therefore remain polynomial. The specialization $y=1$ is again regular on the whole polynomial and is performed by \cite[Theorem~2.6]{n22-BW}.
+
+Finally, all $R_i$ and $N$ are computed by at most $m$ integer multiplications on numbers of at most $1+\sum_i\lceil\log_2 L_i\rceil$ bits. Each fixed-tuple polytope has $O(1+h)$ inequalities and coefficients with bit lengths polynomial in the input length, including $\log n$. For fixed $h$ the dimensions, denominator bounds and the exponents in the fixed-dimensional algorithms are constants. Concatenating at most $m^h$ output lists preserves a polynomial bound. The numerical coefficients themselves are at most $N\max\{1,m(n-1)\}^h$. This accounts for their bit lengths as well.
+\end{proof}
+
+The dependence on a fixed moment order comes from the ordered monomial expansion. The digit positions may be numerous because their place weights are successive radix products. This shared integer index is the reason that unmentioned digits can be removed from a polytope. Arbitrary unrelated coefficients in a linear form do not give that digit extraction identity.
+
+\section{Closed formulas in a box of size between one and two moduli}
+\begin{proposition}
+Suppose $n<N<2n$. Put $\Delta=N-n$, $R=R_m$, and
+$\tau=R\lceil n/R\rceil-n$. Then $0\le\tau\le\Delta$ and, for every $h\ge0$ and $0\le s<n$,
+\begin{equation}\label{n22-closed}
+ D_{h,s}=s^h(1+\ind_{s<\Delta})
+         +\ind_{s<\tau}\big((n+s)^h-s^h\big).
+\end{equation}
+\end{proposition}
+\begin{proof}
+There is always one representative $u=s$, and a second one $u=n+s$ exactly when $s<\Delta$. If $u=s$, each digit contribution is at most $u<n$, so $W(u)=s$. Among the digits of the extra representative only the top one can reach $n$: every lower contribution is less than $R\le N/2<n$. The top contribution is $R\lfloor u/R\rfloor$. It is smaller than $n$ exactly when $u<R\lceil n/R\rceil$, or $s<\tau$. In that case $W(u)=n+s$. Otherwise exactly one modulus is subtracted and $W(u)=s$. Since $N$ is a multiple of $R$ above $n$, $R\lceil n/R\rceil\le N$. Thus $\tau\le\Delta$. Summing the powers gives \eqref{n22-closed}.
+\end{proof}
+
+For the example $(L_1,L_2,L_3)=(2,3,4)$ and $n=14$ we have $\Delta=10$ and $\tau=4$. The second moments at the two residues in the introduction are $3^2+17^2=298$ and $4^2+4^2=32$. If $R$ divides $n$, the threshold is zero and every extra representative contributes the same weight $s$ as the first one.
+
+\begin{thebibliography}{9}
+\bibitem{n22-B} A. I. Barvinok, \emph{A polynomial time algorithm for counting integral points in polyhedra when the dimension is fixed}, Math. Oper. Res. \textbf{19} (1994), 769--779. \href{https://doi.org/10.1287/moor.19.4.769}{doi:10.1287/moor.19.4.769}.
+\bibitem{n22-DHKW} J. A. De Loera, R. Hemmecke, M. K\"oppe and R. Weismantel, \emph{Integer polynomial optimization in fixed dimension}, Math. Oper. Res. \textbf{31} (2006), 147--153. \href{https://arxiv.org/abs/math/0410111}{arXiv:math/0410111}.
+\bibitem{n22-BW} A. Barvinok and K. Woods, \emph{Short rational generating functions for lattice point problems}, J. Amer. Math. Soc. \textbf{16} (2003), 957--979. \href{https://arxiv.org/abs/math/0211146}{arXiv:math/0211146}.
+\end{thebibliography}
+\clearpage
+\endgroup
+\end{document}

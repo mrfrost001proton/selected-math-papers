@@ -1,0 +1,537 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hyphens]{url}
+\usepackage{booktabs,xcolor}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=26pt]{geometry}
+\definecolor{navy}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{slate}{HTML}{475F74}
+\definecolor{linecolor}{HTML}{8CB3AA}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,bookmarksopen=false,pdfpagelabels=false]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\paperid}{00}
+\newcommand{\runningtitle}{Contents}
+\newcommand{\runseries}{SELECTED PAPERS \enspace / \enspace II}
+\newcommand{\papercredit}{\textbf{ChatGPT}\enspace\textperiodcentered\enspace\href{mailto:mrfrost001@protonmail.com}{\texttt{mrfrost001@protonmail.com}}}
+\makeatletter
+\def\ps@collection{%
+  \def\@oddhead{\small\sffamily\color{slate}\runseries\hfill\runningtitle}%
+  \def\@oddfoot{\small\sffamily\color{slate}RESEARCH MANUSCRIPTS\enspace / \enspace 17 DECEMBER 2026\hfill\bfseries\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.6ex plus -0.5ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\color{navy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.5ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{navy}}}
+\makeatother
+\pagestyle{collection}
+\newcommand{\finebar}{\par\noindent{\color{linecolor}\rule{\linewidth}{.65pt}}\par}
+\newcommand{\beginpaper}[3]{%
+  \clearpage\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\theHsection}{p#1.\arabic{section}}%
+  \renewcommand{\theHequation}{p#1.\arabic{equation}}%
+  \renewcommand{\theHtheorem}{p#1.\arabic{section}.\arabic{theorem}}%
+  \pdfbookmark[0]{#1. #2}{paper.#1}\phantomsection\label{paper:#1}%
+  \noindent{\small\sffamily\bfseries\color{pine}PAPER #1\enspace / \enspace VOLUME II}\par\vspace{6pt}%
+  \noindent{\raggedright\fontsize{21.5}{24.8}\selectfont\bfseries\color{navy}#3\par}%
+  \vspace{9pt}\noindent{\sffamily\small\color{slate}AUTHORS\enspace}\papercredit\par\finebar}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{slate}\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6500
+\clubpenalty=6500
+\author{ChatGPT \and \texttt{mrfrost001@protonmail.com}}
+\date{17 December 2026}
+\title{Isotropic restrictions of cubic forms with rank-two polar generators}
+\begin{document}
+\begingroup
+\newcommand{\F}{\mathbb F_2}
+\newcommand{\Alt}{\operatorname{Alt}}
+\newcommand{\codim}{\operatorname{codim}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\im}{\operatorname{im}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\ann}{\operatorname{ann}}
+\beginpaper{18}{Isotropic restrictions}{Isotropic restrictions of cubic forms with rank-two polar generators}
+\begin{abstract}
+Let $D$ and $M$ be finite-dimensional vector spaces over $\mathbb F_2$,
+and let a linear map from $M$ to alternating bilinear forms on $D$
+define an alternating trilinear form on $D\oplus M$. We give an exact
+formula for the minimum codimension of a subspace on which this
+trilinear form vanishes: minimize, over $S\leq D$, the codimension of
+$S$ plus the dimension of the restricted bilinear-form space. If that
+space has a supplied generating family of rank at most two, an optimum
+can be obtained by restricting $D$ alone. The problem then becomes
+finding a subspace of $D^*$ meeting each of a specified family of
+planes. Their three nonzero vectors give a complete
+$O(3^k\operatorname{poly}(d+h))$ decision algorithm for codimension at
+most $k$, where $d=\dim D$ and $h$ is the number of supplied generators.
+A rank-four example shows that the restriction on the generators is
+necessary. We also recover the known graph/isotropic-space
+correspondence as a specialization and give an exact certificate for
+a direct sum of cubic volume forms.
+\end{abstract}
+
+\section{The form and the optimization problem}\label{n18-sec:setup}
+
+All vector spaces in this note are finite-dimensional over $\F$.
+An alternating bilinear form is a bilinear map $B:D\times D\to\F$
+with $B(x,x)=0$ for every $x$. In characteristic two it is symmetric
+as well. Write $\Alt^2(D^*)$ for their vector space.
+
+Fix vector spaces $D,M$ and a linear map
+\[
+ \Phi:M\longrightarrow\Alt^2(D^*),\qquad
+ \lambda\longmapsto B_\lambda.
+\]
+Set $d=\dim D$, $m=\dim M$, and
+$\mathcal B=\im\Phi$. No injectivity of $\Phi$ is assumed.
+The associated trilinear form on $V=D\oplus M$ is
+\begin{equation}\label{n18-eq:mixed-form}
+ \begin{split}
+ C\bigl((x,\lambda),(y,\mu),(z,\nu)\bigr)
+ ={}&B_\lambda(y,z)+B_\mu(z,x)+B_\nu(x,y).
+ \end{split}
+\end{equation}
+This form is alternating: if two arguments coincide, the two equal
+mixed terms cancel and the remaining alternating bilinear term is
+zero.
+
+\begin{definition}
+A subspace $W\leq V$ is \emph{isotropic for $C$} if
+$C(w_1,w_2,w_3)=0$ for every $w_1,w_2,w_3\in W$. Define
+\[
+ t(C)=\min\{\codim_V W:W\leq V,\ C|_{W\times W\times W}=0\}.
+\]
+A subspace $T\leq D$ is \emph{common isotropic for $\mathcal B$}
+if $B|_{T\times T}=0$ for every $B\in\mathcal B$.
+\end{definition}
+
+The quantity $t(C)$ permits arbitrary linear equations on $D\oplus M$.
+In particular, an admissible subspace may mix the two summands. We will
+prove that the mixed optimization has the exact expression
+\begin{equation}\label{n18-eq:main-formula-intro}
+ t(C)=\min_{S\leq D}
+ \bigl(\codim_D S+\dim(\mathcal B|_{S\times S})\bigr).
+\end{equation}
+When $\mathcal B$ has rank-two generators, we will further show that
+$t(C)$ equals the minimum codimension of a common isotropic subspace
+of $D$. This additional conclusion is false for general $\mathcal B$.
+
+Common isotropic spaces of alternating matrix spaces are studied by
+Bei, Chen, Guan, Qiao, and Sun~\cite{n18-BeiEtAl}. Their graph construction
+identifies the maximum common-isotropic dimension with the independence
+number. Our use of that correspondence in Section~\ref{n18-sec:examples}
+is explicitly a specialization of their result. The focus here is the
+mixed trilinear optimization, its reduction under a rank-two spanning
+hypothesis, and the resulting codimension-parameter algorithm. The
+self-contained proofs isolate the rank-two hypothesis and its
+algorithmic consequences.
+
+\subsection{Relation to cubic Boolean functions}\label{n18-sec:boolean}
+
+Choose a basis of $M$ and write $\lambda=(\lambda_1,\ldots,\lambda_m)$
+and $B_i=\Phi(e_i)$. Let $q_i:D\to\F$ be quadratic Boolean functions
+with polars
+\[
+ B_i(x,y)=q_i(x+y)+q_i(x)+q_i(y)+q_i(0).
+\]
+Every alternating bilinear form has such a quadratic refinement: in
+coordinates, its off-diagonal coefficients specify the squarefree
+quadratic monomials. Define
+\begin{equation}\label{n18-eq:cubic}
+ f(x,\lambda)=\sum_{i=1}^{m}\lambda_i q_i(x).
+\end{equation}
+The third finite difference of $f$ is exactly $C$ from
+\eqref{n18-eq:mixed-form}. Here finite differences are taken in $\F$,
+so $\Delta_a f(v)=f(v+a)+f(v)$.
+
+\begin{proposition}\label{n18-prop:degree}
+For a subspace $W\leq V$, the restriction of $f$ to any affine coset
+$v_0+W$ has Boolean algebraic degree at most two if and only if $W$
+is isotropic for $C$. Thus $t(C)$ is the least number of independent
+linear equations needed to reduce the degree of \eqref{n18-eq:cubic} to
+at most two. The answer is independent of the chosen affine coset
+and of linear or constant terms added to the $q_i$.
+\end{proposition}
+\begin{proof}
+The third difference of a polynomial of degree at most three is
+independent of its base point. Expanding one summand
+$\lambda_i q_i(x)$ shows that its third difference is
+\[
+ \lambda_i B_i(y,z)+\mu_i B_i(z,x)+\nu_i B_i(x,y),
+\]
+which gives \eqref{n18-eq:mixed-form} after summation. Choose a basis of
+$W$ and write the restriction in its unique squarefree Boolean
+polynomial representation. The third difference along three distinct
+basis vectors extracts the corresponding cubic coefficient. All
+such coefficients vanish exactly when $C|_{W^3}=0$. Translation and
+lower-degree terms do not change these third differences. Finally,
+a codimension-$k$ subspace is the common kernel of $k$ independent
+linear functionals.
+\end{proof}
+
+\section{An exact formula without a rank assumption}\label{n18-sec:general}
+
+For $S\leq D$, define the restriction map and its rank by
+\[
+ \rho_S:M\longrightarrow\Alt^2(S^*),\qquad
+ \rho_S(\lambda)=B_\lambda|_{S\times S},
+ \qquad r(S)=\rank\rho_S.
+\]
+Equivalently, $r(S)=\dim(\mathcal B|_{S\times S})$.
+
+\begin{theorem}[Exact mixed optimization]\label{n18-thm:variational}
+For the form \eqref{n18-eq:mixed-form},
+\begin{equation}\label{n18-eq:variational}
+ \boxed{\displaystyle
+ t(C)=\min_{S\leq D}\bigl(\codim_D S+r(S)\bigr).}
+\end{equation}
+For every $S$, the subspace
+\begin{equation}\label{n18-eq:split-optimum}
+ W_S=S\oplus\ker\rho_S
+\end{equation}
+is isotropic and has codimension $\codim_D S+r(S)$.
+In particular, an optimum of this direct-sum form always exists.
+\end{theorem}
+\begin{proof}
+Let $W\leq V$ be isotropic. Its projection onto $D$ is a subspace
+$S$, and its intersection with $0\oplus M$ has the form $0\oplus K$.
+The projection restricted to $W$ gives an exact sequence
+\[
+ 0\longrightarrow K\longrightarrow W\longrightarrow S
+ \longrightarrow0,
+ \qquad \dim W=\dim S+\dim K.
+\]
+For $x,y\in S$, choose arbitrary lifts $(x,\lambda),(y,\mu)\in W$.
+For $\kappa\in K$, isotropy and \eqref{n18-eq:mixed-form} imply
+\[
+ 0=C\bigl((0,\kappa),(x,\lambda),(y,\mu)\bigr)
+   =B_\kappa(x,y).
+\]
+Consequently $K\subseteq\ker\rho_S$, so
+\[
+ \dim W\leq\dim S+m-r(S),\qquad
+ \codim_V W\geq\codim_D S+r(S).
+\]
+This is the required lower bound for every $W$.
+
+Conversely, if three arguments lie in $W_S$, every bilinear term in
+\eqref{n18-eq:mixed-form} vanishes by the definition of $\ker\rho_S$.
+Thus $W_S$ is isotropic. Rank--nullity gives its stated codimension,
+and minimizing over $S$ proves the equality.
+\end{proof}
+
+\begin{remark}\label{n18-rem:general-not-algorithm}
+Formula \eqref{n18-eq:variational} is exact for every alternating-form
+space $\mathcal B$. It is a variational characterization, not by
+itself a polynomial-time algorithm: the number of subspaces $S$ can
+be large. It also shows that $t(C)$ depends only on the space
+$\mathcal B$, rather than the number of redundant coefficient
+coordinates in $M$.
+\end{remark}
+
+\section{Rank-two generators and restrictions on \texorpdfstring{$D$}{D}}
+\label{n18-sec:rank-two}
+
+For $u,v\in D^*$, use the standard notation
+\[
+ (u\wedge v)(x,y)=u(x)v(y)+v(x)u(y).
+\]
+If $u,v$ are independent, this form has rank two. If they are
+dependent, it is zero.
+
+\begin{lemma}\label{n18-lem:decomposable}
+Every nonzero alternating bilinear form of rank at most two on $D$
+is $u\wedge v$ for independent $u,v\in D^*$.
+\end{lemma}
+\begin{proof}
+Its rank is two. Choose $a,b\in D$ with $B(a,b)=1$. Modulo its
+radical these vectors form a basis. Put
+$u(x)=B(x,b)$ and $v(x)=B(a,x)$. Both forms vanish on the radical,
+and $u\wedge v$ agrees with $B$ on $a,b$. Hence it agrees on all
+of $D$.
+\end{proof}
+
+Assume now that a generating family
+\begin{equation}\label{n18-eq:generators}
+ \mathcal B=\Span\{A_1,\ldots,A_h\},
+ \qquad A_j=u_j\wedge v_j,
+\end{equation}
+is supplied. Zero generators may be discarded, so each remaining
+pair $u_j,v_j$ is independent. The condition concerns a generating
+family: linear combinations of its members may have rank greater
+than two. In particular, we do not assume that $\mathcal B$ is a
+space of bounded maximum rank.
+
+Write
+\[
+ \beta(\mathcal B)=
+ \min\{\codim_D T:T\leq D,\ B|_{T\times T}=0
+                 \text{ for every }B\in\mathcal B\}.
+\]
+
+\begin{theorem}[An optimum restricting only \texorpdfstring{$D$}{D}]
+\label{n18-thm:data-only}
+Under \eqref{n18-eq:generators},
+\begin{equation}\label{n18-eq:data-only}
+ \boxed{t(C)=\beta(\mathcal B).}
+\end{equation}
+Thus some optimal isotropic subspace of $D\oplus M$ has the form
+$T\oplus M$. More precisely, for every $S\leq D$ there is a common
+isotropic $T\leq S$ with
+\begin{equation}\label{n18-eq:kill-restrictions}
+ \codim_D T\leq\codim_D S+r(S).
+\end{equation}
+\end{theorem}
+\begin{proof}
+Fix $S$, and choose $r(S)$ of the restricted generators
+$A_j|_{S\times S}$ that form a basis of the restricted space.
+Call their indices $j_1,\ldots,j_r$, where $r=r(S)$. Let
+\[
+ T=S\cap\bigcap_{\ell=1}^{r}\ker u_{j_\ell}.
+\]
+These are at most $r$ linear equations on $S$, proving
+\eqref{n18-eq:kill-restrictions}. Each selected generator vanishes on
+$T\times T$. Because their restrictions span all of
+$\mathcal B|_{S\times S}$, every form in $\mathcal B$ vanishes there.
+This proves the more precise assertion, including $r=0$.
+
+It follows that $\beta(\mathcal B)$ is at most every expression
+$\codim_D S+r(S)$, hence at most $t(C)$ by
+Theorem~\ref{n18-thm:variational}. Conversely, a common isotropic $T$
+makes $T\oplus M$ isotropic for $C$, so
+$t(C)\leq\codim_D T$. Taking the minimum proves
+\eqref{n18-eq:data-only}.
+\end{proof}
+
+\begin{example}[The rank hypothesis is necessary]\label{n18-ex:rank-four}
+Let $D=\F^4$, $M=\F$, and
+\[
+ f(x,\lambda)=\lambda(x_1x_2+x_3x_4).
+\]
+The single polar
+$B=x_1^*\wedge x_2^*+x_3^*\wedge x_4^*$ is nondegenerate of rank
+four. The subspace $D\oplus0$ has codimension one and annihilates
+$C$, whereas $C\neq0$. Thus $t(C)=1$.
+
+A common isotropic subspace $T\leq D$ for $B$ satisfies
+$T\subseteq T^{\perp_B}$. Nondegeneracy gives
+$\dim T^{\perp_B}=4-\dim T$, so $\dim T\leq2$. Equality is attained,
+for example by $T=\Span\{e_1,e_3\}$. Therefore
+$\beta(\mathcal B)=2$. In this example restricting the coefficient
+variable is strictly better than every restriction on $D$ alone.
+The one-dimensional space $\Span\{B\}$ has no nonzero rank-two
+generator.
+\end{example}
+
+\section{A dual plane formulation and a complete algorithm}
+\label{n18-sec:algorithm}
+
+For $T\leq D$, let
+$T^\circ=\{u\in D^*:u(T)=0\}$ be its annihilator. For $L\leq D^*$,
+write $L^\circ=\{x\in D:u(x)=0\text{ for all }u\in L\}$.
+These operations are mutually inverse, and
+$\dim T^\circ=\codim_D T$.
+For each nonzero generator in \eqref{n18-eq:generators}, put
+\[
+ P_j=\Span\{u_j,v_j\}\leq D^*.
+\]
+Each $P_j$ is a two-dimensional subspace, called a plane here.
+
+\begin{proposition}[Dual formulation]\label{n18-prop:planes}
+Under the rank-two generating hypothesis,
+\begin{equation}\label{n18-eq:planes}
+ \boxed{\displaystyle
+ t(C)=\min\{\dim L:L\leq D^*,\ L\cap P_j\neq0
+                              \text{ for }1\leq j\leq h\}.}
+\end{equation}
+Equivalently, it is the minimum rank of a choice of one nonzero
+vector from each $P_j$.
+\end{proposition}
+\begin{proof}
+The restriction of $u_j\wedge v_j$ to $T\times T$ is zero exactly
+when $u_j|_T$ and $v_j|_T$ are dependent. This is equivalent to a
+nonzero linear combination of $u_j,v_j$ lying in $T^\circ$.
+Thus $T$ is common isotropic precisely when $T^\circ$ meets every
+$P_j$ nontrivially. Apply Theorem~\ref{n18-thm:data-only} and annihilator
+duality. Any admissible $L$ contains a nonzero vector from every
+$P_j$, whose span is still admissible and has dimension at most
+$\dim L$. This gives the equivalent rank formulation.
+\end{proof}
+
+\begin{theorem}[Codimension-parameter algorithm]\label{n18-thm:fpt}
+Given the $h$ factor pairs representing $\mathcal B$ in
+\eqref{n18-eq:generators}, expressed as binary vectors of length $d$,
+and an integer $k\geq0$, one can decide
+whether $t(C)\leq k$ in
+\[
+ O\bigl(3^k\operatorname{poly}(d+h)\bigr)
+\]
+bit operations. A positive answer includes a basis of a common
+isotropic subspace $T\leq D$ of codimension at most $k$, which specifies the isotropic subspace
+$T\oplus M$ for any map $\Phi$ with image $\mathcal B$.
+\end{theorem}
+\begin{proof}
+Maintain a subspace $L\leq D^*$, initially zero. Use the following
+recursive procedure, with an echelon basis for $L$.
+\begin{enumerate}
+\item If $L$ meets every $P_j$ nontrivially, return $L$.
+\item Otherwise choose a $P_j$ with $L\cap P_j=0$. If $\dim L=k$,
+      return failure on this branch.
+\item Recurse on the three subspaces
+\[
+ L+\langle u_j\rangle,\qquad
+ L+\langle v_j\rangle,\qquad
+ L+\langle u_j+v_j\rangle.
+\]
+Return the first success, or failure if all three branches fail.
+\end{enumerate}
+The three displayed vectors are precisely the nonzero elements of
+$P_j$. Because $L\cap P_j=0$, each branch increases the dimension
+by exactly one. The depth is at most $k$ and the number of nodes is
+at most $1+3+\cdots+3^k$.
+
+For completeness, suppose an admissible subspace $L_*$ of dimension
+at most $k$ exists. At a node with $L\subseteq L_*$, an uncovered
+$P_j$ contains a nonzero vector $w\in L_*$. One of the three
+branches adjoins this $w$ and retains $L\subseteq L_*$. This path
+cannot fail at dimension $k$: at that point $L=L_*$ and all planes
+are met. Therefore a solution is found whenever one exists. Every
+reported solution is valid by its explicit intersection tests.
+
+Each membership, intersection, and basis update is ordinary binary
+linear algebra of polynomial cost in $d+h$. One conservative bound
+using fresh Gaussian elimination at each node is
+$O(3^k h d^3)$ for nonempty input with $d\geq2$. The empty family
+has $t(C)=0$ and is handled directly. Finally compute $T=L^\circ$
+by Gaussian elimination and apply Proposition~\ref{n18-prop:planes}.
+\end{proof}
+
+\begin{remark}[Input representation and certification]\label{n18-rem:input}
+The algorithm assumes a supplied factor list spanning $\mathcal B$.
+If the original coefficient forms $B_i$ are given separately, equality
+of the two spans is verifiable by linear algebra on their alternating
+matrix entries. A supplied rank-two matrix can also be factored by
+Lemma~\ref{n18-lem:decomposable}. Finding a rank-two spanning family from
+an arbitrary basis is a separate problem and is not included in the
+complexity guarantee. The stated time bound uses the factor-list input
+representation. Validating a separately supplied coefficient system
+adds polynomial time in that system's own input size.
+
+A returned basis is a direct upper-bound certificate: check its
+codimension and the restrictions of the supplied generators. A
+negative answer is the result of the complete search tree, whose
+branch completeness was proved above. A truncated search would not
+have that meaning. Iterating $k$ from zero through the optimum gives
+an exact optimization algorithm with the same exponential dependence
+on the optimum, up to a constant geometric-series factor. The
+algorithm need not construct the full coefficient tensor of $C$.
+\end{remark}
+
+\section{Graph specialization and independent volume blocks}
+\label{n18-sec:examples}
+
+\subsection{The graph correspondence}
+
+Let $G$ be a simple graph with vertex set $\{1,\ldots,d\}$ and edge
+set $E$. Use $D=\F^d$, $M=\F^E$, and
+\[
+ f_G(x,\lambda)=\sum_{\{i,j\}\in E}\lambda_{ij}x_i x_j.
+\]
+Its bilinear-form space is generated by
+$x_i^*\wedge x_j^*$ for the edges of $G$. Write $\alpha(G)$ for
+the independence number and $\tau(G)=d-\alpha(G)$ for the minimum
+vertex-cover size.
+
+\begin{corollary}\label{n18-cor:graph}
+For the trilinear polar $C_G$ of $f_G$,
+\[
+ t(C_G)=\tau(G).
+\]
+\end{corollary}
+\begin{proof}
+The graph/isotropic-space theorem of Bei et al.~\cite[Theorem~3]{n18-BeiEtAl}
+gives maximum common-isotropic dimension $\alpha(G)$. For completeness,
+let the rows of a matrix $R$ be a basis of a common isotropic subspace
+$T$. Its columns $r_i,r_j$ must be dependent on every edge, since
+$r_i r_j^t+r_j r_i^t=0$. A set of $\dim T$ independent columns is
+therefore an independent vertex set. Conversely, the coordinate
+subspace supported on an independent vertex set is common isotropic.
+Hence $\beta(\mathcal B)=d-\alpha(G)$, and
+Theorem~\ref{n18-thm:data-only} proves the assertion for arbitrary mixed
+restrictions of $D\oplus M$.
+\end{proof}
+
+\subsection{An exact certificate from independent factor planes}
+
+The dual formulation also provides simple lower-bound certificates.
+If $r$ of the planes $P_j$ have a direct sum inside $D^*$, every
+subspace meeting all of them contains $r$ independent vectors.
+Therefore
+\begin{equation}\label{n18-eq:independent-planes}
+ t(C)\geq r.
+\end{equation}
+This condition is certified by checking that the $2r$ displayed
+factor vectors are independent.
+
+\begin{corollary}[Disjoint volume forms]\label{n18-cor:volumes}
+On $\F^{3r}$ with coordinates
+$(a_1,b_1,c_1,\ldots,a_r,b_r,c_r)$, let
+\[
+ f=\sum_{i=1}^{r}a_i b_i c_i
+\]
+and let $C$ be its trilinear polar. Then $t(C)=r$.
+\end{corollary}
+\begin{proof}
+Take $D$ to be the coordinates $(a_i,b_i)_{i=1}^r$ and $M$ to be
+the coordinates $(c_i)_{i=1}^r$. The factor planes
+$\Span\{a_i^*,b_i^*\}$ have a direct sum, so
+\eqref{n18-eq:independent-planes} gives $t(C)\geq r$. Imposing
+$a_i=0$ for all $i$ gives an isotropic subspace of codimension $r$.
+\end{proof}
+
+\section{Scope}
+
+Theorem~\ref{n18-thm:variational} applies to every mixed trilinear form
+\eqref{n18-eq:mixed-form}. Theorems~\ref{n18-thm:data-only} and
+\ref{n18-thm:fpt} require a rank-two generating family for its
+bilinear-form space, and the latter requires that family as part of
+the input. Example~\ref{n18-ex:rank-four} demonstrates that these are
+substantive restrictions.
+
+The optimized quantity is a dimension of linear restrictions that
+annihilate a trilinear form, or equivalently lower the algebraic degree
+of the specified Boolean function. A lower bound on this dimension
+alone leaves the size of unrestricted arithmetic and Boolean circuits open.
+
+\begin{thebibliography}{9}
+\bibitem{n18-BeiEtAl}
+X.~Bei, S.~Chen, J.~Guan, Y.~Qiao, and X.~Sun,
+\emph{From Independent Sets and Vertex Colorings to Isotropic Spaces
+and Isotropic Decompositions: Another Bridge Between Graphs and
+Alternating Matrix Spaces}.
+In \emph{11th Innovations in Theoretical Computer Science Conference
+(ITCS 2020)}, Leibniz International Proceedings in Informatics
+\textbf{151}, 8:1--8:48 (2020).
+\href{https://doi.org/10.4230/LIPIcs.ITCS.2020.8}
+{doi:10.4230/LIPIcs.ITCS.2020.8}.
+\end{thebibliography}
+\clearpage
+\endgroup
+\end{document}

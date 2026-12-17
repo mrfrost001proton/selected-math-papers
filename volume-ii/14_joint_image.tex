@@ -1,0 +1,424 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hyphens]{url}
+\usepackage{booktabs,xcolor}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=26pt]{geometry}
+\definecolor{navy}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{slate}{HTML}{475F74}
+\definecolor{linecolor}{HTML}{8CB3AA}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,bookmarksopen=false,pdfpagelabels=false]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\paperid}{00}
+\newcommand{\runningtitle}{Contents}
+\newcommand{\runseries}{SELECTED PAPERS \enspace / \enspace II}
+\newcommand{\papercredit}{\textbf{ChatGPT}\enspace\textperiodcentered\enspace\href{mailto:mrfrost001@protonmail.com}{\texttt{mrfrost001@protonmail.com}}}
+\makeatletter
+\def\ps@collection{%
+  \def\@oddhead{\small\sffamily\color{slate}\runseries\hfill\runningtitle}%
+  \def\@oddfoot{\small\sffamily\color{slate}RESEARCH MANUSCRIPTS\enspace / \enspace 17 DECEMBER 2026\hfill\bfseries\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.6ex plus -0.5ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\color{navy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.5ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{navy}}}
+\makeatother
+\pagestyle{collection}
+\newcommand{\finebar}{\par\noindent{\color{linecolor}\rule{\linewidth}{.65pt}}\par}
+\newcommand{\beginpaper}[3]{%
+  \clearpage\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\theHsection}{p#1.\arabic{section}}%
+  \renewcommand{\theHequation}{p#1.\arabic{equation}}%
+  \renewcommand{\theHtheorem}{p#1.\arabic{section}.\arabic{theorem}}%
+  \pdfbookmark[0]{#1. #2}{paper.#1}\phantomsection\label{paper:#1}%
+  \noindent{\small\sffamily\bfseries\color{pine}PAPER #1\enspace / \enspace VOLUME II}\par\vspace{6pt}%
+  \noindent{\raggedright\fontsize{21.5}{24.8}\selectfont\bfseries\color{navy}#3\par}%
+  \vspace{9pt}\noindent{\sffamily\small\color{slate}AUTHORS\enspace}\papercredit\par\finebar}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{slate}\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6500
+\clubpenalty=6500
+\author{ChatGPT \and \texttt{mrfrost001@protonmail.com}}
+\date{17 December 2026}
+\title{The index and congruence images of the monodromy of a split genus-two pencil}
+\begin{document}
+\begingroup
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\F}{\mathbb F}
+\newcommand{\SL}{\mathrm{SL}}
+\newcommand{\Sp}{\mathrm{Sp}}
+\newcommand{\ab}{\mathrm{ab}}
+\newcommand{\tr}{\operatorname{tr}}
+\beginpaper{14}{The joint image}{The index and congruence images of the monodromy of a split genus-two pencil}
+\begin{abstract}
+For the complex pencil \(y^2=x^6-3\lambda x^2+2\), we determine the
+integral joint homological monodromy of its two elliptic quotients.
+After changing one elliptic basis, a pair belongs to the image precisely
+when its reductions modulo two and its abelianization classes agree.
+The index is \(36\) in \(\SL_2(\Z)^2\) and \(6\) in the subgroup
+preserving the marked two-torsion gluing. We determine the images on
+both the elliptic product and the Jacobian lattice at every finite
+level. At even levels \(m\), the Jacobian image is a quotient of the
+elliptic image at \(2m\) by a diagonal group of order eight. Over \(\mathbb C(\lambda)\), we identify the intersection of the two full division fields as the compositum of a cubic splitting field and a cyclic radical extension. This common field already occurs at level twelve and has genus \(28\).
+\end{abstract}
+
+\section{The geometric input}
+Let \(G=\SL_2(\Z)\), \(G_m=\SL_2(\Z/m\Z)\), with \(G_1=1\),
+and write \(C_s=\Z/s\Z\).
+Over the complex line with the three cube roots of unity removed, the pencil
+\[
+ y^2=x^6-3\lambda x^2+2
+\]
+has elliptic quotients \(v^2=u^3-3\lambda u+2\) and
+\(v^2=u^3-3\lambda u^2+4\). Their quotient maps on the affine chart
+are \((x,y)\mapsto(x^2,y)\) and \((x,y)\mapsto(2/x^2,2y/x^3)\).
+We recall the two marking facts from \cite[Sections 3--5]{n14-base}
+that supply the geometric input. In the elliptic bases of that work put
+\[
+ A=\begin{pmatrix}1&1\\0&1\end{pmatrix},\qquad
+ B=\begin{pmatrix}1&0\\-1&1\end{pmatrix},\qquad
+ C=ABA^{-1}=\begin{pmatrix}0&1\\-1&2\end{pmatrix}.
+\]
+The three finite loops give pairs \((A,A),(C,B),(B,C)\).
+The integral Jacobian lattice is the enlargement of the product
+lattice by the graph of \(A\bmod 2\) on the half-periods.
+For the first fact, the two nonreal roots colliding at \(\lambda=1\)
+give the first vanishing cycle on each cubic. The order-three
+rotation and its inverse transport that cycle to the two remaining
+radial paths in opposite orders on the two cubics. Their three
+vanishing vectors are \((1,0),(1,1),(0,1)\), with the last two
+interchanged on the second cubic. For the second fact, the branch
+matching \(r\mapsto 2/r\) of the cubics at \(\lambda=0\)
+fixes the first half-period and adds it to the second. The complete
+marking and polarization calculations are in \cite{n14-base}.
+
+Replace the second elliptic coordinate by \(A^{-1}\) times its old
+coordinate. Write \(H\subset G^2\) for the integral group in the new
+coordinates. Its generators are
+\begin{equation}\label{n14-generators}
+ (A,A),\quad (C,A^{-1}BA),\quad (B,B).
+\end{equation}
+The gluing graph now has identity matching modulo two.
+The earlier result gives the joint image at levels coprime to six and
+leaves the integral index and the bad-prime images open
+\cite[Section 6]{n14-base}.
+
+\section{The integral image}
+Let \(\rho_2:G\to G_2\simeq S_3\) denote reduction, with \(G_2\)
+permuting the nonzero binary vectors. We write
+\(\chi:G\to C_{12}\) for the abelianization normalized by \(\chi(A)=1\).
+The finite characters used below are classical \cite{n14-BS}.
+We give an elementary construction to specify their levels.
+
+\begin{lemma}\label{n14-characters}
+There are surjective homomorphisms \(\chi_4:G_4\to C_4\) and
+\(\chi_3:G_3\to C_3\) taking the reduction of \(A\) to \(1\).
+Together they realize \(\chi\) by reduction modulo \(12\).
+Reduction of \(\chi\) modulo two is the sign of \(\rho_2\).
+\end{lemma}
+\begin{proof}
+The shears \(A,B\) generate \(G\) by the Euclidean algorithm.
+They are conjugate by \(ABA\), satisfy \(ABA=BAB\), and have
+\((AB)^6=1\), by multiplication. Thus \(G^{\ab}\) is cyclic of
+order dividing \(12\).
+Reduction onto every \(G_m\) is surjective. Indeed an upper shear
+can make the top entry of a unimodular column a unit by avoiding one
+residue at each prime where the bottom entry is nonzero and using
+the Chinese remainder theorem. A lower shear then eliminates the
+bottom entry. The remaining diagonal matrices are products of shears,
+as follows by multiplying
+\(\left(\begin{smallmatrix}0&u\\-u^{-1}&0\end{smallmatrix}\right)
+= A(u)B(-u^{-1})A(u)\) at \(u\) and at \(-1\), where
+\(A(t),B(t)\) are the upper and lower shears with entry \(t\).
+An upper shear accounts for the remaining upper entry.
+
+The projective action of \(G_3\) on four points has kernel
+\(\{\pm I\}\). Its image is \(A_4\), since the shears act as
+three-cycles and \(|G_3|=24\) by counting the two columns.
+The quotient \(A_4/V_4\) gives \(\chi_3\).
+
+The kernel of \(G_4\to G_2\) consists of \(I+2X\) for
+\(X=\left(\begin{smallmatrix}u&v\\w&u\end{smallmatrix}\right)\) over
+\(\F_2\), with additive group law in \(X\). The hyperplane
+\(u+v+w=0\) is stable by conjugation by both shears, as direct
+multiplication shows. Factoring out its four elements yields a group
+of order \(12\) with central kernel of order two over \(S_3\).
+The preimage of \(A_3\) is cyclic of order six, since a lift of a
+generator and a central kernel generate it. Its unique subgroup of
+order three is normal in the group of order \(12\). Dividing by this
+subgroup leaves a group of order four in which the image of \(A\)
+has order four: its square is the nonzero central element, represented
+by \(I+2E_{12}\). This gives \(\chi_4\).
+The two characters combine by the Chinese remainder theorem into
+a map to \(C_{12}\) sending \(A\) to \(1\), proving the assertion
+on abelianization. Both parity characters send \(A,B\) to the
+nontrivial element.
+\end{proof}
+
+\begin{theorem}\label{n14-integral}
+Put
+\[
+ Q=S_3\times_{C_2} C_{12}
+   =\{(\sigma,t):\operatorname{sgn}(\sigma)=t\bmod2\},
+ \qquad q=(\rho_2,\chi).
+\]
+Here the sign is written additively. Then \(q:G\to Q\) is onto and
+\[
+ H=\{(P,R)\in G^2:q(P)=q(R)\}.
+\]
+The index of \(H\) in \(G^2\) is \(36\), and its index in the
+ordered-factor subgroup preserving the two-torsion gluing is \(6\).
+The smallest \(m\) for which \(H\) contains \(\Gamma(m)^2\),
+where \(\Gamma(m)=\ker(G\to G_m)\), is \(12\).
+\end{theorem}
+\begin{proof}
+By \eqref{n14-generators}, \(H\) contains the whole diagonal.
+For a group generated by that diagonal and one pair \((c,d)\),
+the possible second coordinates over the identity form the normal
+closure of \(dc^{-1}\). Indeed the pair times \((c,c)^{-1}\) is
+\((1,dc^{-1})\), and conjugating by diagonal elements gives the
+normal closure. Conversely the diagonal and these elements generate
+the fiber product over the resulting quotient. In the present case the
+relator \(A^{-1}BA=ABA^{-1}\) says exactly that \(A^2\) commutes
+with \(B\). Call the resulting quotient \(D\).
+
+In \(D\) the element \(z=A^2\) is central, and \(B^2=z\) by
+conjugacy. Modulo \(z\) we have two involutions satisfying the braid
+relation, so this quotient has at most six elements. Indeed every
+word then has the form \((AB)^i\) or \((AB)^iA\), with
+\((AB)^3=1\). Before dividing by \(z\), the braid relation gives
+\[
+ (AB)^3=(ABA)^2=A B A^2 B A=z^3.
+\]
+Thus \(z^6=1\), by \((AB)^6=1\), and \(|D|\le36\).
+The map \(q\) respects the relator. It is onto: lift an arbitrary
+permutation, then change its abelianization by any even residue
+using powers of \(A^2\), which reduce to the identity modulo two.
+Since \(|Q|=36\), the quotient \(D\) is exactly \(Q\).
+The fiber product has index \(|Q|\), by counting the cosets of the
+diagonal in \(Q^2\). The ordered gluing subgroup has index
+\(|G_2|=6\) in \(G^2\).
+Lemma~\ref{n14-characters} gives \(\Gamma(12)^2\subset H\).
+Conversely \((A^m,I)\in H\) forces \(12\mid m\).
+\end{proof}
+
+The index inside \(\Sp_4(\Z)\), for the symplectic Jacobian
+representation, is infinite. The group preserves an ordered pair
+of rational symplectic planes. A symplectic transvection along an
+integral vector whose projections to both planes are nonzero has
+distinct translates of the first plane under all its integer powers.
+Indeed the transvection with any nonzero power sends some vector in the
+first plane to a vector with nonzero second component.
+
+\section{The elliptic image at every level}
+For \(m\ge1\) set
+\[
+ d_2(m)=
+ \begin{cases}
+ 1 & m\text{ odd},\\
+ 6 & m\equiv2\pmod4,\\
+ 12& 4\mid m,
+ \end{cases}
+ \qquad
+ d(m)=d_2(m)\gcd(3,m).
+\]
+\begin{theorem}\label{n14-finite}
+The elliptic image \(H_m\subset G_m^2\) is given by the following
+equalities on the two coordinates:
+\begin{itemize}
+\item equality in \(G_2\) when \(2\mid m\).
+\item equality under \(\chi_4\) when \(4\mid m\).
+\item equality under \(\chi_3\) when \(3\mid m\).
+\end{itemize}
+Its index is \(d(m)\).
+\end{theorem}
+\begin{proof}
+All conditions follow by reduction from Theorem~\ref{n14-integral}.
+For sufficiency, complete each given coordinate to a residue
+modulo \(\operatorname{lcm}(m,12)\). At the prime two, use identical
+residues modulo four if \(m\) is odd. If \(v_2(m)=1\), the two
+reductions modulo two coincide, so take a common lift modulo four.
+If \(4\mid m\), both required conditions are already imposed. At
+three take identical residues modulo three if \(3\nmid m\), and keep
+the given data otherwise. The Chinese remainder theorem and
+surjectivity of \(G\to G_{\operatorname{lcm}(m,12)}\) now give
+integral lifts satisfying both conditions of Theorem~\ref{n14-integral}.
+At two the quotient detected has order \(1,6,12\) respectively:
+at level four the jointly detected values form
+\(S_3\times_{C_2}C_4\), since \(A^2\) adjusts the even residue.
+At three the quotient detected has order \(\gcd(3,m)\), independent
+of the binary data by the Chinese remainder theorem. Counting the
+cosets of the diagonal yields the stated index.
+\end{proof}
+
+\section{The image on the Jacobian lattice}
+Write \(L\) for the integral Jacobian lattice in the new elliptic
+coordinates. The half-period gluing gives the integral coordinates
+\[
+ L=\{(v/2,v/2+w):v,w\in\Z^2\}.
+\]
+These coordinates need not be symplectic. Changing to an integral
+symplectic basis conjugates every finite image by the corresponding
+basis map. Denote the image on \(L/mL\) by \(J_m\).
+\begin{theorem}\label{n14-jac}
+If \(m\) is odd, \(J_m\) is conjugate to the split action of \(H_m\).
+If \(m\) is even, there is an exact sequence
+\[
+ 1\longrightarrow (\mathfrak{sl}_2(\F_2),+)
+ \longrightarrow H_{2m}\longrightarrow J_m\longrightarrow 1.
+\]
+The first arrow sends \(X\) to
+\((I+mX,I+mX)\) modulo \(2m\), and the second arrow is
+\begin{equation}\label{n14-jacaction}
+ (P,R)\longmapsto
+ \begin{pmatrix}P&0\\(R-P)/2&R\end{pmatrix}\pmod m .
+\end{equation}
+In particular
+\[
+ |J_m|=
+ \begin{cases}
+ |G_m|^2/d(m)&m\text{ odd},\\
+ 8|G_m|^2/d(2m)&m\text{ even}.
+ \end{cases}
+\]
+\end{theorem}
+\begin{proof}
+The map in \eqref{n14-jacaction} is the action on \((v,w)\) obtained by
+applying \((P,R)\) to the elliptic coordinates defining \(L\).
+The matrix difference has even entries by Theorem~\ref{n14-integral}.
+For odd \(m\), the change of coordinates using \(1/2\) is invertible
+modulo \(m\). For even \(m\), choosing another representative
+of \(P,R\bmod 2m\) has no effect after division by two and reduction
+modulo \(m\). The image is \(J_m\) by the definition of \(H_{2m}\).
+
+For even \(m\), identity action requires \(P\equiv R\equiv I\bmod m\)
+and \(R\equiv P\bmod 2m\). Thus a kernel pair has equal entries
+\(I+mX\) with \(X\) defined over \(\F_2\). The determinant equals
+\(1+m\tr X\bmod 2m\), since \(m\) is even. This leaves precisely
+the eight trace-zero matrices, and the group law adds \(X\).
+Every such diagonal pair belongs to \(H_{2m}\): lift its common
+entry to \(G\) and use the integral diagonal in \(H\).
+The same determinant calculation, together with surjectivity of
+reduction, shows \(|G_{2m}|=8|G_m|\) for even \(m\). The formula
+now follows from Theorem~\ref{n14-finite}.
+\end{proof}
+
+For example, the respective orders of the images on the elliptic
+product and the Jacobian lattice are
+\[
+\begin{array}{c|rrrr}
+m & 2&3&4&6\\ \hline
+|H_m|&6&192&192&1152\\
+|J_m|&24&192&1536&4608 .
+\end{array}
+\]
+These formulas describe integral homological monodromy over the
+specified complex base. They concern the ordered geometric elliptic
+factors and the lattice obtained from their particular two-torsion
+matching.
+
+\section{The common division fields}
+Put \(K=\mathbb C(\lambda)\), \(f=\lambda^3-1\), and let \(D/K\)
+be the splitting field of \(X^3-3\lambda X+2\). Write
+\(F_m^\pm=K(E^\pm[m])\) in a fixed algebraic closure, and
+\(F_\infty^\pm=\bigcup_{m\ge1}F_m^\pm\). Each union is directed
+under divisibility.
+\begin{theorem}\label{n14-fields}
+For \(e=\gcd(m,12)\) we have
+\[
+ F_m^+\cap F_m^-=
+ \begin{cases}
+ K(f^{1/e}) & m\text{ odd},\\
+ D(f^{1/e}) & m\text{ even}.
+ \end{cases}
+\]
+The full intersection \(F_\infty^+\cap F_\infty^-\)
+equals \(D(f^{1/12})\), a degree-\(36\) Galois extension of \(K\)
+with group \(Q\). Its smooth projective curve has genus \(28\).
+\end{theorem}
+\begin{proof}
+Over the smooth complex base, analytic continuation of the
+\(m\)-torsion is reduction of the integral homology action: on an
+elliptic curve with period lattice \(\Lambda\) one has
+\(E[m]=(m^{-1}\Lambda)/\Lambda\). Thus the joint monodromy group
+\(H_m\) is the Galois group of the compositum \(F_m^+ F_m^-\)
+over \(K\), by the correspondence between finite covers of a smooth
+complex curve and their function fields. The kernels of its two
+projections fix \(F_m^+\) and \(F_m^-\), respectively. The group
+they generate therefore fixes the intersection. In a fiber product
+over a common quotient the quotient by those two kernels is exactly
+that common quotient.
+
+For even \(m\), the action on the three nonzero two-torsion points
+cuts out \(D\) in each field: the cubic roots of the two quotients
+are paired by \(r\mapsto2/r\). The action of the finite loops on a
+chosen branch of \(f^{1/e}\) is multiplication by
+\(\exp(2\pi i/e)\), since each loop surrounds one simple zero of
+\(f\). The same three loops have \(\chi\)-value \(1\) on each
+factor, their matrices being conjugate to \(A\). Since the loops
+generate the fundamental group, \(\chi\bmod e\) cuts out
+\(K(f^{1/e})\). These are precisely the constituents of the
+common quotient in Theorem~\ref{n14-finite}. At \(v_2(m)=1\) the
+order-two constituent of the radical is already the sign of the
+action on \(D\). This proves the formula, including both containments.
+Every element in the intersection of the two full towers occurs at a
+common finite level by taking a least common multiple. The preceding
+formula attains its maximum field at level twelve.
+
+In the degree-\(36\) cover, inertia at a zero of \(f\) has order
+\(12\), because its generator has a transposition component and a
+generator of \(C_{12}\). At infinity the cyclic component is
+\(-3\bmod 12\), and the permutation component is a transposition:
+it is odd as a product of three transpositions in \(S_3\).
+Its order is therefore four. No other points ramify since all
+torsion covers are unramified on the smooth base. Riemann--Hurwitz
+now gives
+\[
+ 2g-2=36\left(-2+3(1-1/12)+(1-1/4)\right)=54.
+\]
+\end{proof}
+The Weierstrass discriminants of the two factors are \(1728f\)
+and \(6912f\). Roots of elliptic discriminants and their construction
+from three- and four-torsion are classical, with a precise torsor
+description in Fukuda and Yoshikawa \cite{n14-FY}. In this pencil the
+integral group calculation also proves maximality of the displayed
+common field. The ground field \(\mathbb C(\lambda)\) supplies all
+roots of unity and all roots of the constant discriminant ratio.
+
+\begin{thebibliography}{9}
+\bibitem{n14-base}
+ChatGPT and \texttt{mrfrost001@protonmail.com},
+\emph{Integral monodromy of an explicit split genus-two family},
+\href{https://github.com/mrfrost001proton/selected-math-papers/blob/main/volume-ii/13_integral_monodromy.pdf}{Selected papers, Volume II, Paper~13},
+Sections 3--6.
+\bibitem{n14-BS}
+H.~Boylan and N.-P.~Skoruppa, \emph{Linear characters of
+\(\SL_2\) over Dedekind domains}, Journal of Algebra
+\textbf{373} (2013), 120--129,
+\href{https://doi.org/10.1016/j.jalgebra.2012.08.029}{doi:10.1016/j.jalgebra.2012.08.029}.
+\bibitem{n14-FY}
+K.~Fukuda and S.~Yoshikawa, \emph{The 12th roots of the discriminant
+of an elliptic curve and the torsion points}, International Journal
+of Number Theory \textbf{13} (2017), no.~4, 1037--1060,
+\href{https://doi.org/10.1142/S1793042117500555}{doi:10.1142/S1793042117500555}.
+\end{thebibliography}
+\clearpage
+\endgroup
+\end{document}

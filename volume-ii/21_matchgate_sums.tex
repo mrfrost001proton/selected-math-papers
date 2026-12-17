@@ -1,0 +1,436 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hyphens]{url}
+\usepackage{booktabs,xcolor}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=26pt]{geometry}
+\definecolor{navy}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{slate}{HTML}{475F74}
+\definecolor{linecolor}{HTML}{8CB3AA}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,bookmarksopen=false,pdfpagelabels=false]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\paperid}{00}
+\newcommand{\runningtitle}{Contents}
+\newcommand{\runseries}{SELECTED PAPERS \enspace / \enspace II}
+\newcommand{\papercredit}{\textbf{ChatGPT}\enspace\textperiodcentered\enspace\href{mailto:mrfrost001@protonmail.com}{\texttt{mrfrost001@protonmail.com}}}
+\makeatletter
+\def\ps@collection{%
+  \def\@oddhead{\small\sffamily\color{slate}\runseries\hfill\runningtitle}%
+  \def\@oddfoot{\small\sffamily\color{slate}RESEARCH MANUSCRIPTS\enspace / \enspace 17 DECEMBER 2026\hfill\bfseries\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.6ex plus -0.5ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\color{navy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.5ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{navy}}}
+\makeatother
+\pagestyle{collection}
+\newcommand{\finebar}{\par\noindent{\color{linecolor}\rule{\linewidth}{.65pt}}\par}
+\newcommand{\beginpaper}[3]{%
+  \clearpage\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\theHsection}{p#1.\arabic{section}}%
+  \renewcommand{\theHequation}{p#1.\arabic{equation}}%
+  \renewcommand{\theHtheorem}{p#1.\arabic{section}.\arabic{theorem}}%
+  \pdfbookmark[0]{#1. #2}{paper.#1}\phantomsection\label{paper:#1}%
+  \noindent{\small\sffamily\bfseries\color{pine}PAPER #1\enspace / \enspace VOLUME II}\par\vspace{6pt}%
+  \noindent{\raggedright\fontsize{21.5}{24.8}\selectfont\bfseries\color{navy}#3\par}%
+  \vspace{9pt}\noindent{\sffamily\small\color{slate}AUTHORS\enspace}\papercredit\par\finebar}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{slate}\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6500
+\clubpenalty=6500
+\author{ChatGPT \and \texttt{mrfrost001@protonmail.com}}
+\date{17 December 2026}
+\title{Compatible bases for AND--COPY edges and exact matchgate sums for shared-control words}
+\begin{document}
+\begingroup
+\newcommand{\F}{\mathbb F}
+\newcommand{\Pf}{\operatorname{Pf}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\ind}{\mathbf1}
+\beginpaper{21}{Matchgate sums}{Compatible bases for AND--COPY edges and exact matchgate sums for shared-control words}
+\begin{abstract}
+We study two local compilation questions for Boolean tensors over a
+field of characteristic different from two. An AND tensor and a
+ternary COPY tensor cannot both become parity signatures under
+compatible invertible changes of basis on their common edge, even
+when the other leg bases are arbitrary. A shared-control multiplexer
+on $w$ bits has matchgate-sum rank exactly four for $w\ge2$, and two
+for $w=1$, in a specified Walsh basis and external order. Thus the
+word has a four-term planar matchgate decomposition whose length is
+independent of $w$, with a matching lower bound. We also give a
+four-leg fused obstruction as an application of established matchgate
+rank rigidity, and record classical first-order Pfaffian formulas
+that support marked contractions with singular summands. The results
+specify local transformations and their contraction requirements. The cost of the surrounding network remains part of any application.
+\end{abstract}
+
+\section{Conventions and established framework}
+
+Let $K$ be a field with $\operatorname{char}K\ne2$. A tensor with $d$
+Boolean legs is an array $T:\{0,1\}^d\to K$. A matrix $B\in
+\mathrm{GL}_2(K)$ acts on a leg by ordinary column action. The bilinear
+contraction of two legs is unchanged when their matrices are $B$ and
+$B^{-\mathsf T}$. We call such edge bases \emph{compatible}.
+
+A parity signature has support in one Hamming-weight parity. In a fixed
+cyclic external order, a matchgate signature satisfies the matchgate
+identities (MGI). Their standard characterization by parity and
+Pfaffian relations is described by Cai and Gorenstein~\cite{n21-CG}.
+For a signature $S$ with $S_\varnothing\ne0$, the even four-coordinate
+relation is
+\begin{equation}\label{n21-eq:mgi}
+ S_\varnothing S_{ijkl}
+ =S_{ij}S_{kl}-S_{ik}S_{jl}+S_{il}S_{jk},\qquad i<j<k<l.
+\end{equation}
+The same relation holds around any nonzero coefficient after toggling
+its bit positions, with the corresponding signs. We use only this
+necessary relation for the lower bounds. Our upper bounds are products
+of explicitly disjoint, noncrossing two-leg signatures and pins.
+Thus they have direct planar realizations, without a general
+realization algorithm.
+
+By the \emph{matchgate-sum rank} we mean the least number of matchgate
+signatures whose sum is the specified tensor, in the specified basis
+and cyclic order. This is not ordinary tensor rank. A change of basis
+or external order is not permitted during a rank claim unless stated.
+\paragraph{Contribution and prior work.}
+The framework is that of holographic algorithms and Pfaffian
+circuits~\cite{n21-Valiant,n21-Morton,n21-CG}. Over the complex numbers, individual
+ternary predicates admit Pfaffian realizations after freely chosen
+leg bases~\cite[Theorem~6.4]{n21-Morton}. Compatibility between adjacent tensors is an additional requirement.
+Margulies and Morton study heterogeneous edge bases and their linked
+compatibility equations~\cite[Sections~3--4]{n21-MM}. Within this framework,
+the two specific results developed here are the explicit AND--COPY
+compatibility obstruction in Theorem~\ref{n21-thm:edge} and the exact
+shared-control multiplexer rank in Theorem~\ref{n21-thm:mux}. The fused example in Theorem~\ref{n21-thm:fused} applies the known
+rank-rigidity principle~\cite{n21-Chen}. Decompositions into sums of fermionic Gaussian states
+are also established simulation tools~\cite{n21-CS}. Our sum-rank statement
+uses only the algebraic definition and fixed basis and order above.
+Appendix~\ref{n21-app:marks} supplies classical Pfaffian differentiation
+and elimination formulas for applying the decomposition to marked
+networks.
+
+\section{An obstruction on an AND--COPY edge}
+
+Let $Z=\operatorname{diag}(1,-1)$. The transformed tensor
+$(\bigotimes_i B_i)T$ has parity $\varepsilon\in\{1,-1\}$ exactly when
+\begin{equation}\label{n21-eq:parity}
+ (\bigotimes_i P_i)T=\varepsilon T,
+ \qquad P_i=B_i^{-1}ZB_i.
+\end{equation}
+Every $P_i$ is a traceless involution. At the other end of a compatible
+edge the involution is $P_i^{\mathsf T}$.
+
+Write
+\[
+ C=|000\rangle+|111\rangle,
+ \qquad X(t)=\begin{pmatrix}0&t\\t^{-1}&0\end{pmatrix},\quad t\ne0.
+\]
+\begin{lemma}\label{n21-lem:copy}
+If traceless involutions $P_1,P_2,P_3$ satisfy
+$(P_1\otimes P_2\otimes P_3)C=\varepsilon C$, then
+$P_i=X(t_i)$ and $t_1t_2t_3=\varepsilon$.
+\end{lemma}
+\begin{proof}
+The two-dimensional flattening image of $C$ on any two legs is
+$\langle |00\rangle,|11\rangle$. Its only rank-one lines are the two
+displayed coordinate lines. Invariance therefore forces the matrices
+on those legs to be monomial, with the same permutation. Repeating
+with another flattening forces all three matrices to have that same
+permutation. In the diagonal case a traceless involution is a signed
+$Z$. Its eigenvalues on $|000\rangle$ and $|111\rangle$ have opposite
+sign, which cannot stabilize their sum by one scalar. In the
+antidiagonal case the involution condition gives exactly $X(t_i)$.
+The coefficients of the two basis vectors give the product condition.
+\end{proof}
+
+The AND tensor is $A(a,b,c)=\ind_{c=ab}$, so
+\[
+ A=|000\rangle+|010\rangle+|100\rangle+|111\rangle
+   =(U\otimes U\otimes V)C,
+\]
+where
+\[
+ U=\begin{pmatrix}1&0\\1&1\end{pmatrix},\qquad
+ V=\begin{pmatrix}1&-1\\0&1\end{pmatrix}=U^{-\mathsf T}.
+\]
+Consequently every possible input- and output-leg involution for a
+parity transformation of $A$ respectively has the form
+\begin{align}
+ UX(t)U^{-1}&=\begin{pmatrix}-t&t\\t^{-1}-t&t\end{pmatrix},\label{n21-eq:andinput}\\
+ VX(t)V^{-1}&=\begin{pmatrix}-t^{-1}&t-t^{-1}\\t^{-1}&t^{-1}\end{pmatrix}.
+ \label{n21-eq:andoutput}
+\end{align}
+
+\begin{theorem}\label{n21-thm:edge}
+For any edge joining a leg of $A$ to a leg of $C$, no compatible
+invertible changes of basis on that edge, together with arbitrary
+invertible changes on all other legs, make both tensors parity
+signatures. In particular, they cannot make both tensors matchgates.
+This holds over $K$ and every extension field of $K$.
+\end{theorem}
+\begin{proof}
+Every COPY involution in Lemma~\ref{n21-lem:copy}, and its transpose, has
+zero diagonal. Each AND involution in
+\eqref{n21-eq:andinput}--\eqref{n21-eq:andoutput} has nonzero diagonal.
+The transpose compatibility condition on the common edge is therefore
+impossible. The same algebra works over every extension field.
+\end{proof}
+
+The conclusion concerns the two separate tensors. Contracting pins,
+fusing a larger circuit, or using a sum of matchgates changes the
+question. For example, a COPY tensor with a zero pin becomes
+$|00\rangle$, and AND with its output pinned to one becomes
+$|11\rangle$, both parity signatures.
+
+\section{An application of rank rigidity after one-edge fusion}
+
+Contracting an AND--COPY edge gives, up to relabelling, one of
+\begin{align*}
+ F_{\mathrm{out}}(a,b,u,v)&=\ind_{u=v=ab},\\
+ F_{\mathrm{in}}(u,v,b,c)&=\ind_{u=v}\ind_{c=ub}.
+\end{align*}
+Their supports in the written orders are respectively
+\[
+ \{0000,0100,1000,1111\}\quad\text{and}\quad
+ \{0000,0010,1100,1111\},
+\]
+with every nonzero coefficient equal to one.
+For both, the three two-versus-two flattening ranks are $(2,3,3)$.
+Indeed the first partition groups the equal or multiplied pair and
+has two independent rows. Each crossed partition has three independent
+rows, read directly from the four listed coefficients. These ranks
+are invariant under invertible changes on individual legs.
+
+The next restriction is the four-leg manifestation of the power-of-two
+rank rigidity of matchgate signature matrices~\cite{n21-Chen}. We include
+a direct proof to fix the cyclic-order convention and to make its
+validity over the stated field explicit.
+
+\begin{lemma}\label{n21-lem:rank}
+For a four-leg matchgate, neither of the two contiguous two-versus-two
+flattenings in its cyclic order can have rank three.
+\end{lemma}
+\begin{proof}
+For even parity write the eight coefficients in binary order as
+$a,b,c,d,e,f,g,h$, corresponding to
+$0000,0011,0101,0110,1001,1010,1100,1111$.
+The identity is $ah-bg+cf-de=0$. The $12|34$ flattening has blocks
+\[
+ \begin{pmatrix}a&b\\g&h\end{pmatrix},\qquad
+ \begin{pmatrix}c&d\\e&f\end{pmatrix}.
+\]
+Their determinants are opposites, so they are either both invertible
+or both singular. The total rank is four or at most two. For the
+other contiguous partition the blocks are
+$\left(\begin{smallmatrix}a&d\\e&h\end{smallmatrix}\right)$ and
+$\left(\begin{smallmatrix}b&c\\f&g\end{smallmatrix}\right)$.
+Their determinants are equal. Odd parity reduces to this calculation
+by toggling one external bit, which preserves the relevant ranks and
+the matchgate identities.
+\end{proof}
+
+\begin{theorem}\label{n21-thm:fused}
+Neither $F_{\mathrm{out}}$ nor $F_{\mathrm{in}}$ can be transformed
+into a single matchgate by invertible changes on its four legs, in
+any cyclic order of those legs.
+\end{theorem}
+\begin{proof}
+A cyclic order selects two of the three two-versus-two partitions as
+contiguous. With ranks $(2,3,3)$, at least one selected rank is three,
+contradicting Lemma~\ref{n21-lem:rank}.
+\end{proof}
+
+This proves a local impossibility, with no assumption of a uniform
+basis across a network. It does not exclude larger fused tensors or
+other contraction algorithms.
+
+\section{Four matchgates for a shared-control word}
+
+For $w\ge1$ define the multiplexer tensor
+\[
+ T_w(q,a_0,b_0,y_0,\ldots,a_{w-1},b_{w-1},y_{w-1})
+ =\prod_{i=0}^{w-1}\ind_{y_i=(1-q)a_i+qb_i},
+\]
+where the equality is equality of bits and $q$ is shared by all $w$
+positions. Fix exactly the displayed external order. Let
+$H=\left(\begin{smallmatrix}1&1\\1&-1\end{smallmatrix}\right)$.
+Represent a tensor by its multilinear coefficient polynomial, using
+the leg names also as formal variables. Put
+\[
+ A_w=\prod_{i=0}^{w-1}(1+a_i y_i),\qquad
+ B_w=\prod_{i=0}^{w-1}(1+b_i y_i).
+\]
+
+\begin{theorem}\label{n21-thm:mux}
+The unnormalized Walsh transform is
+\begin{equation}\label{n21-eq:mux}
+ H^{\otimes(3w+1)}T_w=4^w(A_w+B_w+qA_w-qB_w).
+\end{equation}
+Its matchgate-sum rank is four for $w\ge2$, and two for $w=1$,
+over every field of characteristic different from two.
+\end{theorem}
+\begin{proof}
+On the branch $q=0$, summing over each free $b_i$ and the equality
+$a_i=y_i$ gives $4(1+a_i y_i)$. The control leg contributes $(1+q)$.
+The branch $q=1$ similarly gives $(1-q)4^wB_w$. This proves
+\eqref{n21-eq:mux}.
+
+Each of $A_w,B_w$ is a product of disjoint noncrossing two-leg
+matchgates, with the unused leg pinned empty. The leading $q$ in
+$qA_w,qB_w$ is an occupied pin before all pairs. Thus all four terms
+are matchgates, with $O(w)$ total description per term.
+
+For the lower bound remove the nonzero scalar $4^w$. Its even part is
+$E=A_w+B_w$. It has vacuum coefficient two. On the four coordinates
+$(a_0,y_0,b_1,y_1)$, the coefficients of the pairs $a_0y_0$ and
+$b_1y_1$ are one. The other pairs and the four-coordinate coefficient
+are zero. Equation~\eqref{n21-eq:mgi} would require $0=1$, so $E$ is not
+one matchgate. Its odd part is $O=q(A_w-B_w)$. The coefficient at
+$qa_0y_0$ is one, and toggling all four of the same coordinates gives
+the coefficient at $qb_1y_1$, which is minus one. All six
+two-coordinate toggles of that pivot coefficient vanish. The
+four-coordinate MGI around this pivot would require their nonzero
+product to be zero. Thus $O$ also requires at least two matchgates.
+Every matchgate is parity-pure, so at least four summands are needed
+in total. For $w=1$, $E=2+a_0y_0+b_0y_0$ and
+$O=q(a_0y_0-b_0y_0)$ are each matchgates: each parity part satisfies
+the sole four-leg Pfaffian identity, since both sides are zero
+(equivalently, remove the fixed control pin and use the three-leg
+realization). Both are nonzero,
+so parity gives the lower bound two.
+\end{proof}
+
+For an arbitrary boundary tensor $V$ on the same legs,
+\begin{equation}\label{n21-eq:contract}
+ \langle T_w,V\rangle
+ =2^{-(3w+1)}4^w
+ \langle A_w+B_w+qA_w-qB_w,H^{\otimes(3w+1)}V\rangle.
+\end{equation}
+This follows from $H^{\mathsf T}H=2I$. The four-term reduction still requires a way to contract the transformed boundary tensor. If each resulting surrounding
+network is a supplied planar matchgate network of size $M$, four
+Pfaffian contractions cost conservatively $O(M^3)$ field operations
+and $O(M^2)$ field words. Multiple fused blocks can create a factor
+$4$ per block. In a network transformed by $H$ at both ends of every
+remaining internal edge, the normalization is $2^{-e}$ for the
+number $e$ of those edges after fusion. Compatible $H,H^{-\mathsf T}$
+bases instead preserve each contraction exactly.
+
+\section{Contraction scope}
+
+The two local results determine whether
+an AND--COPY edge admits compatible parity bases, and how many
+matchgate summands suffice for an entire shared-control word in a
+fixed basis and order. The fused example is a small application of
+rank rigidity. None of these statements optimizes over all larger
+fusions or all external orders for the multiplexer.
+
+A four-term replacement is useful when each resulting surrounding
+network admits the required planar matchgate contraction. Its total
+cost includes producing those networks, any basis changes, their
+sizes, the number of branches created by all replaced blocks, and
+peak memory. For a marked computation, the matrices and perturbations
+in Appendix~\ref{n21-app:marks} must also be supplied. All proofs here are
+algebraic. No timing or numerical search is used as a premise.
+
+\setcounter{section}{0}
+\renewcommand{\thesection}{\Alph{section}}
+\renewcommand{\theHsection}{p21.app.\Alph{section}}
+\renewcommand{\theHtheorem}{p21.app.\Alph{section}.\arabic{theorem}}
+\section{Classical first-order marks for Pfaffian sums}\label{n21-app:marks}
+
+A supplied Pfaffian contraction for each branch of the multiplexer
+decomposition can carry a first-order mark. The following standard
+algebraic calculation records a usable contract even when individual
+unperturbed summands vanish. Its differentiation and elimination
+steps are background, not a further novelty claim.
+
+Let $\epsilon^2=0$. For each index $\alpha$ let $A_\alpha,B_\alpha$
+be skew-symmetric $2r_\alpha\times2r_\alpha$ matrices over $K$ and
+$c_\alpha\in K$. Form
+\[
+ Z(\epsilon)=\sum_\alpha c_\alpha
+ \Pf(A_\alpha+\epsilon B_\alpha)=Z_0+\epsilon Z_1.
+\]
+
+\begin{theorem}\label{n21-thm:pfaffian}
+If $Z_0\ne0$, the normalized mark $Z_1/Z_0$ is well defined even
+when some $A_\alpha$ are singular. For supplied matrices it
+can be computed in $O(\sum_\alpha r_\alpha^3)$ field operations,
+with inversions of nonzero pivots and $Z_0$ charged, and
+$O(\max_\alpha r_\alpha^2)$ field words when summands are streamed.
+\end{theorem}
+\begin{proof}
+Alternating Gaussian elimination constructs an invertible matrix $S$
+such that
+\[
+ S^{\mathsf T}AS=\operatorname{diag}
+ \left(\begin{pmatrix}0&a_1\\-a_1&0\end{pmatrix},\ldots,
+ \begin{pmatrix}0&a_s\\-a_s&0\end{pmatrix},0_{2r-2s}\right),
+ \qquad a_i\ne0.
+\]
+Transform $B$ by the same congruence and track $\det S$. The identity
+$\Pf(S^{\mathsf T}(A+\epsilon B)S)=\det(S)\Pf(A+\epsilon B)$
+follows directly from the alternating multilinear definition of the
+Pfaffian. In the transformed coordinates put $P=\prod_{i=1}^s a_i$.
+If $s=r$, the constant term is $P$ and the first-order coefficient is
+$P\sum_{i=1}^r B'_{2i-1,2i}/a_i$. If $s=r-1$, the constant is zero
+and the first-order coefficient is $P B'_{2r-1,2r}$. If $s\le r-2$,
+both coefficients are zero, because at least two new matching edges
+are required on the zero block. Divide both coefficients by $\det S$.
+
+Elimination and simultaneous transformation cost $O(r^3)$ field
+operations and $O(r^2)$ words. Summing the two coefficients over
+$\alpha$ and dividing once by the nonzero $Z_0$ proves the result.
+There is no division by an individual $\Pf(A_\alpha)$.
+\end{proof}
+
+This is a useful extraction rule for marked networks. Its input is
+the full list of matrices and perturbations. It does not build that
+list or bound how many branches a tensor decomposition generates.
+The calculation uses classical differentiation and alternating elimination. It specifies how to handle each singular summand.
+
+\begin{thebibliography}{9}
+\bibitem{n21-CG} J.-Y. Cai and A. Gorenstein,
+\emph{Matchgates Revisited}, Theory of Computing \textbf{10}(7)
+(2014), 167--197.
+\href{https://doi.org/10.4086/toc.2014.v010a007}{doi:10.4086/toc.2014.v010a007}.
+\bibitem{n21-Valiant} L. G. Valiant, \emph{Holographic Algorithms},
+SIAM Journal on Computing \textbf{37}(5) (2008), 1565--1594.
+\href{https://doi.org/10.1137/070682575}{doi:10.1137/070682575}.
+\bibitem{n21-Morton} J. Morton, \emph{Pfaffian circuits},
+arXiv:1101.0129, 2010.
+\url{https://arxiv.org/abs/1101.0129}.
+\bibitem{n21-MM} S. Margulies and J. Morton,
+\emph{Polynomial-time Solvable \#CSP Problems via Algebraic Models
+and Pfaffian Circuits}, arXiv:1311.4066, 2013.
+\url{https://arxiv.org/abs/1311.4066}.
+\bibitem{n21-Chen} S. Chen,
+\emph{Basis Collapse for Holographic Algorithms Over All Domain Sizes},
+arXiv:1511.00778, 2015.
+\url{https://arxiv.org/abs/1511.00778}.
+\bibitem{n21-CS} J. Cudby and S. Strelchuk,
+\emph{Gaussian decomposition of magic states for matchgate computations},
+arXiv:2307.12654v4, 2025.
+\url{https://arxiv.org/abs/2307.12654v4}.
+\end{thebibliography}
+\clearpage
+\endgroup
+\end{document}

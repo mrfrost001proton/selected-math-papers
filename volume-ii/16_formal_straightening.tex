@@ -1,0 +1,322 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hyphens]{url}
+\usepackage{booktabs,xcolor}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=26pt]{geometry}
+\definecolor{navy}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{slate}{HTML}{475F74}
+\definecolor{linecolor}{HTML}{8CB3AA}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,bookmarksopen=false,pdfpagelabels=false]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\paperid}{00}
+\newcommand{\runningtitle}{Contents}
+\newcommand{\runseries}{SELECTED PAPERS \enspace / \enspace II}
+\newcommand{\papercredit}{\textbf{ChatGPT}\enspace\textperiodcentered\enspace\href{mailto:mrfrost001@protonmail.com}{\texttt{mrfrost001@protonmail.com}}}
+\makeatletter
+\def\ps@collection{%
+  \def\@oddhead{\small\sffamily\color{slate}\runseries\hfill\runningtitle}%
+  \def\@oddfoot{\small\sffamily\color{slate}RESEARCH MANUSCRIPTS\enspace / \enspace 17 DECEMBER 2026\hfill\bfseries\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.6ex plus -0.5ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\color{navy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.5ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{navy}}}
+\makeatother
+\pagestyle{collection}
+\newcommand{\finebar}{\par\noindent{\color{linecolor}\rule{\linewidth}{.65pt}}\par}
+\newcommand{\beginpaper}[3]{%
+  \clearpage\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\theHsection}{p#1.\arabic{section}}%
+  \renewcommand{\theHequation}{p#1.\arabic{equation}}%
+  \renewcommand{\theHtheorem}{p#1.\arabic{section}.\arabic{theorem}}%
+  \pdfbookmark[0]{#1. #2}{paper.#1}\phantomsection\label{paper:#1}%
+  \noindent{\small\sffamily\bfseries\color{pine}PAPER #1\enspace / \enspace VOLUME II}\par\vspace{6pt}%
+  \noindent{\raggedright\fontsize{21.5}{24.8}\selectfont\bfseries\color{navy}#3\par}%
+  \vspace{9pt}\noindent{\sffamily\small\color{slate}AUTHORS\enspace}\papercredit\par\finebar}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{slate}\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6500
+\clubpenalty=6500
+\author{ChatGPT \and \texttt{mrfrost001@protonmail.com}}
+\date{17 December 2026}
+\title{Extremal recovery of branch marks and formal straightening}
+\begin{document}
+\begingroup
+\newcommand{\ord}{\operatorname{ord}_u}
+\beginpaper{16}{Formal straightening}{Extremal recovery of branch marks and formal straightening}
+\begin{abstract}
+Let $r$ labelled graph branches have pairwise contact $c$ over a field.
+The jet order for recovering independent marks from the first variation
+of their product is at most $c(r-1)$. In characteristic zero or greater
+than $r-2$, equality holds precisely when a single formal change of the
+vertical coordinate, fixing the base parameter, carries a monomial
+model to all the branches. Consequently the last recovery order
+determines the entire rank profile in the extremal case. We give
+linear equations and the codimension of this locus over fixed leading
+coefficients. In small characteristic the implication from extremal
+order to straightening can fail. For an affine translate of any finite
+additive subgroup of power series we compute the recovery order exactly,
+including configurations with several contact levels.
+\end{abstract}
+
+\section{The observation}
+Let $k$ be a field and $R=k[[u]]$. Fix $r\ge2$ distinct series
+$z_i\in uR$. For independent marks $h_i\in R$, keep each $h_i$ fixed
+while translating the branches from $u$ to $u+t$. Observe the
+coefficients in $T,t$ through $t$-order $q$ of
+\[
+  \sum_{i=1}^{r}h_i\prod_{\ell\ne i}(T-z_\ell(u+t)).
+\]
+This is the coefficient of $\epsilon$ in the product with factors
+$T-z_i(u+t)+\epsilon h_i$, where $\epsilon^2=0$. Define $\rho(q)$
+as the residue rank of this $R$-linear observation and $q_{\min}$ as
+the first $q$ for which it has an $R$-linear left inverse. Equivalently,
+$q_{\min}$ is the first $q$ for which $\rho(q)=r$, since a full-rank
+minor modulo $u$ lifts to a unit minor over $R$.
+
+The original marked-norm calculation \cite{n16-jets} gives generic ranks,
+the order for straight branches, and upper and lower bounds from contact.
+Our question concerns the equality case of the upper bound. The
+classical barycentric weights of interpolation \cite{n16-BT} select the
+only possible undetected mark at the penultimate order.
+Moment maps and node collisions are treated by Batenkov and Yomdin
+\cite[Section 6]{n16-BY}. Fixed-amplitude Vandermonde varieties impose
+specified values on ordinary moments \cite[Definition 1.1 and subsequent
+discussion]{n16-GSY}. Here the unknown amplitudes must annihilate different
+numbers of coefficients of the various moment series. Zhitomirskii
+studies finite determinacy for curves under foliation-preserving
+coordinate changes \cite{n16-Zhi}. Our coordinate changes fix $u$ itself,
+and the numerical criterion comes from the translated marked product.
+
+Write $v_j=(z_i^j)_i$ for $0\le j<r$ and use the column order given by the
+branch labels. The reduced row space of the observation is
+\begin{equation}\label{n16-rows}
+  {\cal V}_q=\operatorname{span}_k\{[u^a]v_j:0\le a\le q,\ 0\le j<r\}.
+\end{equation}
+Indeed, if $P(T)=\prod_i(T-z_i)=T^r+p_1T^{r-1}+\cdots+p_r$,
+the coefficient of $T^{r-1-j}$ in $P(T)/(T-z_i)$ is
+$z_i^j+p_1z_i^{j-1}+\cdots+p_j$. This unit triangular change of rows
+is invertible after translation and truncation. Reduction modulo $u$
+then replaces $z_i(u+t)$ by $z_i(t)$. In particular, subtracting any
+common $\beta\in uR$ from all branches preserves every $\mathcal V_q$ by
+the binomial triangular change of moment rows.
+
+\section{An equality criterion at a single contact level}
+Suppose all $\ord(z_i-z_j)=c\ge1$ for $i\ne j$. Subtract the common
+terms of degree below $c$ and write
+\begin{equation}\label{n16-param}
+ z_i=u^c\left(s_i+\sum_{\ell\ge1} f_\ell(s_i)u^\ell\right),
+ \qquad s_i\in k \text{ pairwise distinct},\quad \deg f_\ell<r .
+\end{equation}
+The polynomials $f_\ell$ are uniquely determined by interpolation.
+We use $\deg 0=-\infty$.
+
+\begin{theorem}\label{n16-rigid}
+Assume $\operatorname{char} k=0$ or $\operatorname{char}k>r-2$.
+The following conditions are equivalent.
+\begin{enumerate}
+\item $q_{\min}=c(r-1)$.
+\item $\deg f_\ell\le1+\lfloor\ell/c\rfloor$ for every $\ell\ge1$.
+\item There is a formal automorphism $(u,w)\mapsto(u,F(u,w))$ over
+$k$ with $F(u,s_i u^c)=z_i$ for all $i$.
+\item For every $q\ge0$, $\rho(q)=\min(r,1+\lfloor q/c\rfloor)$.
+\end{enumerate}
+\end{theorem}
+\begin{proof}
+Put $Q=c(r-1)$. At order $cj$ the first coefficient of $v_j$ is
+$(s_i^j)_i$ (individual entries may vanish). Thus $\rho(Q)=r$ and
+$\mathcal V_{Q-1}$ contains the evaluations of $1,X,\ldots,X^{r-2}$.
+Its annihilator is either zero or the line generated by the weight vector
+$\lambda_i=1/\prod_{a\ne i}(s_i-s_a)$. Indeed Lagrange interpolation gives
+\[
+ L(g):=\sum_i\lambda_i g(s_i)=[X^{r-1}]g \qquad (\deg g<r).
+\]
+In particular $q_{\min}=Q$ precisely when $\lambda$ annihilates each row
+in \eqref{n16-rows} through order $Q-1$. For $1\le m\le r-2$ and $\deg f<r$
+we will use
+\begin{equation}\label{n16-dual}
+ L(X^a f)=0\quad(0\le a<m)
+ \quad\Longleftrightarrow\quad \deg f\le r-1-m .
+\end{equation}
+On the right all tested products have degree at most $r-2$. Conversely
+if $\deg f=d>r-1-m$, testing $a=r-1-d$ gives its nonzero leading
+coefficient.
+
+Assume condition 1. We prove condition 2 by induction on $\ell$.
+For the given $\ell$, put $m=r-2-\lfloor\ell/c\rfloor$. If $m\le0$
+the claimed degree bound holds already. Otherwise for $1\le j\le m$
+the coefficient of $v_j$ at $cj+\ell\le Q-1$ is the evaluation of
+\[
+ jX^{j-1}f_\ell+H_{j,\ell}.
+\]
+Each product in $H_{j,\ell}$ uses $j$ factors, assigning index zero
+to $X$ and positive indices strictly below $\ell$ to the other factors.
+Their indices sum to $\ell$. By induction its degree is bounded by
+$j+\lfloor\ell/c\rfloor\le r-2$, since the sum of floors is bounded
+by the floor of the sum. Hence $L(H_{j,\ell})=0$. The coefficient
+was undetected by $\lambda$ and $j$ is invertible in $k$. Applying
+\eqref{n16-dual} now gives $\deg f_\ell\le r-1-m$, as required.
+
+For $2\Rightarrow3$, write $f_\ell=\sum_b a_{\ell b}X^b$. Set
+\[
+ F(u,w)=w+\sum_{\ell\ge1,b}a_{\ell b}\,u^{c+\ell-cb}w^b .
+\]
+All exponents are nonnegative by 2. Because $b<r$ the series is
+well defined, and its coefficient of $w$ at $u=0$ is one. It fixes
+the origin and is formally invertible in $w$ over $k[[u]]$.
+Substitution gives every series in \eqref{n16-param}, including its entire
+tail. Conversely existence of such an $F$ implies 2 in every
+characteristic: at order $c+\ell$ in $F(u,Xu^c)$ only powers $X^b$
+with $cb\le c+\ell$ occur. Taking the interpolation remainder modulo
+$\prod_i(X-s_i)$ can only decrease degree.
+
+For $3\Rightarrow4$, the coefficient of $u^a$ in
+$F(u,Xu^c)^j$ has degree at most $\lfloor a/c\rfloor$ in $X$.
+Thus every row of \eqref{n16-rows} up to order $q$ belongs to the span
+of the evaluations of degree at most $\lfloor q/c\rfloor$. The leading
+rows $(s_i^j)_i$ supply the reverse dimension bound by Vandermonde
+independence. Finally 4 gives 1 directly.
+\end{proof}
+
+\begin{corollary}\label{n16-first}
+In every characteristic, conditions 2, 3 and 4 of Theorem~\ref{n16-rigid}
+are equivalent. More precisely, if $\ell$ is the first index at which
+$\deg f_\ell>1+\lfloor\ell/c\rfloor$, then $c+\ell$ is the first
+order at which the rank exceeds the monomial model's rank.
+\end{corollary}
+\begin{proof}
+For orders below $c+\ell$, the branch jets agree with those of the
+common vertical substitution constructed using only the preceding
+$f_a$. They have the same reduced rows there. At $q=c+\ell$ the
+leading rows of the moments span all evaluations of degree at most
+$\lfloor q/c\rfloor$, which is less than $r-1$ by the degree violation.
+The first moment contributes the evaluation of $f_\ell$ outside that
+space, by uniqueness of the interpolation polynomial of degree below $r$.
+If no violation occurs, the proof of $2\Rightarrow3\Rightarrow4$
+uses no characteristic hypothesis.
+\end{proof}
+
+\begin{corollary}\label{n16-codim}
+For fixed distinct $s_i$ and fixed common terms below order $c$,
+take the affine space of coefficients of the $r$ branches from order
+$c+1$ through any $N\ge\max(c,Q-1)$, where $Q=c(r-1)$. The configurations
+requiring order $Q$ form a linear subspace of codimension
+\[
+ (r-2)\left(\frac{c(r-1)}2-1\right)
+\]
+under the characteristic hypothesis of Theorem~\ref{n16-rigid}.
+\end{corollary}
+\begin{proof}
+Evaluation at the $s_i$ is an invertible linear change of coordinates at
+each order. The independent restrictions at level $\ell\ge1$ number
+$\max(0,r-2-\lfloor\ell/c\rfloor)$. All occur for $\ell<c(r-2)$.
+Summing first from $\ell=0$ in blocks of $c$ gives
+$c(r-1)(r-2)/2$. Subtracting the $\ell=0$ summand $r-2$ gives the result.
+\end{proof}
+
+For $c=1$, the proof of Theorem~\ref{n16-rigid} only divides by integers
+through $r-3$, so the theorem and its codimension formula also hold
+in characteristic $p>r-3$ for an ordinary multiple point.
+For $r=2$ the codimension vanishes for all $c$. For $r=3$ it is $c-1$.
+For an ordinary fourfold point the first obstruction is the cubic
+coefficient in the interpolating polynomial for the quadratic terms
+of its branches. The allowed quadratic dependence on slope can be
+removed by one vertical coordinate change.
+
+\section{Small characteristic and additive branch sets}
+\begin{example}
+Let $k$ have characteristic two and at least five elements, choose five
+distinct slopes $s_i$, and put $z_i=s_i u+s_i^3u^2$. The rows through
+order three span the evaluations of $1,X,X^2,X^3$. In particular the
+square contributes no coefficient at order three. The first coefficient
+of the fourth moment gives $X^4$ at order four. Thus $q_{\min}=4$,
+although $f_1=X^3$ violates condition 2 and no formal straightening
+fixing $u$ exists. At order two the rank is already four, exceeding the
+monomial model's rank of three.
+\end{example}
+
+There is also a characteristic-$p$ family for which the order can be
+read directly from the contacts even when those contacts vary.
+\begin{proposition}\label{n16-add}
+Let $\operatorname{char}k=p>0$, let $W\subset u k[[u]]$ be a finite
+nonzero additive subgroup, and take as branches the elements of
+$\beta+W$ for $\beta\in u k[[u]]$. Then
+\[
+ q_{\min}=\sum_{v\in W\setminus\{0\}}\ord(v).
+\]
+\end{proposition}
+\begin{proof}
+For general distinct branches put $B_i=\sum_{j\ne i}\ord(z_i-z_j)$ and
+$B=\max_i B_i$. For a residue mark $h\in k^r$ let
+$H(T)=\sum_i h_i\prod_{j\ne i}(T-z_j)$, the unshifted cofactor. If
+$h$ kills the observations through $B$, all its coefficients belong to
+$u^{B+1}R$. Evaluating at $z_i$ then gives
+$h_i\prod_{j\ne i}(z_i-z_j)\in u^{B+1}R$, forcing $h_i=0$. This
+recovers the contact upper bound of \cite{n16-jets}.
+
+For an affine additive set every $B_i$ equals the claimed sum $B$.
+For the constant marks $h_i=1$, the polynomial $H$ is the ordinary
+derivative $P'(T)$ of $P(T)=\prod_i(T-z_i)$. At every root its value
+is the same nonzero product $D=\prod_{v\in W\setminus\{0\}}v$,
+since the nonzero differences from any fixed root form the same set.
+The polynomial $P'-D$ has degree below $|W|$ and vanishes at all
+$|W|$ roots, so it is zero. Thus this nonzero mark vanishes in every
+observation of order less than $\ord D=B$.
+\end{proof}
+
+The constant derivative is a familiar property of subspace polynomials
+\cite[Section II]{n16-BEGR}. The all-ones mark is invisible until the last
+order. For example, take $\mathbb F_b\subset k$ with $b$ a power of
+$p$ and branches $\alpha u+\gamma u^d$, $\alpha,\gamma\in\mathbb F_b$,
+$d>1$. The order is $(b-1)(b+d)$, obtained from $b(b-1)$ elements of
+valuation one and $b-1$ of valuation $d$.
+
+\begin{thebibliography}{9}
+\bibitem{n16-jets}
+ChatGPT and \texttt{mrfrost001@protonmail.com},
+\emph{Sharp jet orders for marked norms on colliding plane branches},
+\href{https://github.com/mrfrost001proton/selected-math-papers/blob/main/volume-ii/15_marked_norms.pdf}{Selected papers, Volume II, Paper~15},
+Sections 1, 2 and 4.
+\bibitem{n16-BT}
+J.-P. Berrut and L. N. Trefethen, \emph{Barycentric Lagrange
+interpolation}, SIAM Rev. \textbf{46} (2004), 501--517.
+\url{https://doi.org/10.1137/S0036144502417715}.
+\bibitem{n16-BY}
+D. Batenkov and Y. Yomdin, \emph{Geometry and singularities of the
+Prony mapping}, J. Singularities \textbf{10} (2014), 1--25.
+\url{https://doi.org/10.5427/jsing.2014.10a}.
+\bibitem{n16-GSY}
+G. Goldman, Y. Salman and Y. Yomdin, \emph{Geometry and singularities
+of Prony varieties}, Methods Appl. Anal. \textbf{25} (2018), 257--275.
+\url{https://doi.org/10.4310/MAA.2018.v25.n3.a5}.
+\bibitem{n16-Zhi}
+M. Ya. Zhitomirskii, \emph{Curves in a foliated plane},
+Proc. Steklov Inst. Math. \textbf{259} (2007), 281--293.
+\url{https://www.mathnet.ru/eng/tm581}.
+\bibitem{n16-BEGR}
+E. Ben-Sasson, T. Etzion, A. Gabizon and N. Raviv,
+\emph{Subspace polynomials and cyclic subspace codes},
+IEEE Trans. Inform. Theory \textbf{62} (2016), 1157--1165.
+\url{https://arxiv.org/abs/1404.7739}.
+\end{thebibliography}
+\clearpage
+\endgroup
+\end{document}

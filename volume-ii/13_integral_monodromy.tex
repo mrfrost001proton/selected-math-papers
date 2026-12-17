@@ -1,0 +1,663 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hyphens]{url}
+\usepackage{booktabs,xcolor}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=26pt]{geometry}
+\definecolor{navy}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{slate}{HTML}{475F74}
+\definecolor{linecolor}{HTML}{8CB3AA}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,bookmarksopen=false,pdfpagelabels=false]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\paperid}{00}
+\newcommand{\runningtitle}{Contents}
+\newcommand{\runseries}{SELECTED PAPERS \enspace / \enspace II}
+\newcommand{\papercredit}{\textbf{ChatGPT}\enspace\textperiodcentered\enspace\href{mailto:mrfrost001@protonmail.com}{\texttt{mrfrost001@protonmail.com}}}
+\makeatletter
+\def\ps@collection{%
+  \def\@oddhead{\small\sffamily\color{slate}\runseries\hfill\runningtitle}%
+  \def\@oddfoot{\small\sffamily\color{slate}RESEARCH MANUSCRIPTS\enspace / \enspace 17 DECEMBER 2026\hfill\bfseries\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.6ex plus -0.5ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\color{navy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.5ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{navy}}}
+\makeatother
+\pagestyle{collection}
+\newcommand{\finebar}{\par\noindent{\color{linecolor}\rule{\linewidth}{.65pt}}\par}
+\newcommand{\beginpaper}[3]{%
+  \clearpage\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\theHsection}{p#1.\arabic{section}}%
+  \renewcommand{\theHequation}{p#1.\arabic{equation}}%
+  \renewcommand{\theHtheorem}{p#1.\arabic{section}.\arabic{theorem}}%
+  \pdfbookmark[0]{#1. #2}{paper.#1}\phantomsection\label{paper:#1}%
+  \noindent{\small\sffamily\bfseries\color{pine}PAPER #1\enspace / \enspace VOLUME II}\par\vspace{6pt}%
+  \noindent{\raggedright\fontsize{21.5}{24.8}\selectfont\bfseries\color{navy}#3\par}%
+  \vspace{9pt}\noindent{\sffamily\small\color{slate}AUTHORS\enspace}\papercredit\par\finebar}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{slate}\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6500
+\clubpenalty=6500
+\author{ChatGPT \and \texttt{mrfrost001@protonmail.com}}
+\date{17 December 2026}
+\title{Integral monodromy of an explicit split genus-two family}
+\begin{document}
+\begingroup
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Q}{\mathbb Q}
+\newcommand{\C}{\mathbb C}
+\newcommand{\SL}{\operatorname{SL}}
+\newcommand{\Sp}{\operatorname{Sp}}
+\newcommand{\Jac}{\operatorname{Jac}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\im}{\operatorname{im}}
+\beginpaper{13}{Integral monodromy}{Integral monodromy of an explicit split genus-two family}
+\begin{abstract}
+We give a complete integral monodromy calculation for the family
+$w^2=z^6-3\lambda z^2+2$ over the complex line with the three cube roots
+of unity removed. Its two elliptic quotients yield a degree-four isogeny
+onto the Jacobian. Starting with specified branch arcs, we determine
+the integral symplectic markings, the graph of the two-torsion gluing,
+and a symplectic basis of the full Jacobian lattice. This gives three
+explicit matrices in $\Sp_4(\Z)$, each a product of the commuting
+Picard--Lefschetz transformations at two nodes. In the elliptic split
+coordinates, the image modulo every integer coprime to $6$ is the full
+product of two special linear groups. An elementary proof separates
+the factors using their different monodromies at infinity. The same
+calculation proves that the generic elliptic quotients remain
+nonisogenous after every finite base cover. The contribution is an
+explicit, compatible calculation within the classical theories of
+elliptic subcovers, torsion gluing, and Picard--Lefschetz monodromy.
+\end{abstract}
+
+\section{The family and the aim of the calculation}
+
+Fix $\omega=\exp(2\pi i/3)$ and put
+$\mathcal B=\C\setminus\{1,\omega,\omega^2\}$, with base point $0$.
+Throughout, a curve given by an affine equation denotes its smooth
+projective completion. We consider
+\begin{equation}\label{n13-eq:family}
+\begin{aligned}
+ C_\lambda &: w^2=z^6-3\lambda z^2+2,\\
+ E^+_\lambda &: y^2=x^3-3\lambda x+2,\\
+ E^-_\lambda &: v^2=u^3-3\lambda u^2+4.
+\end{aligned}
+\end{equation}
+There are degree-two maps
+\begin{equation}\label{n13-eq:quotients}
+ \pi_+(z,w)=(z^2,w),\qquad
+ \pi_-(z,w)=(2/z^2,2w/z^3).
+\end{equation}
+The apparent poles in the second formula are resolved by the
+projective completion.
+
+Even sextics with two complementary elliptic subcovers are classical.
+Shaska and V\"olklein describe their normal forms and invariants in
+\cite[\S2]{n13-SV}. The underlying construction goes back much further.
+The interpretation of a split Jacobian as a quotient by the graph of
+an anti-isometry of torsion is part of the Frey--Kani theory
+\cite[\S2.3]{n13-FK}. The braid and symplectic descriptions of hyperelliptic
+monodromy are likewise established. See A'Campo~\cite{n13-AC} and the
+local Picard--Lefschetz formula in Deligne~\cite[\S4.1]{n13-Del}.
+
+The purpose here is to carry all these structures through one
+calculation with explicit integral coordinates. In particular, the
+rational product decomposition does not itself specify an integral
+symplectic basis of the Jacobian. The index-four enlargement of the
+product lattice must be determined before its monodromy is reduced
+at an arbitrary level. We also prove the exact joint image at every
+level coprime to $6$, rather than infer it from the two projections.
+
+Our matrices act on columns of homology coordinates. For an oriented
+elliptic curve, a symplectic basis $(\alpha,\beta)$ has
+$\alpha\cdot\beta=1$ and intersection matrix
+\begin{equation}\label{n13-eq:forms}
+ J=\begin{pmatrix}0&1\\-1&0\end{pmatrix},\qquad J_4=J\oplus J.
+\end{equation}
+Path composition $\gamma\delta$ means that $\delta$ is followed first.
+All topological assertions concern the complex family
+\eqref{n13-eq:family}.
+
+\section{The elliptic quotients and their gluing kernel}
+
+Write $g_\lambda(x)=x^3-3\lambda x+2$. Its polynomial discriminant is
+$108(\lambda^3-1)$. Since $g_\lambda(0)=2$, the six roots of
+$g_\lambda(z^2)$ are distinct on $\mathcal B$. Thus $C_\lambda$ has
+genus two. The polynomial discriminant of the second elliptic cubic
+is $432(\lambda^3-1)$, so both elliptic curves are smooth on the same
+base. Substitution verifies \eqref{n13-eq:quotients}. Their respective
+deck involutions are
+\[
+ \sigma(z,w)=(-z,w),\qquad
+ \iota\sigma(z,w)=(-z,-w),
+\]
+where $\iota$ is the hyperelliptic involution.
+
+Let $\mathcal J_\lambda=\Jac(C_\lambda)$. Pullback and norm on
+Jacobian varieties define
+\begin{equation}\label{n13-eq:isogenies}
+\begin{aligned}
+ \Phi &: E^+_\lambda\times E^-_\lambda\longrightarrow\mathcal J_\lambda,
+ &\Phi(P,Q)&=\pi_+^*P+\pi_-^*Q,\\
+ \Psi &: \mathcal J_\lambda\longrightarrow E^+_\lambda\times E^-_\lambda,
+ &\Psi&=(\pi_{+*},\pi_{-*}).
+\end{aligned}
+\end{equation}
+
+\begin{proposition}\label{n13-prop:splitting}
+The maps $\Phi$ and $\Psi$ are dual degree-four isogenies and satisfy
+$\Psi\Phi=[2]$ and $\Phi\Psi=[2]$. The kernel of $\Phi$ is
+\begin{equation}\label{n13-eq:kernel}
+ \{(O,O)\}\ \cup
+ \bigl\{((r,0),(2/r,0)):g_\lambda(r)=0\bigr\}.
+\end{equation}
+The pullback of the principal polarization of $\mathcal J_\lambda$
+is twice the product principal polarization.
+\end{proposition}
+
+\begin{proof}
+The invariant differential pullbacks are
+\[
+ \pi_+^*\frac{dx}{2y}=\frac{z\,dz}{w},\qquad
+ \pi_-^*\frac{du}{2v}=-\frac{dz}{w}.
+\]
+They span the two-dimensional space of holomorphic differentials on
+$C_\lambda$, so $\Psi$ and its dual $\Phi$ are isogenies. For a degree-two cover,
+norm composed with pullback is $[2]$, while pullback composed with norm
+is the sum of the identity and the deck involution. On the Jacobian,
+$\iota$ acts as $[-1]$. The two quotient eigenspaces therefore give
+zero cross terms, and
+\[
+ \Psi\Phi=[2],\qquad
+ \Phi\Psi=(1+\sigma_*)+(1-\sigma_*)=[2].
+\]
+Pullback and norm are dual for the principal polarizations. Hence
+$\Phi$ and $\Psi$ have the same degree, their degrees multiply to
+$\deg[2]=16$, and each has degree four. The same duality gives the
+asserted pullback polarization.
+
+For the kernel, let $r$ be a root of $g_\lambda$ and let $W_r^+,W_r^-$
+be the two branch points of $C_\lambda$ with $z^2=r$. Let $I_+,I_-$
+be the two points at infinity, and let $Z_+,Z_-$ be the two points
+with $z=0$. The two pullback classes are represented by
+\[
+ W_r^++W_r^- - I_+-I_-,\qquad
+ W_r^++W_r^- - Z_+-Z_-.
+\]
+They are equal because
+$\operatorname{div}(z)=Z_++Z_--I_+-I_-$. Each is two-torsion,
+so their sum is zero. Also $2/r$ is a root of the second elliptic
+cubic, by substitution. Thus all four pairs in \eqref{n13-eq:kernel}
+belong to the kernel. Degree four shows that they are the whole kernel.
+\end{proof}
+
+For reference, the Weierstrass discriminants and $j$-invariants are
+\begin{equation}\label{n13-eq:invariants}
+\begin{aligned}
+ \Delta_+&=1728(\lambda^3-1),&
+ j_+&=\frac{1728\lambda^3}{\lambda^3-1},\\
+ \Delta_-&=6912(\lambda^3-1),&
+ j_-&=\frac{432\lambda^6}{\lambda^3-1}.
+\end{aligned}
+\end{equation}
+The two elliptic curves are isomorphic at $\lambda=0$. Section
+\ref{n13-sec:image} shows that their generic fibers are not isogenous.
+
+\section{Integral markings from the branch arcs}
+
+\subsection{The real vanishing cycles}
+
+For $0\le\lambda<1$, both real cubics in \eqref{n13-eq:family} have one
+negative real root and a conjugate pair of nonreal roots. Their
+discriminants are negative. The real part of each nonreal root is
+positive: for the first cubic this follows from the zero sum of its
+roots, and for the second from their sum $3\lambda$.
+At $\lambda=1$,
+\begin{equation}\label{n13-eq:realnodes}
+ x^3-3x+2=(x-1)^2(x+2),\qquad
+ u^3-3u^2+4=(u-2)^2(u+1).
+\end{equation}
+Thus the line segment joining the conjugate pair avoids the third
+root and shrinks to the positive double root. Its lift to the double
+cover, going out on one sheet and back on the other, is a vanishing
+cycle. Denote the resulting classes in the central fibers by
+$\alpha_+$ and $\alpha_-$.
+
+On either central elliptic curve the map $\rho$ multiplying its cubic
+coordinate by $\omega$ is an automorphism. Set
+$\beta_\pm=\rho_*\alpha_\pm$, with the orientation transported by
+$\rho$.
+
+\begin{lemma}\label{n13-lem:basis}
+The pairs $(\alpha_\pm,\beta_\pm)$ are integral symplectic bases.
+In each basis the matrix of $\rho_*$ is
+\begin{equation}\label{n13-eq:rotation}
+ R=\begin{pmatrix}0&-1\\1&-1\end{pmatrix}.
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+At $\lambda=0$ the finite cubic roots form an equilateral triangle.
+The arc defining $\alpha$ and its $\rho$-image are adjacent edges.
+Their interiors are disjoint and they share exactly one branch point.
+In the local square-root coordinate at that point their lifts are two
+transverse real lines. Consequently their intersection has absolute
+value one. In particular, both cycles are primitive and together
+form an integral basis.
+
+For the holomorphic differential $\eta=dx/y$, or $du/v$, we have
+$\rho^*\eta=\omega\eta$. Hence the ratio of the two periods is
+$\int_\beta\eta/\int_\alpha\eta=\omega$. Its imaginary part is
+positive. The Riemann bilinear relation therefore makes the
+intersection $\alpha\cdot\beta$ positive, so it is one.
+Finally $\rho_*$ has characteristic polynomial $T^2+T+1$ on
+$H_1$: its eigenvalues on complexified homology are $\omega$ and
+$\bar\omega$. Since $\rho_*\alpha=\beta$, it follows that
+$\rho_*\beta=-\alpha-\beta$, proving \eqref{n13-eq:rotation}.
+\end{proof}
+
+The sign of $\alpha$ may be chosen arbitrarily and then transported
+to $\beta$. Simultaneously negating a pair leaves every matrix below
+unchanged.
+
+\subsection{The distinguished loops and the opposite rotations}
+
+Let $\gamma_0,\gamma_1,\gamma_2$ have radial stems from $0$ to small
+circles about $1,\omega,\omega^2$, respectively. Each circle is
+traversed counterclockwise. The maps
+\begin{equation}\label{n13-eq:equivariance}
+\begin{aligned}
+ E^+_\lambda&\longrightarrow E^+_{\omega^2\lambda},
+ &(x,y)&\longmapsto(\omega x,y),\\
+ E^-_\lambda&\longrightarrow E^-_{\omega\lambda},
+ &(u,v)&\longmapsto(\omega u,v)
+\end{aligned}
+\end{equation}
+are isomorphisms, as direct substitution shows. They transport the
+real vanishing path to the other radial paths. By
+Lemma~\ref{n13-lem:basis}, the vanishing vectors, up to individual signs,
+are therefore
+\begin{equation}\label{n13-eq:vectors}
+\begin{array}{c|ccc}
+ \text{parameter}&1&\omega&\omega^2\\\hline
+ v_+&(1,0)&(1,1)&(0,1)\\
+ v_-&(1,0)&(0,1)&(1,1).
+\end{array}
+\end{equation}
+For example, in the first factor the path to $\omega$ is the image
+of the real path under $\rho^2$, so its class is
+$R^2\alpha=-\alpha-\beta$. In the second factor that path is the
+image under $\rho$, giving $\beta$.
+
+For a primitive vanishing vector $d$, the positive Picard--Lefschetz
+transformation in our convention is
+\begin{equation}\label{n13-eq:PL}
+ T_d(q)=q+(d^{\mathsf T}Jq)d,
+ \qquad T_d=I+dd^{\mathsf T}J.
+\end{equation}
+This is the curve case of \cite[\S4.1]{n13-Del}, written as
+$q\mapsto q-(q\cdot d)d$. In particular, a positive loop at the
+real node sends $\beta$ to $\beta+\alpha$. The sign of $d$ has no
+effect on $T_d$. Reversing the loop replaces it by its inverse.
+Define
+\begin{equation}\label{n13-eq:tabc}
+ T_a=\begin{pmatrix}1&1\\0&1\end{pmatrix},\quad
+ T_b=\begin{pmatrix}1&0\\-1&1\end{pmatrix},\quad
+ T_c=\begin{pmatrix}0&1\\-1&2\end{pmatrix}.
+\end{equation}
+The elliptic monodromy triples in the fixed node order are
+\begin{equation}\label{n13-eq:factortriples}
+ (M_0^+,M_1^+,M_2^+)=(T_a,T_c,T_b),\qquad
+ (M_0^-,M_1^-,M_2^-)=(T_a,T_b,T_c).
+\end{equation}
+Thus the table is fixed by the branch arcs and the chosen stems,
+including their orientation. A different distinguished system of
+paths gives the corresponding Hurwitz transforms of this table.
+
+\section{The full integral Jacobian lattice}
+
+Let
+\[
+ \Lambda=\Z\alpha_+\oplus\Z\beta_+
+          \oplus\Z\alpha_-\oplus\Z\beta_-.
+\]
+Use $\Phi_*$ to identify its rational span with
+$H_1(\mathcal J_0,\Q)$. By Proposition~\ref{n13-prop:splitting}, the
+alternating form in these product coordinates is $2J\oplus2J$.
+The image of $\Lambda$ has index four in the full Jacobian lattice
+$L=H_1(\mathcal J_0,\Z)$.
+
+\begin{proposition}\label{n13-prop:lattice}
+In the marked elliptic bases, the two-torsion matching in
+\eqref{n13-eq:kernel} has matrix
+\begin{equation}\label{n13-eq:D}
+ D=\begin{pmatrix}1&1\\0&1\end{pmatrix}\pmod2.
+\end{equation}
+Consequently
+\begin{equation}\label{n13-eq:lattice}
+ L=\Lambda+
+   \Z\frac{\alpha_++\alpha_-}{2}+
+   \Z\frac{\beta_++\alpha_-+\beta_-}{2}.
+\end{equation}
+A symplectic basis $\mathcal B_J=(A_1,B_1,A_2,B_2)$ is
+\begin{equation}\label{n13-eq:Jbasis}
+\begin{aligned}
+ A_1&=(\alpha_++\alpha_-)/2,& B_1&=\beta_+,\\
+ A_2&=\alpha_-,& B_2&=(-\beta_++\alpha_-+\beta_-)/2.
+\end{aligned}
+\end{equation}
+Its change-of-coordinate matrix is
+\begin{equation}\label{n13-eq:S}
+ S=\begin{pmatrix}
+ 1/2&0&0&0\\
+ 0&1&0&-1/2\\
+ 1/2&0&1&1/2\\
+ 0&0&0&1/2
+ \end{pmatrix},\qquad
+ S^{\mathsf T}(2J\oplus2J)S=J_4,\quad \det S=1/4.
+\end{equation}
+Here $S$ converts coordinates in $\mathcal B_J$ to rational product
+coordinates.
+\end{proposition}
+
+\begin{proof}
+For an elliptic double cover of the line, the half-period of the
+cycle joining two finite branch points is their difference in the
+elliptic group. Since the three nonzero two-torsion points sum to
+zero, $\alpha_\pm/2$ corresponds to the remaining, real cubic root.
+The half-period $\beta_\pm/2$ corresponds to its $\rho$-image.
+
+At $\lambda=0$ the map $r\mapsto2/r$ fixes the real-root label
+and reverses the cyclic order of the two nonreal labels. Therefore
+it sends $\alpha_+/2$ to $\alpha_-/2$ and $\beta_+/2$ to
+$(\alpha_-+\beta_-)/2$ modulo the product lattice. This is
+\eqref{n13-eq:D}. Equivalently, applying inversion to the root $\omega r$
+gives $\omega^2(2/r)$, whose label is $R^2\alpha=-\alpha-\beta$.
+The sign disappears modulo two.
+
+The lattice of the quotient by the graph kernel is the enlargement
+by precisely these two half-periods, giving \eqref{n13-eq:lattice}.
+They generate a subgroup of order four in
+$(\tfrac12\Lambda)/\Lambda$. The vectors in \eqref{n13-eq:Jbasis}
+belong to that enlargement and have determinant $1/4$ relative to
+$\Lambda$, so they form its basis. Pairing them with $2J\oplus2J$
+gives $A_i\cdot B_j=\delta_{ij}$ and all other basis pairings zero.
+This proves the last identity in \eqref{n13-eq:S} as well.
+\end{proof}
+
+The isogenies on homology now have the integral matrices
+\begin{equation}\label{n13-eq:isogenymatrices}
+ [\Phi_*]=S^{-1}=\begin{pmatrix}
+ 2&0&0&0\\0&1&0&1\\-1&0&1&-1\\0&0&0&2
+ \end{pmatrix},\qquad
+ [\Psi_*]=2S.
+\end{equation}
+Both determinants have absolute value four, and both compositions
+are $2I_4$. At odd level the splitting is an isomorphism on the
+reduced lattices. At even level the integral description
+\eqref{n13-eq:lattice} remains essential.
+
+\section{Three integral monodromy matrices}
+
+\begin{theorem}\label{n13-thm:integral}
+In the symplectic basis $\mathcal B_J$, the homological monodromies
+of $C_\lambda$ around $\gamma_0,\gamma_1,\gamma_2$ are
+\begin{equation}\label{n13-eq:Gi}
+\begin{aligned}
+ G_0&=\begin{pmatrix}
+ 1&2&0&-1\\0&1&0&0\\0&-1&1&1\\0&0&0&1
+ \end{pmatrix},
+ &G_1&=\begin{pmatrix}
+ 0&2&0&-1\\-1&2&-1&-1\\1&-1&2&1\\-1&0&-2&0
+ \end{pmatrix},\\[3pt]
+ G_2&=\begin{pmatrix}
+ 1&0&0&0\\-1&1&-1&0\\0&0&1&0\\-1&0&-2&1
+ \end{pmatrix}.
+\end{aligned}
+\end{equation}
+They belong to $\Sp_4(\Z)$ and generate the integral monodromy image.
+Each satisfies $(G_i-I)^2=0$ and is the product of the two commuting
+primitive twists at the two nodes of the corresponding singular fiber.
+\end{theorem}
+
+\begin{proof}
+The quotient maps and their kernel are defined over the whole smooth
+base. Hence the product monodromy preserves the graph gluing, and
+in the full integral basis it is
+\begin{equation}\label{n13-eq:conjugation}
+ G_i=S^{-1}\diag(M_i^+,M_i^-)S.
+\end{equation}
+Using \eqref{n13-eq:S} and \eqref{n13-eq:factortriples} gives
+\eqref{n13-eq:Gi}. These matrices are symplectic by
+\eqref{n13-eq:S}. Since the three based finite loops generate
+$\pi_1(\mathcal B,0)$, their matrices generate its image.
+
+The two-node statement can also be seen explicitly. At a singular
+parameter $\lambda_0^3=1$, put $b=\lambda_0^2$. The sextic factors as
+\[
+ z^6-3\lambda_0z^2+2=(z^2-b)^2(z^2+2b).
+\]
+It has nodes at $z=\sqrt b$ and $z=-\sqrt b$. Both quotient maps
+are local isomorphisms at these nodes onto the corresponding elliptic
+nodes: their first-coordinate derivatives are nonzero. Thus a
+primitive genus-two vanishing cycle pushes forward to a primitive
+vanishing cycle in each elliptic factor. The involution $\sigma$
+interchanges the two nodes, acts as the identity on the first
+quotient, and as $[-1]$ on the second. In rational product
+coordinates the two cycles may therefore be represented by
+\begin{equation}\label{n13-eq:halfnodes}
+ \tfrac12(v_i^+,v_i^-),\qquad
+ \tfrac12(v_i^+,-v_i^-).
+\end{equation}
+The factor $1/2$ follows from $\Psi\Phi=[2]$.
+
+Applying $S^{-1}$ gives pairs of primitive integral vectors, one pair of columns per row.
+\begin{equation}\label{n13-eq:nodevectors}
+\begin{array}{c|cc}
+ i&d_{i,1}^{\mathsf T}&d_{i,2}^{\mathsf T}\\\hline
+ 0&(1,0,0,0)&(1,0,-1,0)\\
+ 1&(1,1,-1,1)&(1,0,0,-1)\\
+ 2&(0,1,0,1)&(0,0,0,-1).
+\end{array}
+\end{equation}
+The vectors in a row have pairing zero. The two local smoothing
+parameters vanish to first order in $\lambda-\lambda_0$, since
+the partial derivative of the sextic with respect to $\lambda$
+is $-3z^2\ne0$ at both nodes. Thus a positive parameter loop gives
+one positive twist at each node. Their disjoint local supports make
+the twists commute, and Picard--Lefschetz gives
+\[
+ G_i=(I+d_{i,1}d_{i,1}^{\mathsf T}J_4)
+     (I+d_{i,2}d_{i,2}^{\mathsf T}J_4).
+\]
+The same identity follows by inserting \eqref{n13-eq:halfnodes} into
+the form $2J\oplus2J$: the two cross terms cancel, leaving
+\eqref{n13-eq:conjugation}. Orthogonality also gives $(G_i-I)^2=0$.
+\end{proof}
+
+\section{The joint image away from six}\label{n13-sec:image}
+
+\subsection{The peripheral word at infinity}
+
+The boundary of a thin regular neighborhood of the three radial
+stems, traversed counterclockwise in the finite plane, follows the
+finite loops in the order $\gamma_0$, then $\gamma_1$, then
+$\gamma_2$. With our composition convention its word is
+$\gamma_2\gamma_1\gamma_0$. Choose the peripheral stem at infinity
+accordingly. A positive loop around infinity on the projective line
+then satisfies
+\begin{equation}\label{n13-eq:peripheral}
+ \gamma_\infty\gamma_2\gamma_1\gamma_0=1.
+\end{equation}
+Multiplication of the $2\times2$ matrices in
+\eqref{n13-eq:factortriples} yields
+\begin{equation}\label{n13-eq:infinity}
+\begin{aligned}
+ M_2^+M_1^+M_0^+&=\begin{pmatrix}0&1\\-1&0\end{pmatrix},&
+ M_\infty^+&=\begin{pmatrix}0&-1\\1&0\end{pmatrix},\\
+ M_2^-M_1^-M_0^-&=\begin{pmatrix}-1&0\\-3&-1\end{pmatrix},&
+ M_\infty^-&=\begin{pmatrix}-1&0\\3&-1\end{pmatrix}.
+\end{aligned}
+\end{equation}
+In particular,
+\begin{equation}\label{n13-eq:separatingword}
+ ((M_\infty^+)^4,(M_\infty^-)^4)
+   =\left(I,\begin{pmatrix}1&0\\-12&1\end{pmatrix}\right).
+\end{equation}
+
+\subsection{The finite image theorem}
+
+For a ring $A$, write
+$U(t)=\left(\begin{smallmatrix}1&t\\0&1\end{smallmatrix}\right)$ and
+$L(t)=\left(\begin{smallmatrix}1&0\\t&1\end{smallmatrix}\right)$.
+
+\begin{lemma}\label{n13-lem:elementary}
+For every $m\ge2$, the matrices $U(1)$ and $L(-1)$ generate
+$\SL_2(\Z/m\Z)$.
+\end{lemma}
+
+\begin{proof}
+Their powers give $U(t)$ and $L(t)$ for every $t\in A=\Z/m\Z$.
+If $(a,c)^{\mathsf T}$ is a unimodular column, choose $t$ so that
+$a+tc$ is nonzero modulo every prime dividing $m$. For each such prime,
+either $c=0$ and $a\ne0$, or there is exactly one excluded value of
+$t$. The Chinese remainder theorem supplies a simultaneous choice.
+Thus $a+tc$ is a unit in $A$. An upper shear makes it the first
+entry, and a lower shear eliminates the second entry. Unit diagonal
+matrices are also products of shears, since
+\[
+ U(v)L(-v^{-1})U(v)=\begin{pmatrix}0&v\\-v^{-1}&0\end{pmatrix}
+ \quad(v\in A^\times),
+\]
+and multiplication by this expression at $v=-1$ gives
+$\diag(v,v^{-1})$. A final upper shear reduces any determinant-one
+matrix to the identity.
+\end{proof}
+
+\begin{theorem}\label{n13-thm:finiteimage}
+For every positive integer $m$ with $\gcd(m,6)=1$, the monodromy
+image on the two elliptic homology factors modulo $m$ is
+\begin{equation}\label{n13-eq:fullimage}
+ \SL_2(\Z/m\Z)\times\SL_2(\Z/m\Z).
+\end{equation}
+In the integral Jacobian basis its image is the conjugate by $S^{-1}$
+of this block product, where the entries $1/2$ in $S$ are reduced
+using the inverse of $2$ modulo $m$.
+\end{theorem}
+
+\begin{proof}
+The case $m=1$ is trivial. Set $A=\Z/m\Z$, and let
+$H\subseteq\SL_2(A)\times\SL_2(A)$ be the group generated by
+the reductions of
+\[
+ (T_a,T_a),\qquad(T_c,T_b),\qquad(T_b,T_c).
+\]
+Both projections are surjective by Lemma~\ref{n13-lem:elementary}.
+Equation~\eqref{n13-eq:separatingword} supplies $(I,L(-12))\in H$.
+Since $12$ is a unit modulo $m$, a power of this element is
+$(I,L(-1))$.
+
+The subgroup $N=\{h:(I,h)\in H\}$ is normal in the whole second
+factor, by surjectivity of that projection. It contains $L(-1)$,
+and conjugation by $\left(\begin{smallmatrix}0&-1\\1&0\end{smallmatrix}\right)$
+gives $U(1)$. Lemma~\ref{n13-lem:elementary} implies $N=\SL_2(A)$.
+Thus $H$ contains the whole second factor. Surjectivity of the first
+projection then gives the whole product. The final statement follows
+from \eqref{n13-eq:conjugation}, because $S$ is invertible modulo odd $m$.
+\end{proof}
+
+The proof handles prime powers and composite levels directly.
+The restriction on $m$ comes from the explicit separating coefficient
+$12$. The theorem does not determine the images at powers of $2$ or
+$3$, or the index of the integral group in a product of integral
+special linear groups.
+
+\begin{corollary}\label{n13-cor:closure}
+In split rational coordinates the Zariski closure of the monodromy
+group is $\SL_{2,\Q}\times\SL_{2,\Q}$.
+\end{corollary}
+
+\begin{proof}
+Each projection contains the integral upper and lower unit shears,
+whose powers are Zariski dense in the corresponding one-parameter
+subgroups. Thus each projected closure is $\SL_2$. The powers of
+$(I,L(-12))$ give the whole lower one-parameter subgroup in the
+kernel of the first projection of the closure. Conjugation gives
+the upper subgroup as well. These generate the second factor, and
+surjectivity of the first projection finishes the argument.
+\end{proof}
+
+\begin{corollary}\label{n13-cor:nonisogeny}
+The elliptic curves $E^+_\lambda$ and $E^-_\lambda$ over
+$\overline{\C(\lambda)}$ are not isogenous.
+\end{corollary}
+
+\begin{proof}
+An isogeny over an algebraic extension is defined over a finite
+extension, so after a finite base cover and restriction to a smooth
+open set it would identify the two rational homology local systems.
+A local loop at a point over infinity maps to a positive power
+$\gamma_\infty^e$, up to conjugacy, with $e\ge1$. By
+\eqref{n13-eq:infinity}, the first local monodromy has finite order.
+The fourth power of the second is $L(-12e)$, which has infinite
+order over $\Q$. These monodromies cannot be conjugate. This
+contradicts the identification induced by an isogeny.
+\end{proof}
+
+The calculation gives one integral marking whose reductions are
+compatible at every level. Its ingredients are explicit quotient
+maps, branch arcs, a two-torsion graph, and a single separating word
+in the local monodromies. All matrix and image statements follow
+from these constructions by exact identities.
+
+\begin{thebibliography}{9}
+
+\bibitem{n13-AC}
+N.~A'Campo,
+\emph{Tresses, monodromie et le groupe symplectique},
+Commentarii Mathematici Helvetici \textbf{54} (1979), 318--327.
+\href{https://doi.org/10.1007/BF02566275}{doi:10.1007/BF02566275}.
+
+\bibitem{n13-Del}
+P.~Deligne,
+\emph{La conjecture de Weil: I},
+Publications Math\'ematiques de l'IH\'ES \textbf{43} (1974), 273--307.
+\href{https://www.numdam.org/item/PMIHES_1974__43__273_0/}{Public journal text}.
+
+\bibitem{n13-FK}
+G.~Frey and E.~Kani,
+\emph{Curves of genus 2 with elliptic differentials and associated
+Hurwitz spaces},
+in \emph{Arithmetic, Geometry, Cryptography and Coding Theory},
+Contemporary Mathematics \textbf{487}, American Mathematical Society
+(2009), 33--81.
+\href{https://www.queensu.ca/academia/kani/sites/acadkaniwww/files/uploaded_files/Papers/freykani8.pdf}{Authors' preprint}.
+
+\bibitem{n13-SV}
+T.~Shaska and H.~V\"olklein,
+\emph{Elliptic subfields and automorphisms of genus 2 function fields},
+in \emph{Algebra, Arithmetic and Geometry with Applications},
+Springer (2004), 703--723.
+\href{https://arxiv.org/abs/math/0107142}{arXiv:math/0107142}.
+
+\end{thebibliography}
+\clearpage
+\endgroup
+\end{document}

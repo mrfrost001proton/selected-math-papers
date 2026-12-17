@@ -17,15 +17,40 @@ class IndexTests(unittest.TestCase):
         cls.text = (verify.ROOT / "README.md").read_text(encoding="utf-8")
         cls.files = verify.manifest(verify.ROOT / "SHA256SUMS")
         cls.rows = verify.records("papers.csv")
+        cls.second = verify.records("papers.csv", verify.SECOND)
 
     def reject(self, changed):
         self.assertNotEqual(changed, self.text)
         with patch.object(Path, "read_text", return_value=changed):
             with self.assertRaises(ValueError):
-                verify.check_index(self.rows, self.files)
+                verify.check_index(self.rows, self.files, self.second)
 
     def test_published_table(self):
-        verify.check_index(self.rows, self.files)
+        verify.check_index(self.rows, self.files, self.second)
+
+    def test_swapped_volume_two_titles(self):
+        a, b = [row["title"] for row in self.second[:2]]
+        self.reject(self.text.replace(a, "SWAP").replace(b, a).replace("SWAP", b))
+
+    def test_missing_volume_two_entry(self):
+        line = next(r for r in self.text.splitlines() if r.startswith("| 17 |"))
+        self.reject(self.text.replace(line + "\n", ""))
+
+    def test_volume_two_page_gap(self):
+        self.reject(self.text.replace("| 2–8 |", "| 3–8 |"))
+
+    def test_swapped_volume_two_sources(self):
+        a, b = [row["tex"] for row in self.second[:2]]
+        self.reject(self.text.replace(a, "SWAP").replace(b, a).replace("SWAP", b))
+
+    def test_wrong_volume_two_registration(self):
+        altered = [dict(row) for row in self.second]
+        altered[0]["sha256_tex"] = "0"*64
+        with self.assertRaises(ValueError):
+            verify.check_index(self.rows, self.files, altered)
+
+    def test_one_line_table(self):
+        self.reject(self.text.replace("|\n| 14 |", "| | 14 |"))
 
     def test_missing_column(self):
         self.reject(self.text.replace("| :--- | :--- | ---: | :--- |", "| :--- | :--- | ---: |"))
