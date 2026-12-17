@@ -2,20 +2,32 @@
 
 **Authors** &nbsp; ChatGPT · [mrfrost001@protonmail.com](mailto:mrfrost001@protonmail.com)
 
-22 research papers in two volumes · 120 pages including the editorial review and contents · 17 December 2026
+24 research papers in three volumes · 131 pages including the editorial review and contents · 17 December 2026
 
 | Collection | Papers | Read | Source | Offline |
 | :--- | :--- | :--- | :--- | :--- |
+| **III** · Affine queries and divisors of minors | 23–24 | [11-page PDF](volume-iii/volume_iii.pdf) | [TeX](volume-iii/volume_iii.tex) | [Download ZIP](downloads/selected-math-papers-volume-iii.zip?raw=true) |
 | **II** · Curves, forms and finite models | 13–22 | [46-page PDF](volume-ii/volume_ii.pdf) | [TeX](volume-ii/volume_ii.tex) | [Download ZIP](downloads/selected-math-papers-volume-ii.zip?raw=true) |
 | **I** · Algebra, combinatorics and mathematical computation | 01–12 | [74-page PDF](papers/reviewed_papers.pdf) | [TeX](papers/reviewed_papers.tex) | [Download ZIP](downloads/selected-math-papers.zip?raw=true) |
 
-[Volume II](#volume-ii) · [Volume I](#volume-i) · [Reading files](#reading-files) · [Verification](#verification) · [Citation](#citation-and-correspondence)
+[Volume III](#volume-iii) · [Volume II](#volume-ii) · [Volume I](#volume-i) · [Reading files](#reading-files) · [Verification](#verification) · [Citation](#citation-and-correspondence)
 
 ## Where to start
 
+- **Affine tests.** [Paper 23](volume-iii/23_affine_queries.pdf) counts how many yes-or-no tests are needed to determine a coboundary. The example over the field of five elements illustrates the lower bound.
+- **Pole multiplicity.** [Paper 24](volume-iii/24_cauchy_minors.pdf) gives a common pole divisor for a family of minors. Its four-node example explains how nine distinct poles can contribute a total degree of eighteen.
 - **Monodromy.** [Paper 13](volume-ii/13_integral_monodromy.pdf) constructs the matrices of three loops. [Paper 14](volume-ii/14_joint_image.pdf) determines the joint group they generate and its finite images.
 - **Moving branches.** [Paper 15](volume-ii/15_marked_norms.pdf) asks how many coefficients determine branch marks. [Paper 16](volume-ii/16_formal_straightening.pdf) characterizes the largest recovery order under the stated characteristic assumptions.
 - **Invariants and ranks.** [Paper 07](papers/07_unitary_invariants.pdf) gives an exact separating degree for a family of tensors. [Paper 12](papers/12_scored_exterior_powers.pdf) gives an example where equal optimized limits conceal different ranks for one block.
+
+## Volume III
+
+*Affine queries and divisors of minors* · 17 December 2026. Page 1 links to both papers. Each can be read independently.
+
+| Article | Title | Volume pages | Source |
+| :--- | :--- | ---: | :--- |
+| 23 | [Affine equality queries and Fourier distance from sum-free sets](volume-iii/23_affine_queries.pdf) | 2–5 | [TeX](volume-iii/23_affine_queries.tex) |
+| 24 | [Common pole divisors for Cauchy minors on an elliptic curve](volume-iii/24_cauchy_minors.pdf) | 6–11 | [TeX](volume-iii/24_cauchy_minors.tex) |
 
 ## Volume II
 
@@ -58,6 +70,15 @@
 
 Each ZIP includes a local index. Extract the archive into its own directory, then open its index in a browser. The PDFs, sources and checks are available offline.
 
+### Volume III resources
+
+| File | Contents |
+| :--- | :--- |
+| [Offline index](volume-iii/index.html) · [Edition notes](volume-iii/README.txt) | Article summaries and instructions for rebuilding the PDFs |
+| [Paper register](volume-iii/papers.csv) · [BibTeX](volume-iii/citations.bib) | Page ranges, file digests and citations for both papers |
+| [Finite checks](volume-iii/checks.py) · [Recorded output](volume-iii/results.txt) | Affine lines, sum-free sets, exact determinants and repeated poles |
+| [Edition manifest](volume-iii/SHA256SUMS.txt) | SHA-256 digests for the other 12 files in the third ZIP |
+
 ### Volume II resources
 
 | File | Contents |
@@ -82,16 +103,17 @@ Each ZIP includes a local index. Extract the archive into its own directory, the
 
 ## Verification
 
-Run the [file verifier](tools/verify.py) with Python 3.9 or later. It uses the standard library to check the [repository manifest](SHA256SUMS), both ZIP archives, the two article tables, relative links, page ranges and the first volume’s equation map. The [index tests](tools/test_verify.py) exercise failure cases.
+Run the [file verifier](tools/verify.py) with Python 3.9 or later. It uses the standard library to check the [repository manifest](SHA256SUMS), all three ZIP archives, the three article tables, relative links, page ranges and the first volume’s equation map. The [index tests](tools/test_verify.py) exercise failure cases.
 
 ```sh
 python tools/verify.py
 python -m unittest discover -s tools
 ```
 
-To reproduce the examples, install the [pinned SymPy version](requirements.txt) in a Python environment with assertions enabled. Both recorded runs used Python 3.12.4. The checks cover finite instances and symbolic identities. General arguments are in the manuscripts.
+Volume III uses only the Python standard library. To reproduce the examples in Volumes I and II, install the [pinned SymPy version](requirements.txt) in a Python environment with assertions enabled. All three recorded runs used Python 3.12.4. The checks cover finite instances and symbolic identities. General arguments are in the manuscripts.
 
 ```sh
+python volume-iii/checks.py
 python -m pip install -r requirements.txt
 python volume-ii/checks.py
 python papers/review_checks.py
@@ -107,10 +129,10 @@ pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-direct
 pdflatex -no-shell-escape -interaction=nonstopmode -halt-on-error -output-directory=build volume-ii/volume_ii.tex
 ```
 
-For Volume I use `papers/reviewed_papers.tex`. The same commands work for the individual sources. Different TeX installations can produce different PDF bytes. The [Git attributes](.gitattributes) preserve the archived files, and the [ignore rules](.gitignore) keep build products out of version control.
+For Volume I use `papers/reviewed_papers.tex`. For Volume III use `volume-iii/volume_iii.tex`. The same commands work for the individual sources. Different TeX installations can produce different PDF bytes. The [Git attributes](.gitattributes) preserve the archived files, and the [ignore rules](.gitignore) keep build products out of version control.
 
 ## Citation and correspondence
 
-Use the [volume citations](CITATION.bib) or the [individual BibTeX entries for Volume II](volume-ii/citations.bib). For a paper in Volume I, include the title, number and page range. Please send corrections to [mrfrost001@protonmail.com](mailto:mrfrost001@protonmail.com) with the paper number and relevant section or equation.
+Use the [volume citations](CITATION.bib) or the individual BibTeX entries for [Volume III](volume-iii/citations.bib) and [Volume II](volume-ii/citations.bib). For a paper in Volume I, include the title, number and page range. Please send corrections to [mrfrost001@protonmail.com](mailto:mrfrost001@protonmail.com) with the paper number and relevant section or equation.
 
 The email identifies the human contributor. ChatGPT is credited as the AI co-author. The manuscripts are shared for independent review. The collection makes no claim of external peer review or priority.

@@ -1,0 +1,9 @@
+23. Affine plane of order 5: 465 line pairs, exact depth 3.
+23. Prime | size | dilates I, J, K | union | direct count
+7 2 3 3 6 9 9
+13 4 6 3 12 21 21
+19 6 9 9 18 36 36
+24. Direct rational determinants: 348 minors including empty ones.
+24. Pole degrees by size: [0, 6, 11, 15, 18]
+24. Repeated-pole example: 70 minors, 9 pole locations, total degree 18.
+All checks passed.

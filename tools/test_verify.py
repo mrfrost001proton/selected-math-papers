@@ -18,15 +18,36 @@ class IndexTests(unittest.TestCase):
         cls.files = verify.manifest(verify.ROOT / "SHA256SUMS")
         cls.rows = verify.records("papers.csv")
         cls.second = verify.records("papers.csv", verify.SECOND)
+        cls.third = verify.records("papers.csv", verify.THIRD)
 
     def reject(self, changed):
         self.assertNotEqual(changed, self.text)
         with patch.object(Path, "read_text", return_value=changed):
             with self.assertRaises(ValueError):
-                verify.check_index(self.rows, self.files, self.second)
+                verify.check_index(self.rows, self.files, self.second, self.third)
 
     def test_published_table(self):
-        verify.check_index(self.rows, self.files, self.second)
+        verify.check_index(self.rows, self.files, self.second, self.third)
+
+    def test_swapped_volume_three_titles(self):
+        a, b = [row["title"] for row in self.third]
+        self.reject(self.text.replace(a, "SWAP").replace(b, a).replace("SWAP", b))
+
+    def test_missing_volume_three_entry(self):
+        line = next(r for r in self.text.splitlines() if r.startswith("| 23 |"))
+        self.reject(self.text.replace(line + "\n", ""))
+
+    def test_wrong_volume_three_range(self):
+        self.reject(self.text.replace("| 6–11 |", "| 7–11 |"))
+
+    def test_joined_volume_three_rows(self):
+        self.reject(self.text.replace("|\n| 24 |", "| | 24 |"))
+
+    def test_wrong_volume_three_credit(self):
+        altered = [dict(row) for row in self.third]
+        altered[1]["authors"] = ""
+        with self.assertRaises(ValueError):
+            verify.check_index(self.rows, self.files, self.second, altered)
 
     def test_swapped_volume_two_titles(self):
         a, b = [row["title"] for row in self.second[:2]]
@@ -47,7 +68,7 @@ class IndexTests(unittest.TestCase):
         altered = [dict(row) for row in self.second]
         altered[0]["sha256_tex"] = "0"*64
         with self.assertRaises(ValueError):
-            verify.check_index(self.rows, self.files, altered)
+            verify.check_index(self.rows, self.files, altered, self.third)
 
     def test_one_line_table(self):
         self.reject(self.text.replace("|\n| 14 |", "| | 14 |"))

@@ -1,4 +1,4 @@
-"""Verify the collected papers, index and offline archive with Python 3.9+.
+"""Verify the collected papers, index and offline archives with Python 3.9+.
 
 Authors
 ChatGPT and mrfrost001@protonmail.com
@@ -17,6 +17,8 @@ PAPERS = ROOT / "papers"
 ZIP = ROOT / "downloads" / "selected-math-papers.zip"
 SECOND = ROOT / "volume-ii"
 ZIP_II = ROOT / "downloads" / "selected-math-papers-volume-ii.zip"
+THIRD = ROOT / "volume-iii"
+ZIP_III = ROOT / "downloads" / "selected-math-papers-volume-iii.zip"
 
 
 def check(ok, message):
@@ -47,7 +49,7 @@ def records(name, directory=PAPERS):
         return list(csv.DictReader(stream))
 
 
-def check_index(rows, files, second_rows):
+def check_index(rows, files, second_rows, third_rows):
     text = (ROOT / "README.md").read_text(encoding="utf-8")
     headings = {re.sub(r"[^a-z0-9 -]", "", t.lower()).replace(" ", "-")
                 for t in re.findall(r"^#+ (.+)$", text, re.MULTILINE)}
@@ -62,7 +64,7 @@ def check_index(rows, files, second_rows):
             found.add(name)
     missing = targets - found - {"README.md"}
     check(not missing, f"No link for {sorted(missing)}")
-    indexed, volume_two = [], []
+    indexed, volume_two, volume_three = [], [], []
     for table in re.findall(r"(?:^\|[^\n]*\n?)+", text, re.MULTILINE):
         grid = [[s.strip() for s in line.strip("|").split("|")]
                 for line in table.splitlines()]
@@ -74,38 +76,33 @@ def check_index(rows, files, second_rows):
             indexed.extend(grid[2:])
         if grid[0][0] == "Paper":
             volume_two.extend(grid[2:])
-    check(len(volume_two) == len(second_rows) == 10, "Volume II article count")
-    page = 2
-    for i, (entry, meta) in enumerate(zip(volume_two, second_rows), 13):
-        start, end = int(meta["volume_from"]), int(meta["volume_to"])
-        number = str(i)
-        check(start == page and start <= end and meta["paper"] == number,
-              f"Unexpected pages or number at {number}")
-        page = end + 1
-        check(entry == [number, f"[{meta['title']}](volume-ii/{meta['pdf']})",
-                        f"{start}–{end}", f"[TeX](volume-ii/{meta['tex']})"],
-              f"README mismatch for paper {number}")
-        check(meta["authors"] == "ChatGPT and mrfrost001@protonmail.com",
-              f"Credit mismatch at {number}")
-        for kind in ("pdf", "tex"):
-            check(files["volume-ii/" + meta[kind]] == meta["sha256_" + kind],
-                  f"Register mismatch for {meta[kind]}")
-    check(page == 47, "Volume II must end on page 46")
-    check(len(indexed) == len(rows), "Paper count mismatch")
-    page = 1
-    for i, (entry, meta) in enumerate(zip(indexed, rows)):
+        if grid[0][0] == "Article":
+            volume_three.extend(grid[2:])
+    check_table(files, indexed, rows, PAPERS, 0, 13, 1, 74)
+    check_table(files, volume_two, second_rows, SECOND, 13, 10, 2, 46)
+    check_table(files, volume_three, third_rows, THIRD, 23, 2, 2, 11)
+
+
+def check_table(files, grid, rows, directory, first_number, count, first_page, last_page):
+    prefix = directory.name + "/"
+    check(len(grid) == len(rows) == count, f"Article count for {directory.name}")
+    page = first_page
+    for i, (entry, meta) in enumerate(zip(grid, rows), first_number):
         start, end = int(meta["volume_from"]), int(meta["volume_to"])
         number = f"{i:02d}"
         check(start == page and start <= end and meta["paper"] == number,
               f"Unexpected pages or number at {number}")
         page = end + 1
-        check(entry == [number, f"[{meta['title']}](papers/{meta['pdf']})",
-                        f"{start}–{end}", f"[TeX](papers/{meta['tex']})"],
+        check(entry == [number, f"[{meta['title']}]({prefix}{meta['pdf']})",
+                        f"{start}–{end}", f"[TeX]({prefix}{meta['tex']})"],
               f"README mismatch for paper {number}")
+        if directory != PAPERS:
+            check(meta["authors"] == "ChatGPT and mrfrost001@protonmail.com",
+                  f"Credit mismatch at {number}")
         for kind in ("pdf", "tex"):
-            check(files["papers/" + meta[kind]] == meta["sha256_" + kind],
+            check(files[prefix + meta[kind]] == meta["sha256_" + kind],
                   f"Register mismatch for {meta[kind]}")
-    check(page == 75, "The volume must cover pages 1 through 74")
+    check(page == last_page + 1, f"Last page mismatch for {directory.name}")
 
 
 def check_map(rows):
@@ -127,33 +124,35 @@ def check_map(rows):
     return len(entries)
 
 
-def check_second(files, rows):
-    entries = manifest(SECOND / "SHA256SUMS.txt")
-    entries["SHA256SUMS.txt"] = digest(SECOND / "SHA256SUMS.txt")
-    check(entries == {k[len("volume-ii/"):]: v for k, v in files.items()
-                      if k.startswith("volume-ii/")}, "Volume II manifest mismatch")
-    with zipfile.ZipFile(ZIP_II) as archive:
-        check(sorted(archive.namelist()) == sorted(entries), "Volume II ZIP contents")
+def check_collection(files, rows, directory, archive_path):
+    prefix = directory.name + "/"
+    stem = directory.name.replace("-", "_")
+    entries = manifest(directory / "SHA256SUMS.txt")
+    entries["SHA256SUMS.txt"] = digest(directory / "SHA256SUMS.txt")
+    check(entries == {k[len(prefix):]: v for k, v in files.items()
+                      if k.startswith(prefix)}, f"{directory.name} manifest mismatch")
+    with zipfile.ZipFile(archive_path) as archive:
+        check(sorted(archive.namelist()) == sorted(entries), f"{directory.name} ZIP contents")
         for name, value in entries.items():
             check(sha256(archive.read(name)).hexdigest() == value,
-                  f"Volume II archive mismatch for {name}")
-    index = (SECOND / "index.html").read_text(encoding="utf-8")
+                  f"{directory.name} archive mismatch for {name}")
+    index = (directory / "index.html").read_text(encoding="utf-8")
     urls = set(re.findall(r'href="([^"]+)"', index))
     check(all(u in entries or u.startswith("mailto:") for u in urls),
           "Unknown link in offline index")
-    volume = (SECOND / "volume_ii.tex").read_text(encoding="utf-8")
-    citations = (SECOND / "citations.bib").read_text(encoding="utf-8")
+    volume = (directory / (stem + ".tex")).read_text(encoding="utf-8")
+    citations = (directory / "citations.bib").read_text(encoding="utf-8")
     pos = 0
     for record in rows:
         number = record["paper"]
         check({record["pdf"], record["tex"]} <= urls, f"Missing paper {number}")
         check("selected2026paper" + number + "," in citations and
-              "volume-ii/" + record["pdf"] in citations, f"Missing citation for {number}")
-        tex = (SECOND / record["tex"]).read_text(encoding="utf-8")
+              prefix + record["pdf"] in citations, f"Missing citation for {number}")
+        tex = (directory / record["tex"]).read_text(encoding="utf-8")
         body = tex.split(r"\begin{document}", 1)[-1].split(r"\end{document}", 1)[0].strip()
         check(r"\beginpaper{" + number + "}" in body, f"Wrong article number {number}")
         check(volume.count(body) == 1 and volume.find(body) >= pos,
-              f"Volume II source mismatch at {number}")
+              f"{directory.name} source mismatch at {number}")
         pos = volume.index(body) + len(body)
     return len(entries)
 
@@ -172,11 +171,15 @@ def main():
             check(sha256(archive.read(name)).hexdigest() == value, f"ZIP mismatch for {name}")
     rows = records("papers.csv")
     second_rows = records("papers.csv", SECOND)
-    check_index(rows, files, second_rows)
-    second_count = check_second(files, second_rows)
+    third_rows = records("papers.csv", THIRD)
+    check_index(rows, files, second_rows, third_rows)
+    second_count = check_collection(files, second_rows, SECOND, ZIP_II)
+    third_count = check_collection(files, third_rows, THIRD, ZIP_III)
+    archived = len(edition) + second_count + third_count
+    indexed = len(rows) + len(second_rows) + len(third_rows)
     count = check_map(rows)
-    print(f"Verified {len(files)} SHA-256 records and {len(edition)+second_count} archived files.")
-    print(f"Checked {len(rows)+len(second_rows)} index entries and {count} Volume I equation references.")
+    print(f"Verified {len(files)} SHA-256 records and {archived} archived files.")
+    print(f"Checked {indexed} index entries and {count} Volume I equation references.")
 
 
 if __name__ == "__main__":

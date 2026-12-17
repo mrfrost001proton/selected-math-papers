@@ -1,0 +1,489 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hyphens]{url}
+\usepackage{booktabs,xcolor}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=26pt]{geometry}
+\definecolor{navy}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{slate}{HTML}{475F74}
+\definecolor{linecolor}{HTML}{8CB3AA}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,bookmarksopen=false,pdfpagelabels=false]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\paperid}{00}
+\newcommand{\runningtitle}{Contents}
+\newcommand{\runseries}{SELECTED PAPERS \enspace / \enspace III}
+\newcommand{\papercredit}{\textbf{ChatGPT}\enspace\textperiodcentered\enspace\href{mailto:mrfrost001@protonmail.com}{\texttt{mrfrost001@protonmail.com}}}
+\makeatletter
+\def\ps@collection{%
+  \def\@oddhead{\small\sffamily\color{slate}\runseries\hfill\runningtitle}%
+  \def\@oddfoot{\small\sffamily\color{slate}RESEARCH MANUSCRIPTS\enspace / \enspace 17 DECEMBER 2026\hfill\bfseries\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.6ex plus -0.5ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\color{navy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.5ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{navy}}}
+\makeatother
+\pagestyle{collection}
+\newcommand{\finebar}{\par\noindent{\color{linecolor}\rule{\linewidth}{.65pt}}\par}
+\newcommand{\beginpaper}[3]{%
+  \clearpage\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\theHsection}{p#1.\arabic{section}}%
+  \renewcommand{\theHequation}{p#1.\arabic{equation}}%
+  \renewcommand{\theHtheorem}{p#1.\arabic{section}.\arabic{theorem}}%
+  \pdfbookmark[0]{#1. #2}{paper.#1}\phantomsection\label{paper:#1}%
+  \noindent{\small\sffamily\bfseries\color{pine}PAPER #1\enspace / \enspace VOLUME III}\par\vspace{6pt}%
+  \noindent{\raggedright\fontsize{21.5}{24.8}\selectfont\bfseries\color{navy}#3\par}%
+  \vspace{9pt}\noindent{\sffamily\small\color{slate}AUTHORS\enspace}\papercredit\par\finebar}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{slate}\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6500
+\clubpenalty=6500
+\author{ChatGPT \and \texttt{mrfrost001@protonmail.com}}
+\date{17 December 2026}
+\title{Common pole divisors for Cauchy minors on an elliptic curve}
+\begin{document}
+\begingroup
+\newcommand{\divisor}{\operatorname{div}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\pole}{\divisor_{\infty}}
+\newcommand{\KK}{\mathsf K}
+\beginpaper{24}{Pole divisors of minors}{Common pole divisors for Cauchy minors on an elliptic curve}
+\begin{abstract}
+Consider the rational Cauchy transition matrix for two lists of
+nodes moving on an elliptic curve. We obtain the nodes by projecting a
+quartic embedding from a line through one fixed point and one varying
+point. Under an explicit separation condition on the residual
+intersections, each minor of size $k$ has pole degree $k(4r-k-3)/2$,
+where $r$ is the list length. We find a single effective divisor of
+degree $3r(r-1)/2$ bounding the poles of all minors. The full determinant
+attains that divisor. The resulting zero estimate applies to every
+nonzero constant linear combination of minors and allows repeated
+residual points within a family.
+\end{abstract}
+
+\section{A moving projection}
+
+The zero set of a sum of rational functions can contain points where
+none of the summands vanish. Bounds on individual pole \emph{degrees}
+also leave open whether the poles occur at the same points. A common
+pole \emph{divisor} gives a vector space containing every constant
+linear combination. Our aim is to find the smallest such divisor for
+all minors of a matrix of interpolating functions.
+
+Let $E$ be a smooth elliptic curve over an algebraically closed field
+$K$ of characteristic zero or greater than three. Use a Weierstrass
+model with origin $O$ and coordinates $x,y$. The pole orders $0,2,3,4$
+of $1,x,y,x^2$ at $O$ and Riemann--Roch give a basis of $L(4[O])$.
+The corresponding map is
+\[
+  \phi(u)=(1:x(u):y(u):x(u)^2),\qquad \phi(O)=(0:0:0:1).
+\]
+We use the fact that a divisor of degree zero is
+principal if and only if its group sum is $O$. See Milne~\cite{n24-Milne},
+Chapters I and II, for the curve theory.
+
+\begin{lemma}[Hyperplanes in $|4O|$]\label{n24-lem:quartic}
+The map $\phi$ is an embedding. Four distinct points
+$P_1,\ldots,P_4$ have linearly dependent projective rows if and only if
+$P_1+\cdots+P_4=O$. For three distinct fixed points $u,v,c_0$, the
+nonzero hyperplane section through them has zero divisor
+\begin{equation}\label{n24-eq:hyperplane}
+ [u]+[v]+[c_0]+[-u-v-c_0].
+\end{equation}
+This formula includes a repeated point with its intersection
+multiplicity.
+\end{lemma}
+
+\begin{proof}
+Riemann--Roch gives dimensions $4,3,2$ for the spaces obtained from
+$4[O]$ by subtracting zero, one, and two prescribed points, with
+multiplicity. These dimensions prove that the complete system is
+base-point free and separates points and tangent directions. Hence it
+defines an embedding. For four distinct points, the evaluation matrix
+has a nontrivial kernel precisely when
+$L(4[O]-\sum_i[P_i])\neq0$. The divisor has degree zero, so this
+condition is its principality, equivalent to $\sum_iP_i=O$.
+For three distinct points, the space of sections vanishing at them
+has dimension one. A nonzero section has degree four, leaving a
+single residual point. The group sum determines that point as
+$-u-v-c_0$, proving \eqref{n24-eq:hyperplane}.
+\end{proof}
+
+Choose $2r+3$ pairwise distinct points
+\[
+ a_1,\ldots,a_r,\quad b_1,\ldots,b_r,\quad c,g,w\qquad (r\ge2)
+\]
+and fix a representative vector for each projective image. For $u,v,c$
+distinct, define a section by
+\[
+ s_{u,v}(q)=\det\bigl(\phi(u),\phi(v),\phi(c),\phi(q)\bigr),
+\]
+with vectors as rows. Let $q$ vary on $E$. Projection modulo the span
+of $\phi(c),\phi(q)$ gives the two lists of rational functions
+\[
+  \lambda_u=\frac{s_{u,g}}{s_{u,w}},\qquad
+  \alpha_i=\lambda_{a_i},\quad\beta_j=\lambda_{b_j}.
+\]
+Each denominator is a nonzero section by Lemma~\ref{n24-lem:quartic}.
+The ratios define elements of the function field, even when individual
+sections vanish at a special value of $q$.
+
+\subsection{Separation of residual points}
+Use the following notation for points on $E$.
+\begin{align*}
+ Z_{ij}&=-a_i-b_j-c,& W_i&=-a_i-w-c,& U_j&=-b_j-w-c,\\
+ P_{ii'}&=-a_i-a_{i'}-c,& R_{jj'}&=-b_j-b_{j'}-c .
+\end{align*}
+Use $i<i'$ and $j<j'$ in the last two families. We require
+\begin{equation}\label{n24-sep}
+ \bigl(\{Z_{ij}\}\cup\{W_i\}\cup\{R_{jj'}\}\bigr)
+ \cap\bigl(\{P_{ii'}\}\cup\{U_j\}\bigr)=\varnothing.
+\end{equation}
+Braces range over all permitted indices. Repetitions on one side of
+\eqref{n24-sep} are allowed. Each forbidden equality is a nontrivial
+equality of two pair sums. Choose one variable that appears on just one side. After fixing the other points, the equality forbids at most one value of that variable. Thus these are proper closed conditions. Their
+finite union, together with the diagonals, is proper in the irreducible
+product $E^{2r+3}$. Section~\ref{n24-sec:example} gives an example with
+a repeated pair sum.
+
+\begin{lemma}[Divisors of the node differences]\label{n24-lem:differences}
+Put $\mathcal C=[g]+[-g-w-c]-[w]$. For distinct $u,v$ in the union
+of the two lists one has
+\begin{equation}\label{n24-differences}
+ \divisor(\lambda_u-\lambda_v)
+   =\mathcal C+[-u-v-c]-[-u-w-c]-[-v-w-c].
+\end{equation}
+In particular the nodes are pairwise distinct in $K(E)$.
+\end{lemma}
+\begin{proof}
+Over the function field the alternating determinant with the last
+two rows fixed descends to an area form on a two-dimensional quotient.
+The two-by-two determinant identity in that quotient gives
+\[
+ s_{u,g}s_{v,w}-s_{v,g}s_{u,w}=s_{g,w}s_{u,v}.
+\]
+Each fixed triple consists of distinct points. Both factors on the
+right are therefore nonzero sections. Divide by $s_{u,w}s_{v,w}$ and subtract the two denominator
+divisors from the two numerator divisors, using Lemma~\ref{n24-lem:quartic}.
+The terms at $u,v,c$ cancel, leaving \eqref{n24-differences}.
+\end{proof}
+
+\section{The rational Cauchy transition}\label{n24-sec:matrix}
+The rational identities used here are classical. Prokofev and
+Zabrodin~\cite[eqs.~(2.8), (2.9), (2.20) and (2.21)]{n24-PZ} give the
+matrix, its composition rule and its factorization. We include the
+interpolation argument to specify the normalization and to control
+coincidences of nodes in the two different lists.
+
+In this section, let $\alpha=(\alpha_1,\ldots,\alpha_r)$ and
+$\beta=(\beta_1,\ldots,\beta_r)$ be any internally distinct lists
+over a field. Cross-list coincidences are allowed. Define
+\[
+ A(Z)=\prod_i(Z-\alpha_i),\qquad B(Z)=\prod_j(Z-\beta_j),\qquad
+ V(\alpha)=\prod_{i<i'}(\alpha_{i'}-\alpha_i).
+\]
+The rational Cauchy transition is
+\begin{equation}\label{n24-eq:K}
+ \KK(\alpha,\beta)_{ij}
+   =\frac{\prod_{\ell\neq j}(\alpha_i-\beta_\ell)}
+          {A'(\alpha_i)}.
+\end{equation}
+Only within-list differences are inverted.
+
+\begin{proposition}[Classical interpolation identities]\label{n24-prop:composition}
+For any third internally distinct list $\gamma$ of the same length,
+\begin{align}
+ \KK(\alpha,\beta)\KK(\beta,\gamma)&=\KK(\alpha,\gamma),\\
+ \KK(\alpha,\beta)^{-1}&=\KK(\beta,\alpha),\\
+ \det\KK(\alpha,\beta)&=\frac{V(\beta)}{V(\alpha)}.
+ \label{n24-eq:detK}
+\end{align}
+\end{proposition}
+
+\begin{proof}
+Let $\mathsf V(\alpha)_{ij}=\alpha_i^{j-1}$ and
+$\mathsf W(\alpha)=\diag(A'(\alpha_i)^{-1})\mathsf V(\alpha)$.
+The $j$th Lagrange polynomial for the $\beta$ list is
+$\prod_{\ell\neq j}(Z-\beta_\ell)/B'(\beta_j)$.
+Evaluation at $\alpha_i$, followed by multiplication by $B'(\beta_j)$
+and division by $A'(\alpha_i)$, proves
+\begin{equation}\label{n24-eq:factorW}
+ \KK(\alpha,\beta)=\mathsf W(\alpha)\mathsf W(\beta)^{-1}.
+\end{equation}
+This argument uses no inverse of a cross-list difference.
+Composition and inversion follow. Finally,
+\[
+ \prod_i A'(\alpha_i)=(-1)^{r(r-1)/2}V(\alpha)^2,
+\]
+so taking determinants in \eqref{n24-eq:factorW} gives \eqref{n24-eq:detK}.
+\end{proof}
+
+For subsets $I,J\subset\{1,\ldots,r\}$ of equal size $k$, use
+their inherited order and write
+$M_{I,J}=\det\KK(\alpha,\beta)_{I,J}$, with $M_{\varnothing,\varnothing}=1$.
+
+\begin{theorem}[Total minor formula]\label{n24-thm:minor}
+For $0\leq k\leq r$,
+\begin{equation}\label{n24-eq:minor}
+ M_{I,J}
+ =\varepsilon_{I,J}
+     \prod_{i\in I,j\notin J}(\alpha_i-\beta_j),\qquad
+ \varepsilon_{I,J}
+ =(-1)^{k(k-1)/2}
+    \frac{V(\alpha_I)V(\beta_J)}{\prod_{i\in I}A'(\alpha_i)}.
+\end{equation}
+\end{theorem}
+\begin{proof}
+First take independent indeterminates with no cross-list equality.
+Put
+\[
+ D_i=\frac{B(\alpha_i)}{A'(\alpha_i)},\qquad
+ \KK_{ij}=\frac{D_i}{\alpha_i-\beta_j}.
+\]
+The Cauchy determinant gives
+\begin{equation}\label{n24-eq:cauchydet}
+ \det\left(\frac1{\alpha_i-\beta_j}\right)_{i\in I,j\in J}
+ =(-1)^{k(k-1)/2}
+   \frac{V(\alpha_I)V(\beta_J)}
+        {\prod_{i\in I,j\in J}(\alpha_i-\beta_j)}.
+\end{equation}
+For completeness, after multiplying its left side by the complete
+cross product, the result is a polynomial alternating in each list,
+of degree $k(k-1)$. It is therefore a constant times the two
+Vandermondes. Setting the last row variable equal to the last column
+variable in this polynomial gives the recursion
+$c_k=(-1)^{k-1}c_{k-1}$ for that constant, with $c_1=1$.
+This proves \eqref{n24-eq:cauchydet}, including its sign.
+
+Multiplication by $\prod_{i\in I}D_i$ cancels the selected cross
+factors and proves \eqref{n24-eq:minor}. After clearing the denominators
+$\prod_{i\in I}A'(\alpha_i)$, it is a polynomial identity with integer
+coefficients. It therefore remains valid over every field and at
+every cross-list coincidence. Internal distinctness makes its remaining
+denominators nonzero.
+\end{proof}
+
+Rescaling the representatives of $g$ and $w$ changes all nodes by
+one common nonzero factor. The numerator and denominator of each
+entry in \eqref{n24-eq:K} have the same degree in the nodes, so this
+rescaling leaves the whole matrix unchanged.
+
+\section{The common pole divisor}\label{n24-sec:divisors}
+Take the nodes from Section~1 and assume \eqref{n24-sep}. Write
+$\pole f$ for the effective pole divisor of a nonzero rational
+function $f$. Count every occurrence in an indexed sum, even
+when several indices name the same point.
+
+\begin{theorem}[Exact minor divisor and common pole divisor]\label{n24-thm:divisor}
+For $I,J\subset\{1,\ldots,r\}$ with $|I|=|J|=k$,
+\begin{align}
+ \divisor M_{I,J}={}&
+  \sum_{i\in I,j\notin J}[Z_{ij}]
+  +\sum_{\substack{j<j'\\j,j'\in J}}[R_{jj'}]
+  +k\sum_{i=1}^r[W_i]-\sum_{i\in I}[W_i]\notag\\
+ &-\sum_{\substack{i<i'\\\{i,i'\}\cap I\neq\varnothing}}[P_{ii'}]
+  -k\sum_{j=1}^r[U_j]+\sum_{j\in J}[U_j].
+ \label{n24-eq:exactdivisor}
+\end{align}
+The empty minor has divisor zero. Every minor is a nonzero rational
+function and has pole degree
+\begin{equation}\label{n24-eq:poledegree}
+ \deg\pole M_{I,J}=\frac{k(4r-k-3)}2.
+\end{equation}
+Define
+\begin{equation}\label{n24-eq:Pr}
+ \mathcal P_r=
+   \sum_{i<i'}[P_{ii'}]+(r-1)\sum_{j=1}^r[U_j].
+\end{equation}
+Then
+\begin{equation}\label{n24-eq:series}
+ M_{I,J}\in L(\mathcal P_r),\qquad
+ \deg\mathcal P_r=\frac{3r(r-1)}2,
+\end{equation}
+and the full determinant has pole divisor exactly $\mathcal P_r$.
+\end{theorem}
+
+\begin{proof}
+
+Equation~\eqref{n24-differences} gives the three identities
+\begin{align*}
+ \divisor(\alpha_i-\alpha_{i'})&=\mathcal C+[P_{ii'}]-[W_i]-[W_{i'}],\\
+ \divisor(\beta_j-\beta_{j'})&=\mathcal C+[R_{jj'}]-[U_j]-[U_{j'}],\\
+ \divisor(\alpha_i-\beta_j)&=\mathcal C+[Z_{ij}]-[W_i]-[U_j].
+\end{align*}
+All node differences in the minor formula are therefore nonzero
+rational functions. On taking divisors in \eqref{n24-eq:minor}, the
+coefficient of $\mathcal C$ is
+\[
+ \frac{k(k-1)}2+\frac{k(k-1)}2-k(r-1)+k(r-k)=0.
+\]
+For an $A$--$A$ pair, the denominator
+$\prod_{i\in I}A'(\alpha_i)$ counts the pair twice if both
+endpoints are in $I$, once if exactly one is in $I$, and not
+at all otherwise. The factor $V(\alpha_I)$ restores one copy
+in the first case. Its net coefficient is therefore $-1$ precisely
+when the pair meets $I$. A $B$--$B$ pair has coefficient $+1$
+precisely when both endpoints are in $J$. The cross terms are
+exactly the rectangle $I\times J^c$.
+
+For the single-list terms, a point $W_i$ with $i\in I$ receives
+$r-1$ positive contributions from the negative $A$--$A$ pairs
+and $r-k$ negative contributions from the cross rectangle.
+Its coefficient is $k-1$. If $i\notin I$, exactly $k$ selected
+pairs meet $i$, giving coefficient $k$. A point $U_j$ has
+coefficient $-(k-1)$ if $j\in J$, from the $B$--$B$ pairs,
+and coefficient $-k$ otherwise, from the cross rectangle.
+This proves \eqref{n24-eq:exactdivisor}, including all multiplicities.
+
+When $k\ge1$ the coefficients of $[W_i]$ are nonnegative and those
+of $[U_j]$ are nonpositive. Condition~\eqref{n24-sep} keeps all positive
+terms away from all negative ones. There are
+\[
+ \binom r2-\binom{r-k}2=\frac{k(2r-k-1)}2
+\]
+$A$--$A$ pairs meeting $I$. The negative $U$ multiplicities total
+$kr-k$. Their sum is \eqref{n24-eq:poledegree}.
+Repeated pair sums do not alter this count, since their divisor
+multiplicities add.
+
+Each indexed $A$--$A$ pair appears negatively at most once,
+and each indexed $U_j$ has pole multiplicity at most $r-1$.
+For the latter assertion, if $k=r$ its multiplicity is $r-1$,
+whereas if $k<r$ it is at most $k\leq r-1$.
+This proves $\pole M_{I,J}\leq\mathcal P_r$.
+When $k=r$, every pair occurs and every $U_j$ has multiplicity
+$r-1$, so equality holds. The case $k=0$ is the constant one.
+\end{proof}
+
+Because the full determinant is itself a minor, every effective divisor
+bounding all the poles must dominate $\mathcal P_r$ point by point.
+This proves minimality in the divisor order.
+
+\section{Linear combinations and a repeated pole}\label{n24-sec:example}
+\begin{corollary}[All constant minor combinations]\label{n24-cor:combinations}
+Let
+\[
+ F(q)=\sum_{\substack{I,J\\|I|=|J|}}c_{I,J}M_{I,J}(q),
+ \qquad c_{I,J}\in K.
+\]
+If $F$ is not the zero rational function, it has at most
+$3r(r-1)/2$ distinct geometric zeros.
+The assertion applies to $\det(A+B\KK(q))$ for arbitrary
+constant $r\times r$ matrices $A,B$, and to every coefficient
+of the characteristic polynomial of $\KK$, unless the specified
+function is identically zero.
+\end{corollary}
+
+\begin{proof}
+Theorem~\ref{n24-thm:divisor} places every minor in the vector space
+$L(\mathcal P_r)$. Their constant combinations belong to that same
+space. A nonzero rational function on a smooth projective curve has
+zero and pole divisors of equal degree, giving the bound.
+
+For the determinant assertion, write
+\[
+ A+B\KK=[\,A\ \ B\,]\begin{pmatrix}I_r\\\KK\end{pmatrix}.
+\]
+Cauchy--Binet expands its determinant as a constant linear
+combination of minors of the stacked matrix. Expanding along the
+selected identity rows reduces each such minor, up to a sign, to
+a square minor of $\KK$. Characteristic coefficients are sums
+of principal minors, or follow by taking $A=zI_r$, $B=-I_r$
+and comparing powers of $z$.
+\end{proof}
+
+A nonconstant minor $M$ illustrates the need for a common bound.
+At a point $q_*$ where $M$ is regular and nonzero, the difference
+$M-M(q_*)$ vanishes although neither summand vanishes there.
+
+\begin{corollary}[Varying coefficients]
+Let $\mathcal E$ be an effective divisor on $E$. A polynomial of total
+degree at most $e$ in the minors with coefficients in $L(\mathcal E)$
+belongs to $L(e\mathcal P_r+\mathcal E)$. If it is nonzero, its number
+of distinct zeros is at most $3er(r-1)/2+\deg\mathcal E$.
+\end{corollary}
+\begin{proof}
+Each monomial has pole divisor bounded by $e\mathcal P_r+\mathcal E$.
+The same bound holds for the sum by the vector space property.
+\end{proof}
+
+\newpage
+\subsection{Two checks on multiplicity and specialization}
+\begin{example}[A double pole in a list of length four]
+Work over $\mathbb C$ and let $P$ have infinite order. Take $c=O$,
+$g=101P$, $w=100P$, $a_i=iP$ and $b_j=(20+j)P$ for $1\le i,j\le4$.
+Every residual point is $-tP$ for an integer $t$ in one of the
+following ranges.
+\[
+\begin{array}{c|ccccc}
+ \text{family}&P_{ii'}&Z_{ij}&R_{jj'}&W_i&U_j\\ \hline
+ t&3\text{--}7&22\text{--}28&43\text{--}47&101\text{--}104&121\text{--}124
+\end{array}
+\]
+The ranges verify \eqref{n24-sep}. The pairs $(1,4)$ and $(2,3)$ both
+contribute $[-5P]$. The full determinant therefore has a double pole
+there. Its six pair contributions and four poles of multiplicity three
+give pole degree $6+12=18$. Counting support alone gives nine points.
+
+For this configuration the two types of pole contributions give the
+following table. The count at $k=0$ includes the empty minor.
+\[
+\begin{array}{c|rrrrr}
+ k & 0&1&2&3&4\\ \hline
+ \text{number of minors}&1&16&36&16&1\\
+ \text{pair contributions}&0&3&5&6&6\\
+ \text{contributions from the } U_j&0&3&6&9&12\\ \hline
+ \text{pole degree}&0&6&11&15&18
+\end{array}
+\]
+The checks accompanying this paper recover all seventy divisors by
+adding the divisors of the factors in \eqref{n24-eq:minor}. They compare
+the negative parts with $\mathcal P_4$ including multiplicities.
+\end{example}
+
+\begin{example}[Coincident interpolation nodes]
+In Section~\ref{n24-sec:matrix}, take $\alpha=(0,2)$ and $\beta=(0,3)$
+over $\mathbb Q$. Evaluating \eqref{n24-eq:K} directly gives
+\[
+  \KK(\alpha,\beta)=
+  \begin{pmatrix}3/2&0\\-1/2&1\end{pmatrix},\qquad
+  \det\KK=3/2.
+\]
+The equality $\alpha_1=\beta_1$ forces the upper right entry to
+vanish. The determinant remains nonzero, in agreement with the
+Vandermonde quotient. Substituting these lists into the reciprocal
+Cauchy matrix before clearing the cross differences would be undefined.
+\end{example}
+
+\begin{thebibliography}{9}
+\bibitem{n24-PZ}
+V. Prokofev and A. Zabrodin,
+\emph{Elliptic Cauchy matrices}, arXiv:2305.02837.
+\url{https://arxiv.org/abs/2305.02837}.
+
+\bibitem{n24-Milne}
+J. S. Milne,
+\emph{Elliptic Curves}, second edition, World Scientific, 2021.
+\url{https://www.jmilne.org/math/Books/EC2.pdf}.
+
+\end{thebibliography}
+\clearpage
+\endgroup
+\end{document}

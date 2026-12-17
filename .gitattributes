@@ -2,5 +2,6 @@
 * text=auto eol=lf
 papers/** -text
 volume-ii/** -text
+volume-iii/** -text
 *.pdf binary
 *.zip binary

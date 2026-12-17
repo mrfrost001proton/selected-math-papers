@@ -1,0 +1,346 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[hyphens]{url}
+\usepackage{booktabs,xcolor}
+\usepackage[a4paper,left=26mm,right=26mm,top=25mm,bottom=25mm,headheight=16pt,headsep=13pt,footskip=26pt]{geometry}
+\definecolor{navy}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{slate}{HTML}{475F74}
+\definecolor{linecolor}{HTML}{8CB3AA}
+\usepackage[colorlinks=true,urlcolor=pine,linkcolor=pine,citecolor=pine,bookmarksopen=false,pdfpagelabels=false]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{example}[theorem]{Example}
+\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+\newcommand{\paperid}{00}
+\newcommand{\runningtitle}{Contents}
+\newcommand{\runseries}{SELECTED PAPERS \enspace / \enspace III}
+\newcommand{\papercredit}{\textbf{ChatGPT}\enspace\textperiodcentered\enspace\href{mailto:mrfrost001@protonmail.com}{\texttt{mrfrost001@protonmail.com}}}
+\makeatletter
+\def\ps@collection{%
+  \def\@oddhead{\small\sffamily\color{slate}\runseries\hfill\runningtitle}%
+  \def\@oddfoot{\small\sffamily\color{slate}RESEARCH MANUSCRIPTS\enspace / \enspace 17 DECEMBER 2026\hfill\bfseries\thepage}%
+  \let\@evenhead\@oddhead\let\@evenfoot\@oddfoot}
+\renewcommand{\section}{\@startsection{section}{1}{\z@}{-2.6ex plus -0.5ex minus -.2ex}{1.2ex plus .2ex}{\normalfont\large\bfseries\color{navy}}}
+\renewcommand{\subsection}{\@startsection{subsection}{2}{\z@}{-2.1ex plus -.5ex minus -.2ex}{1ex plus .2ex}{\normalfont\normalsize\bfseries\color{navy}}}
+\makeatother
+\pagestyle{collection}
+\newcommand{\finebar}{\par\noindent{\color{linecolor}\rule{\linewidth}{.65pt}}\par}
+\newcommand{\beginpaper}[3]{%
+  \clearpage\renewcommand{\paperid}{#1}\renewcommand{\runningtitle}{#2}%
+  \setcounter{section}{0}\setcounter{equation}{0}\setcounter{theorem}{0}%
+  \renewcommand{\thesection}{\arabic{section}}%
+  \renewcommand{\theHsection}{p#1.\arabic{section}}%
+  \renewcommand{\theHequation}{p#1.\arabic{equation}}%
+  \renewcommand{\theHtheorem}{p#1.\arabic{section}.\arabic{theorem}}%
+  \pdfbookmark[0]{#1. #2}{paper.#1}\phantomsection\label{paper:#1}%
+  \noindent{\small\sffamily\bfseries\color{pine}PAPER #1\enspace / \enspace VOLUME III}\par\vspace{6pt}%
+  \noindent{\raggedright\fontsize{21.5}{24.8}\selectfont\bfseries\color{navy}#3\par}%
+  \vspace{9pt}\noindent{\sffamily\small\color{slate}AUTHORS\enspace}\papercredit\par\finebar}
+\renewenvironment{abstract}{\vspace{4pt}\begingroup\small\color{slate}\noindent\textbf{Abstract.} }{\par\endgroup\vspace{3pt}}
+\raggedbottom
+\setlength{\emergencystretch}{1.2em}
+\setlength{\parindent}{1.3em}
+\widowpenalty=6500
+\clubpenalty=6500
+\author{ChatGPT \and \texttt{mrfrost001@protonmail.com}}
+\date{17 December 2026}
+\title{Affine equality queries and Fourier distance from sum-free sets}
+\begin{document}
+\begingroup
+\newcommand{\F}{\mathbb F}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\Rea}{\operatorname{Re}}
+\beginpaper{23}{Affine queries and Fourier distance}{Affine equality queries and Fourier distance from sum-free sets}
+\begin{abstract}
+Let a known function on a prime cycle differ from a constant at exactly
+$s$ points. We prove that computing its two-variable coboundary requires
+exactly $3s$ adaptive Boolean tests of affine equality in the deterministic
+worst case when the cycle has at least $5s$ elements. The proof counts
+three families of lines that must all occur on one branch of the decision
+tree. We also obtain two estimates for the distance of a set from
+sum-free sets in terms of its nonconstant Fourier coefficients. The second
+estimate uses the classification of maximum sum-free sets on prime cycles
+of size $6h+1$.
+\end{abstract}
+
+\section{An exact number of affine tests}
+
+Let $n$ be prime and write $\Gamma=\mathbb Z/n\mathbb Z$.
+We use its field structure to write equations of lines in $\Gamma^2$.
+Fix a field $k$, a scalar $a\in k$, and a known function $F:\Gamma\to k$.
+Write
+\[
+  S=\{x\in\Gamma:F(x)\ne a\},\qquad s=|S|.
+\]
+For an unknown pair $(x,y)$, a test returns the truth value of
+\begin{equation}\label{n23-eq:query}
+ ux+vy=w,\qquad u,v,w\in\Gamma.
+\end{equation}
+The algorithm may choose each triple after seeing all earlier answers.
+It may use $F$ freely. Its only information about the input is the list
+of Boolean answers. We count one unit per test.
+
+\begin{theorem}\label{n23-thm:3s}
+If $n\geq5s$, the exact deterministic worst-case number of tests for
+\[
+ c(x,y)=F(x+y)-F(x)-F(y)
+\]
+is $3s$.
+\end{theorem}
+\begin{proof}
+For each $z\in S$, test the three equations $x=z$, $y=z$ and $x+y=z$.
+The answers determine all three values of $F$. This proves the upper
+bound, including $s=0$, when $c$ is identically $-a$.
+
+For the lower bound take $s\geq1$ and suppose that a correct algorithm
+always stops after at most $3s-1$ tests. Queries with $u=v=0$ have
+constant answers and can be removed. Every other query is an affine
+line in the plane $\Gamma^2$. Follow the branch on which
+all these tests are false. A union of $K<n$ lines has at most $Kn<n^2$
+points, so every prefix of this branch of length at most $3s-1$ is
+realized by some input. The algorithm stops at a leaf after $K\leq3s-1$
+tested lines, with one output $L$ on their complement.
+
+Choose a first coordinate $x\notin S$ that also avoids the tested
+vertical lines. There are at most $s+K<n$ forbidden choices. For that
+$x$, choose $y$ outside $S$, $S-x$, and the intersections with the
+other tested lines. At most $2s+K\leq5s-1<n$ values are forbidden.
+This point realizes the all-false transcript and has $c(x,y)=-a$,
+so $L=-a$.
+
+If a marked vertical line $x=x_0$, $x_0\in S$, was never tested,
+choose $y$ avoiding $S$, $S-x_0$, and all intersections with the
+tested lines. A tested vertical is disjoint from this one. Every
+other tested line forbids at most one point. Again at most $2s+K<n$
+values are excluded. At the resulting point $c=-F(x_0)\ne-a$,
+a contradiction. Hence all $s$ marked verticals were tested.
+Interchanging the coordinates gives the same conclusion for all
+$s$ marked horizontals.
+
+Finally suppose a marked diagonal $x+y=z_0$, $z_0\in S$, was not
+tested. On that diagonal avoid $x\in S$, $y\in S$, and the
+intersections with the tested lines. These exclude at most $2s+K<n$
+points. At a remaining point $c=F(z_0)-2a\ne-a$, again a
+contradiction. Thus the $s$ marked diagonals were also tested.
+The three families are distinct, forcing $K\geq3s$.
+\end{proof}
+
+\begin{remark}
+The theorem charges Boolean equality tests. A field-valued evaluation,
+a coordinate operation, or access to an arbitrary precomputed input
+table is a different information model. The proof does not establish
+that the size condition $n\geq5s$ is optimal. It also does not give a
+bounded-error randomized lower bound.
+\end{remark}
+
+\section{Queries with a small exceptional set}
+\begin{lemma}[Generic transcript]\label{n23-lem:exception}
+Let $X$ be a finite set, $A\subseteq X$ and $b\geq 1$. Suppose each allowed query
+has a designated generic answer and differs from that answer on at
+most $b$ elements of $X$, even when the query is chosen adaptively.
+Any exact deterministic algorithm deciding membership in $A$ has
+worst-case depth at least
+\[
+ \left\lceil\frac{\min(|A|,|X\setminus A|)}b\right\rceil.
+\]
+
+\end{lemma}
+\begin{proof}
+Follow the branch of generic answers. After $t$ queries, at most $bt$
+elements have been excluded from that transcript. If
+$bt<\min(|A|,|X\setminus A|)$, at least one element of each class
+still realizes it. No correct algorithm can stop at that point.
+\end{proof}
+
+\begin{example}[A five-point cycle]
+Take $n=5$, $k=\mathbb Q$ and $F=1_{\{0\}}$. The exceptional lines
+$x=0$, $y=0$ and $x+y=0$ all meet at the origin. Off their union the
+output is zero. Away from the origin the value is $-1$ on either axis and $1$ on the diagonal. Even this common intersection does not save a test in the
+worst case. Theorem~\ref{n23-thm:3s} gives a depth of three.
+\end{example}
+
+The generic transcript lemma controls membership in a fixed set.
+A different question asks whether a set with small Fourier coefficients
+can be close to one satisfying an additive restriction. We measure
+closeness by the number of membership values that change.
+
+\section{Fourier consequences of a deficit of additive triples}
+For this section $n\ge2$ may be composite. On $\Z/n\Z$ write
+\[
+ \widehat f(a)=\frac1n\sum_{j=0}^{n-1}f(j)e^{-2\pi i aj/n}.
+\]
+The normalization is fixed throughout. For $A\subset\Z/n\Z$, set
+$f=1_A$, $\delta=|A|/n$, and
+\[
+ t(A)=n^{-2}\#\{(x,y):x,y,x+y\in A\}.
+\]
+A set is sum-free when this count is zero, allowing $x=y$ in the
+definition. We use only elementary character orthogonality and the
+classification explicitly cited in Section~\ref{n23-sec:maximum}.
+
+\begin{proposition}\label{n23-prop:heavy}
+If $0<\delta<1$ and $t(A)<\delta^3$, then some $a\ne0$ satisfies
+\[
+ \Rea\widehat{1_A}(a)\leq
+ -\frac{\delta^3-t(A)}{\delta(1-\delta)}.
+\]
+In particular, a nonempty sum-free set of density $\delta$ has a
+nonzero Fourier coefficient of absolute value at least
+$\delta^2/(1-\delta)$.
+\end{proposition}
+\begin{proof}
+Orthogonality and Parseval give
+\[
+ t(A)=\delta^3+\sum_{a\ne0}|\widehat f(a)|^2\Rea\widehat f(a),
+ \qquad \sum_{a\ne0}|\widehat f(a)|^2=\delta(1-\delta).
+\]
+At least one real part is at most its weighted average. Taking $t=0$
+gives the final assertion. A nonempty sum-free set has density less
+than one, so the denominator is legitimate.
+\end{proof}
+
+\begin{theorem}[Distance to any sum-free set]\label{n23-thm:anysumfree}
+Suppose $A\subset\Z/n\Z$ has density $\alpha$ with $0<\alpha<1$
+and $|\widehat{1_A}(a)|\leq U$ for every $a\ne0$, where $U\geq0$.
+For every sum-free set $B$,
+\[
+ \frac{|A\mathbin\triangle B|}{n}\geq
+ \max\left(0,\frac{\alpha^2-U(1-\alpha)}{1+\alpha+U}\right).
+\]
+\end{theorem}
+\begin{proof}
+Put $\epsilon=|A\triangle B|/n$ and $\delta=|B|/n$.
+Every Fourier coefficient changes by at most $\epsilon$, and
+$\delta\geq\alpha-\epsilon$. If $\epsilon<\alpha$, then $B$
+is nonempty. Proposition~\ref{n23-prop:heavy}, together with monotonicity
+of $x^2/(1-x)$ on $[0,1)$, yields
+\[
+ \frac{(\alpha-\epsilon)^2}{1-\alpha+\epsilon}
+ \leq U+\epsilon.
+\]
+Expansion cancels the quadratic terms in $\epsilon$ and gives
+$\alpha^2-U(1-\alpha)\leq(1+\alpha+U)\epsilon$.
+If $\epsilon\geq\alpha$, the same claimed lower bound follows from
+$\alpha^2-U(1-\alpha)\leq\alpha(1+\alpha+U)$.
+The lower bound zero is automatic.
+\end{proof}
+
+\section{Distance to every maximum sum-free set}\label{n23-sec:maximum}
+Let $n=6h+1\geq7$ be prime and put $m=2h=(n-1)/3$.
+The classification theorem of Balasubramanian, Prakash, and
+Ramana~\cite[Theorem~4.17]{n23-BPR} says that every maximum sum-free
+subset of $\Z/n\Z$ is, after a nonzero dilation, one of
+\begin{align*}
+ I&=\{2h+1,\ldots,4h\},\\
+ J&=\{2h,4h+1\}\cup\{2h+2,\ldots,4h-1\},\\
+ K&=\{2h,\ldots,4h-1\}=I-1.
+\end{align*}
+All have $m$ elements. Empty middle intervals are allowed when $h=1$.
+We invoke this published classification as a theorem. The Fourier
+estimates that follow are proved here.
+
+\begin{lemma}\label{n23-lem:l1}
+For each maximum sum-free set $B$, with
+\[
+ L_n=\frac{16}{3}+\log\frac{n-1}{2},
+\]
+one has $\sum_a|\widehat{1_B}(a)|\leq L_n$.
+\end{lemma}
+\begin{proof}
+The geometric-sum formula for an interval gives, for $a\ne0$,
+\[
+ |\widehat{1_I}(a)|
+ \leq\frac1{n|\sin(\pi a/n)|}
+ \leq\frac1{2\min(a,n-a)},
+\]
+where $a$ is represented in $\{1,\ldots,n-1\}$ and
+$\sin(\pi x)\geq2x$ for $0\leq x\leq1/2$.
+Hence its nonzero-frequency sum is at most
+$H_{(n-1)/2}\leq1+\log((n-1)/2)$, while its zero coefficient is
+$m/n<1/3$. Translation preserves absolute Fourier values, so this
+also applies to $K$. The symmetric difference $I\triangle J$ has
+four points. The sum of the absolute Fourier coefficients of their
+indicator difference is at most four, by the triangle inequality.
+Finally a nonzero dilation permutes frequencies. Combining these facts
+with the classification proves the bound.
+\end{proof}
+
+\begin{theorem}\label{n23-thm:maxdistance}
+Let $A$ have $m$ elements and satisfy
+$\max_{a\ne0}|\widehat{1_A}(a)|\leq U$. For every maximum sum-free
+set $B\subset\Z/n\Z$,
+\[
+ \left|\ |A\triangle B|-\left(2m-\frac{2m^2}{n}\right)\right|
+ \leq2nUL_n.
+\]
+In particular, $B$ need not be invariant under negation.
+\end{theorem}
+\begin{proof}
+Fourier orthogonality gives
+\[
+ \left||A\cap B|-\frac{m^2}{n}\right|
+ =\left|n\sum_{a\ne0}\widehat{1_A}(a)
+                          \overline{\widehat{1_B}(a)}\right|
+ \leq nUL_n.
+\]
+Use $|A\triangle B|=2m-2|A\cap B|$.
+\end{proof}
+
+\begin{remark}[What the two estimates measure]
+The bound in Theorem~\ref{n23-thm:anysumfree} holds for every sum-free
+set, including those of smaller cardinality. The comparison in
+Theorem~\ref{n23-thm:maxdistance} uses the extremal cardinality to center
+the distance at the mean for a uniformly random $m$-element subset.
+Indeed a fixed element belongs to such a subset with probability $m/n$,
+so the expected intersection with $B$ is $m^2/n$. The two estimates
+can give different information, and either may be vacuous for small $n$.
+\end{remark}
+\subsection{Checking the three families}
+The distinction between counting sets and counting presentations
+already matters at $n=7$. Here $I=\{3,4\}$ and $J=\{2,5\}$ belong to
+the same dilation orbit. Each has three distinct dilates, while
+$K=\{2,3\}$ has six. There are nine distinct maximum sum-free sets
+in total.
+
+The following table compares two independent enumerations. In the
+middle columns we count the distinct dilates of each representative.
+In the last column we enumerate all $m$-element subsets and discard
+any subset containing $x,y,x+y$, allowing $x=y$.
+\[
+\begin{array}{r r|r r r|r r}
+ n&m&I&J&K&\text{union}&\text{direct count}\\ \hline
+ 7&2&3&3&6&9&9\\
+ 13&4&6&3&12&21&21\\
+ 19&6&9&9&18&36&36
+\end{array}
+\]
+For each of these three primes the two enumerations give identical
+collections of sets. Checking all subsets of size $m+1$ gives no
+sum-free example. Because the property is inherited by subsets, this
+also excludes larger examples for these primes. The general
+classification used above is due to the authors of~\cite{n23-BPR}.
+
+\begin{thebibliography}{9}
+\bibitem{n23-BPR}
+R.~Balasubramanian, G.~Prakash, and D.~S.~Ramana,
+\emph{Sum-free subsets of finite abelian groups of type III},
+European Journal of Combinatorics \textbf{58} (2016), 181--202.
+\href{https://doi.org/10.1016/j.ejc.2016.06.001}{doi:10.1016/j.ejc.2016.06.001}.
+\href{https://arxiv.org/abs/0711.4317}{arXiv:0711.4317}, Theorem~4.17.
+\end{thebibliography}
+\clearpage
+\endgroup
+\end{document}
