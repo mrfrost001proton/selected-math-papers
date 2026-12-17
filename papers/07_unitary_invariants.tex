@@ -1,0 +1,343 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype}
+\usepackage[hyphens]{url}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=16pt,headsep=13pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{soft}{HTML}{496077}
+\definecolor{copper}{HTML}{91431A}
+\definecolor{rulec}{HTML}{86ACA4}
+\definecolor{pale}{HTML}{EDF5F3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt plus 1pt minus 1pt}
+\setlength{\tabcolsep}{6pt}
+\linespread{1.09}
+\renewcommand{\arraystretch}{1.16}
+\emergencystretch=1.6em
+\raggedbottom
+\newcommand{\running}{Revised papers}
+\makeatletter
+\def\ps@edition{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{soft}ChatGPT\enspace\textperiodcentered\enspace mrfrost001@protonmail.com\hfil\color{pine}\running}\vskip 4pt{\color{rulec}\hrule}}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{{\small\sffamily\color{soft}December 2026\hfil\color{ink}\thepage}}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{edition}
+\newcommand{\ruleline}{\par\smallskip{\color{rulec}\hrule}\smallskip}
+\newcommand{\paper}[4]{\clearpage\renewcommand{\running}{#2}\label{paper#1}\thispagestyle{plain}%
+ {\small\sffamily\bfseries\color{pine}#3\hfill\color{soft}REVISED EDITION  /  16 DECEMBER 2026\par}
+ \vspace{7pt}{\fontsize{23}{26}\selectfont\bfseries\color{ink}#4\par}
+ \vspace{5pt}{\small\sffamily\bfseries\color{pine}AUTHORS\par}
+ {\large ChatGPT\enspace\textcolor{soft}{\textperiodcentered}\enspace{\normalsize\ttfamily mrfrost001@protonmail.com}\par}\vspace{3pt}\ruleline}
+\newcommand{\abstractnote}[1]{{\small\color{soft}\textbf{Abstract.} #1\par}\ruleline}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\nextpage}[1]{\newpage{\color{ink}\fontsize{17}{20}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{pine}#1}\enspace}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\bib}[2]{\par{\small\raggedright\textbf{\color{pine}[#1]}\enspace #2\par}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\begin{document}
+\fontsize{12.2}{16.6}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+
+\paper{7}{Unitary invariants}{INVARIANT THEORY}
+{An exact separating degree for\\three-factor unitary invariants}
+\abstractnote{We construct a finite family of unit tensors with
+identical one-factor marginals of simple spectrum. All local
+unitary polynomial invariants agree below a specified exponential
+bidegree. A single contraction separates the entire family at that
+bidegree. The proof uses a one-dimensional lattice of integral
+relations and an explicit choice of rational squared weights.}
+
+\heading{1. The separation problem}
+Let \(m\ge2,\ N\ge1\). Take complex Hilbert spaces of dimensions
+\((2m+2)N,(2m+2)N,(m+3)N\). The three unitary groups act
+independently. A polynomial of bidegree \((r,s)\) has degree \(r\)
+in the entries of the tensor and \(s\) in the conjugate entries.
+Common phases force \(r=s\) for any nonzero bihomogeneous invariant.
+
+\result{\textbf{Theorem 1.}
+There is a linear isometry from \(\CC^{2N}\) taking the vectors
+\(N^{-1/2}\sum_{z=1}^N e_{z,b_z}\), \(b\in\{0,1\}^N\), to tensors
+\(T_b\) with the following properties.
+\begin{itemize}
+\item All three one-factor marginals are fixed diagonal matrices
+with simple spectra.
+\item Every invariant of bidegree \((r,r)\) with
+\(r<\delta=3\cdot2^m-2\) is constant on the family.
+\item One invariant of bidegree \((\delta,\delta)\) separates
+all \(2^N\) tensors.
+\end{itemize}}
+
+A marginal is the product of a flattening and its adjoint.
+Simple spectrum rules out repeated eigenvalues as an explanation
+for the agreement. The result concerns degrees required on a
+particular family. No bound on arithmetic circuit size follows
+from the degree alone.
+
+\lead{Background.}
+Index contractions are standard in local unitary invariant
+theory [1]. We use phase balance for a diagonal torus [2].
+Exponential invariant degrees in other tensor actions are
+studied by Derksen and Makam [3]. The acting group and the
+separation question must be specified when comparing degrees.
+
+\nextpage{2. A support with one primitive relation}
+Use \(N\) disjoint blocks, a separate copy of the following
+indices in each factor for each block \(z\).
+Within a block use \(m+1\) squares indexed by \(0\le i\le m\),
+with disjoint pairs of rows and columns. Label their entries by
+\[
+               \begin{pmatrix}p_i^0&n_i^0\\n_i^1&p_i^1\end{pmatrix}.
+\]
+For the third index, assign one coordinate to each set in this
+partition of the entries,
+\[
+\begin{array}{ll}
+ \{p_i^0,p_i^1,n_{i+1}^0\} & 0\le i\le m-2,\\
+ \{n_{m-1}^1,n_m^0\} & \text{one set},\\
+ \{p_{m-1}^j,p_m^j\} & j=0,1,\\
+ \{n_0^0,n_m^1\}\cup\{n_i^1:0\le i\le m-2\}&\text{one set}.
+\end{array}
+\]
+There are \(m+3\) third coordinates and \(4(m+1)\) occupied
+entries. Two different entries never agree in two indices.
+For example, the two entries of square zero in the last set
+occupy opposite corners. Thus all three marginals are diagonal.
+
+\lead{Phase balance.}
+In an invariant monomial surviving on this support, write \(w_e\)
+for the exponent of an entry minus that of its conjugate.
+At each index of each factor the sum of these integers is zero,
+by independent diagonal phases. Equivalently, average the polynomial
+over those phases and discard the monomials with nonzero character.
+
+In the order \(p_i^0,p_i^1,n_i^0,n_i^1\), row and column balance
+gives \((u_i,u_i,-u_i,-u_i)\).
+The first two lines of the partition force
+\[
+             u_{i+1}=2u_i\ (i\le m-2),\qquad u_m=-u_{m-1}.
+\]
+The remaining equations hold automatically. All integer solutions
+in a block are multiples of the primitive \(w\) with \(u_0=1\).
+Its positive and negative masses are both
+\[
+              2\left(\sum_{i=0}^{m-1}2^i+2^{m-1}\right)
+              =3\cdot2^m-2=\delta.                                \tag{1}
+\]
+Below this bidegree every surviving monomial depends only on
+absolute values.
+
+\nextpage{3. Turning the relation into an invariant}
+Choose a subset \(B\) of \(2(m+1)\) entries containing only
+\(p_0^0\) from square zero. For each block choose positive
+rational numbers \(a_{z,e}\) with total \(1/2\) on \(B\) and
+total \(1/2\) on its complement. With elementary tensors
+\(\xi_{z,e}\), define
+\[
+ \phi_{z,b}=\sum_e\sqrt{a_{z,e}}\,
+    (-1)^{b\mathbf 1_{e\in B}}\,\xi_{z,e},\qquad
+ T_b=N^{-1/2}\sum_z\phi_{z,b_z}.
+\]
+The two vectors in a block are orthonormal by the two half sums.
+Different blocks are orthogonal. This defines the required
+isometry, and changing a bit leaves all marginal diagonals
+unchanged.
+
+\lead{The contraction.}
+Make a template of \(\delta\) ordinary entries with multiplicities
+\(w_e^+=\max(w_e,0)\), and a list of \(\delta\) conjugate entries
+with multiplicities \(w_e^-=\max(-w_e,0)\).
+For each of the three indices separately, phase balance gives
+a bijection matching equal indices between the lists.
+Fix these three permutations. Sum the product of the entries
+over all indices in the full ambient tensor subject to these
+matches. Each matched pair cancels a unitary matrix against
+its conjugate by \(U^*U=I\). The polynomial \(P\) obtained is
+invariant under all three unitary groups.
+
+Every phase-dependent term at this first possible bidegree
+uses precisely \(w\) or \(-w\) in one block. By (1) no additional
+factor can occur. The sum of \(w_e\) on \(B\) is odd because
+only one entry from square zero was selected and all subsequent
+\(u_i\) are even. Both orientations therefore give sign
+\((-1)^{b_z}\). This yields
+\[
+ P(T_b)=C+N^{-\delta}\sum_z k_z(-1)^{b_z}A_z,\qquad
+       A_z=\prod_e a_{z,e}^{|w_e|/2}.                              \tag{2}
+\]
+The constant \(C\) is independent of \(b\). Each \(k_z\) is a
+positive integer independent of the weights. Indeed the template
+itself occurs in every block, and terms have positive integer
+coefficients before numerical substitution.
+
+\nextpage{4. Choosing weights once for all bit strings}
+The allowed weights form a product of open simplices in the
+affine space defined by the half sums. Rational points are dense
+there. We show that finitely many closed exceptional subsets
+with empty interior can be avoided simultaneously.
+
+\lead{Simple spectra.}
+Each diagonal entry of a marginal is a sum of the weights in
+one index fibre divided by \(N\). A fibre is nonempty and has
+at most \(m+1\) elements, fewer than the size \(2(m+1)\)
+of either half. For two distinct fibres of the same factor
+in one block, pick an entry of the first and transfer a small
+amount of weight to another entry of its half outside the first
+fibre. The difference of the two sums changes, whether or not
+the other entry belongs to the second fibre. For distinct blocks,
+vary just one block. Thus equality always defines a proper
+affine hyperplane. This argument concerns each factor separately.
+
+\lead{Separation.}
+For two different bit strings the difference in (2) is a
+nonzero signed linear combination of the \(A_z\) as formal
+variables. Select a block with nonzero coefficient. Inside
+one half transfer weight between two entries, leaving all
+other weights fixed. Up to a positive constant its contribution
+varies as
+\[
+                        x^\alpha (c-x)^\beta,\quad
+                   0<x<c,\quad \alpha,\beta>0 .
+\]
+This function is nonconstant on every open interval. Hence
+equality of the invariant values cannot hold on an open subset.
+Taking all pairs of strings and all spectral equalities still
+leaves a nonempty open set. Choose rational weights there.
+This proves Theorem 1.\done
+
+\heading{A small instance}
+At \(m=2\) the format per block is \(6\times6\times5\).
+The three amplitudes are \(1,2,-2\). There are twelve occupied
+entries, and bidegree \((10,10)\) is both necessary and sufficient.
+We next replace the generic existence argument with a deterministic
+choice and a bound on the sizes of its entries.
+
+\nextpage{5. An explicit rational choice}
+Here we retain the same sign set \(B\) across blocks. Its size
+is \(q=2(m+1)\), half the support. Use \(e_* =p_0^0\).
+The following construction supplies the rational squared weights
+in Theorem 1 without testing any pair of bit strings.
+
+\result{\textbf{Proposition 2.}
+Every squared weight \(a_{z,e}\) can be specified by a numerator
+and a denominator of \(O(mN)\) bits. A deterministic construction
+takes polynomial time in \(m,N\) in the ordinary bit model.}
+
+\lead{A common direction.}
+Give \(e_*\) initial weight zero, every other entry of \(B\)
+weight \(1/(2(q-1))\), and every entry of its complement weight
+\(1/(2q)\). Call this array \(a^0\).
+Choose one anchor in each half, different from \(e_*\).
+On the \(2q-2\) nonanchors give \(v_e\) the distinct values
+\(4^j\), \(0\le j<2q-2\), assigning \(1\) to \(e_*\).
+Set each anchor to the negative sum of the other entries of its
+half. Put \(M=\sum_{j=0}^{2q-3}4^j\).
+Every subset has a \(v\)-sum in \([-M,M]\).
+
+If a vector \(c\) with entries in \(\{-1,0,1\}\) satisfies
+\(c\cdot v=0\), eliminate the anchor entries from the sum.
+The new coefficients are the differences from the corresponding
+anchor coefficient and belong to \([-2,2]\). A highest nonzero
+power \(4^j\) cannot be cancelled by lower powers, since
+\(2(4^j-1)/3<4^j\). Hence \(c\) is constant on each half.
+
+Every marginal fibre has between one and \(m+1<q\) entries.
+Its indicator cannot be constant on each half. The same holds
+for a difference of two distinct fibre indicators of the same
+factor, since the two fibres are disjoint and neither contains
+a whole half. Thus the fibre slopes are nonzero integers and
+are pairwise distinct within each factor.
+
+\lead{The weights.}
+With \(R=16M,\ \delta=3\cdot 2^m-2\), set
+\[
+ \eta_z=\frac{R^{-z}}{32q^2 M(\delta+1)},\qquad
+                  a_{z,e}=a^0_e+\eta_z v_e .                     \tag{3}
+\]
+The two half sums are preserved. The distinguished weight is
+\(\eta_z>0\). Every other entry changes by a relative amount
+at most \(2qM\eta_z<1/(16\delta)\).
+
+\nextpage{6. Excluding ties and cancellation}
+\lead{Spectral ties.}
+Different initial fibre sums differ by at least
+\(1/(2q(q-1))\). Each sum changes by at most \(M\eta_1\).
+Thus unequal initial sums stay unequal. For equal initial sums
+within one block, the slopes are different by Section 5.
+For different blocks, a nonzero slope has magnitude between
+one and \(M\), whereas successive scales differ by a factor
+\(R>M\). There is again no tie. Division by \(N\) in each
+marginal preserves these inequalities.
+
+\lead{Contraction coefficients.}
+The integers \(k_z\) in (2) are all equal. Permuting block
+indices in the three factors bijects all assignments of the
+fixed contraction pattern between any two blocks, including
+assignments with the negative orientation. This argument acts on
+formal indices before assigning any weights.
+
+Write \(A_*=\prod_{e\ne e_*}(a^0_e)^{|w_e|/2}>0\).
+Since \(|w_{e_*}|=1\) and the remaining exponents have sum
+\(\delta-1/2\), (3) gives
+\[
+  \frac{15}{16}\le \frac{A_z}{\sqrt{\eta_z}A_*}
+             \le \frac{16}{15}.
+\]
+Indeed the lower bound follows from Bernoulli's inequality and
+the upper from \((1+1/(16\delta))^\delta\le e^{1/16}\le16/15\).
+Consequently
+\[
+               \frac{A_{z+1}}{A_z}
+                  \le(16/15)^2/\sqrt R < 1/2.
+\]
+At the first bit where two strings differ, the corresponding
+difference dominates the sum of all later absolute differences.
+So the single contraction separates all strings.
+
+\lead{Arithmetic cost.}
+The integers \(M,R,\delta\) have \(O(m)\) bits. Form the
+denominators in (3) by successive multiplications by \(R\).
+The initial rational weights and the integer slopes add at most
+\(O(m)\) bits to each numerator and denominator. There are
+\(4N(m+1)\) weights. Ordinary integer arithmetic proves the
+claimed polynomial bound.\done
+
+The estimate concerns the description of the family. Constructing
+the contraction by listing its \(\delta\) positions is a different
+operation, with exponentially many positions in \(m\).
+
+\bib{1}{P. Vrana, \emph{Local unitary invariants for multipartite quantum
+systems}. \url{https://arxiv.org/abs/1007.0163}}
+\bib{2}{P. B\"urgisser et al., \emph{Polynomial time algorithms in
+invariant theory for torus actions}. \url{https://arxiv.org/abs/2102.07727}}
+\bib{3}{H. Derksen and V. Makam, \emph{An exponential lower bound
+for the degrees of invariants of cubic forms and tensor actions}.
+\url{https://arxiv.org/abs/1902.10773}}
+
+\end{document}

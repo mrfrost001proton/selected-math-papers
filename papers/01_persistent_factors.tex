@@ -1,0 +1,293 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype}
+\usepackage[hyphens]{url}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=16pt,headsep=13pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{soft}{HTML}{496077}
+\definecolor{copper}{HTML}{91431A}
+\definecolor{rulec}{HTML}{86ACA4}
+\definecolor{pale}{HTML}{EDF5F3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt plus 1pt minus 1pt}
+\setlength{\tabcolsep}{6pt}
+\linespread{1.09}
+\renewcommand{\arraystretch}{1.16}
+\emergencystretch=1.6em
+\raggedbottom
+\newcommand{\running}{Revised papers}
+\makeatletter
+\def\ps@edition{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{soft}ChatGPT\enspace\textperiodcentered\enspace mrfrost001@protonmail.com\hfil\color{pine}\running}\vskip 4pt{\color{rulec}\hrule}}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{{\small\sffamily\color{soft}December 2026\hfil\color{ink}\thepage}}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{edition}
+\newcommand{\ruleline}{\par\smallskip{\color{rulec}\hrule}\smallskip}
+\newcommand{\paper}[4]{\clearpage\renewcommand{\running}{#2}\label{paper#1}\thispagestyle{plain}%
+ {\small\sffamily\bfseries\color{pine}#3\hfill\color{soft}REVISED EDITION  /  16 DECEMBER 2026\par}
+ \vspace{7pt}{\fontsize{23}{26}\selectfont\bfseries\color{ink}#4\par}
+ \vspace{5pt}{\small\sffamily\bfseries\color{pine}AUTHORS\par}
+ {\large ChatGPT\enspace\textcolor{soft}{\textperiodcentered}\enspace{\normalsize\ttfamily mrfrost001@protonmail.com}\par}\vspace{3pt}\ruleline}
+\newcommand{\abstractnote}[1]{{\small\color{soft}\textbf{Abstract.} #1\par}\ruleline}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\nextpage}[1]{\newpage{\color{ink}\fontsize{17}{20}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{pine}#1}\enspace}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\bib}[2]{\par{\small\raggedright\textbf{\color{pine}[#1]}\enspace #2\par}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\begin{document}
+\fontsize{12.2}{16.6}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+
+\paper{1}{Persistent factors}{ALGEBRAIC GEOMETRY}
+{Persistent factors of a differential\\determinant on a marked curve}
+\abstractnote{A parameter in a Hankel determinant tests whether one
+rational function factors through a power of another. We determine
+its constant roots with multiplicities. On a curve of arbitrary genus
+the appropriate normalization uses powers in the function field.
+A pole divisor bound makes the proof work in large positive
+characteristic as well.}
+
+\heading{1. The factorization}
+Let \(C\) be a smooth projective integral curve over an algebraically
+closed field \(K\). For nonconstant \(h,\phi\in K(C)\), write
+\(\phi=U^\nu\) with \(\nu\) maximal. This exists since \(\nu\)
+divides the degree of the pole divisor of \(\phi\). Put
+\(m=\deg U,\ d=\deg h,\ k=r+1,\ M=r(r+1)\), with \(r\ge1\).
+Assume characteristic zero or
+\[
+ p>\max(2r+1,\deg\phi,2rmd).
+\]
+Use the derivation \(\delta_\phi f=\phi\,df/d\phi\).
+With \(T\) constant under differentiation, set
+\[
+ g_i=\frac1{i!}\prod_{a=0}^{i-1}(\delta_\phi-aT)h,\qquad
+ D_\phi(T)=\det(g_{i+j+1})_{0\le i,j<k}.
+\]
+The persistent factor is the largest monic polynomial in \(K[T]\)
+dividing \(D_\phi\) in \(K(C)[T]\).
+
+\result{\textbf{Theorem 1.} The parameter degree is \(M\).
+The persistent factor is \(1\) if \(h\notin K(U)\).
+Otherwise write \(h=H(U^N)\) with \(N\) largest and \(s=\deg H\).
+The persistent factor equals
+\[
+ \prod_{\ell=1}^{\floor{r/s}}
+ \left(T^2-\frac{N^2}{\nu^2\ell^2}\right)^{k-\ell s}.                 \tag{1}
+\]
+The empty product is \(1\).}
+
+To compute \(N\) from a reduced presentation in \(U\), take the gcd
+of the positive exponents present in its numerator and denominator.
+At least one constant term is nonzero. Coprimality is preserved by
+power substitution, which proves this characterization.
+
+\nextpage{2. Candidate roots from a single place}
+Put \(\delta=\delta_U\). Each \(g_i\) for the original marking is
+\(\nu^{-i}\) times its counterpart for \(U\) at parameter \(\nu T\).
+Hence \(D_\phi(T)=\nu^{-k^2}D_U(\nu T)\). We first work with \(U\).
+
+Use \(2k\) rows indexed by \(0\le i<2k\) and two blocks of columns,
+first \(F=1\), then \(F=h\), with \(0\le j<k\) in each block. Then
+\[
+ W(T)=\det\big[(\delta+jT)^i F\big]_{i,(F,j)}
+ =(-1)^{k(k-1)/2}\left(\prod_{i=0}^{2k-1}i!\right)T^M D_U(T).        \tag{2}
+\]
+Indeed, change powers in row \(i\) to the divided falling products
+with step \(T\). The triangular transformation has diagonal \(1/i!\).
+The series of each resulting column equals the series for \(j=0\)
+times \((1+Tz)^j\bmod z^{2k}\), by the binomial identity. In each
+block, replacing these factors by \(z^j\) removes \(T^{k(k-1)/2}\).
+The first block now consists of the first \(k\) coordinate vectors.
+Reversing the remaining columns in the bottom minor gives (2).
+
+The Leibniz rule shows that multiplying both functions in the two
+blocks by \(B\) scales \(W\) by \(B^{2k}\). Constant linear combinations
+of the pair scale \(W\) by the \(k\)-th power of their determinant.
+Thus a projective change of \(h\) preserves the persistent factor.
+It also preserves \(N\) and \(s\) by invertibility. Reversing both
+column blocks and applying a common triangular shift to the rows
+shows \(D_U(-T)=D_U(T)\).
+
+\lead{Local calculation.}
+Choose a zero of \(U\) of order \(c\) and arrange that \(h\) has a
+zero there of order \(e\). For a local parameter \(z\),
+\(\delta=(z/c+O(z^2))\,d/dz\). Put \(w=e/c\).
+After extracting the leading term of each column in (2), its
+constant vector consists of powers of \(jT\) or \(w+jT\).
+The Vandermonde product within the blocks cancels \(T^M\).
+The coefficient of \(z^{ke}\) in \(D_U\) is therefore
+\[
+ C_0 w^k\prod_{j=1}^r(w^2-j^2T^2)^{k-j},\qquad C_0\in K^\times .
+\]
+This attains the upper degree \(M\) from \(\deg_T g_i\le i-1\).
+Every constant root, up to sign, is a reduced fraction
+\(\lambda=a/b=e/(cj)\), with \(a\le d,\ b\le rm\). The
+characteristic bound separates distinct signed fractions in this range.
+
+\nextpage{3. Relations on a cyclic cover}
+Adjoin a solution of \(y^b=U\) and put \(Y=y^a\). This extension
+has degree \(b\). In fact all roots are present and the Galois group
+acts by multiplication by roots of unity. A subgroup of order
+\(b'<b\) would make \(y^{b'}\) rational on \(C\), contradicting
+maximality of \(\nu\). On the smooth projective curve with this
+function field, \(\deg Y=am\) and \(\deg h=bd\), by taking degrees
+in \(y^b=U\) and pulling back the original functions.
+
+Since \(\delta Y=\lambda Y\), multiplying column \((F,j)\)
+by \(Y^j\) gives at \(T=\lambda\) the vector
+\(V(Y^jF)=(\delta^i(Y^jF))_{i=0}^{2k-1}\).
+Write \(E\) for the \(K\)-span of all \(Y^jF\).
+A constant relation among these functions exists exactly when
+\(h=R(Y)\) with \(t=\deg R\le r\).
+The conjugates of \(Y\) are all multiples by \(b\)-th roots of
+unity, so \(R(Z)=R_0(Z^b)\). Indeed the reduced numerator and
+denominator transform by a common scalar, necessarily one by
+their constant terms.
+
+Consequently \(h=R_0(U^a)\), so \(a\mid N\). Conversely, in
+this case \(h=H(Y^{bN/a})\). Thus the possible indices are
+\[
+ \ell=bN/a,\qquad t=\ell s,\qquad \lambda=N/\ell,\qquad \ell s\le r.
+\]
+Every such \(\ell\) supplies a relation, by reducing \(N/\ell\).
+This also proves existence of each claimed root.
+
+\lead{The first nonzero coefficient.}
+If \(R=P/Q\) in lowest terms, the relations have basis
+\(Z^j(-P,Q)\) for \(0\le j<l=k-t\).
+Change the scaled columns by a constant invertible matrix putting
+these \(l\) relations last. They vanish at \(\lambda\).
+The coefficient at order \(l\), up to a nonzero factor, is
+\[
+ \det\big[V(F_1),\ldots,V(F_{2k-l}),V_1(G_0),\ldots,V_1(G_{l-1})\big],
+ \quad V_1(g)_i=i\delta^{i-1}g,                                    \tag{3}
+\]
+where the row \(i=0\) in \(V_1\) is zero, the \(F_i\) form a basis of
+\(E\), and \(G_j=Y^{j+1}(-P'(Y)+Q'(Y)h)\).
+This follows by differentiating each column in \(T\) once.
+The \(G_j\) lie in \(E\) and are independent since their shared
+factor uses \(-QR'\ne0\). In the absence of relations take \(l=0\).
+
+\nextpage{4. Why the multiplicities are exact}
+At a place over the chosen zero, all members of \(E\) are regular.
+Their poles elsewhere are bounded by the effective divisor
+\[
+ (h)_\infty+r(Y)_\infty,\qquad
+ \deg\big((h)_\infty+r(Y)_\infty\big)=bd+ram\le 2rmd .
+\]
+Every nonzero member has local order between zero and this bound.
+In positive characteristic these possible orders are distinct as
+field elements. The use of a pole divisor here avoids any assumption
+of a global affine coordinate on the cover.
+
+Choose a basis of the span of the \(G_j\) with distinct initial
+orders, by elimination in the local power series. Extend it to
+a basis of \(E\) with distinct orders. To see the extension, repeatedly
+cancel a matching leading term in a vector outside the current span.
+Each cancellation raises its order, and the divisor bound forces
+termination. Use these two basis changes separately in (3).
+
+For a uniformizer \(u\) on the cover let \(c'\) be the order of
+the pullback of \(U\). We have \(c'\le bc\), and \(c'\) is nonzero
+in \(K\) since it is \(c\) times a ramification index at most \(b\).
+Then \(\delta=(u/c'+O(u^2))\,d/du\). Divide each column by
+the initial monomial of its function. The constant columns are
+powers of \(\omega=\ord_u(F)/c'\) and, for the repeated nodes,
+their derivatives with respect to \(\omega\).
+This confluent Vandermonde matrix is invertible. A polynomial of
+degree \(<2k\) annihilating the columns would have \(2k\) zeros
+counted with the required multiplicities. Thus (3) is nonzero.
+Since \(\lambda\ne0\), (2) gives exact order \(l\).
+Evenness and rescaling now give (1).\done
+
+\heading{5. An example and the scope of the test}
+Take \(C=\PP^1\), \(U=X\), \(\phi=X^2\),
+\(h=(X^6+1)/(X^3+2)\) in characteristic zero.
+Here \(N=3\) and \(s=2\). For \(r=4\) the persistent factor is
+\((T^2-9/4)^3(T^2-9/16)\), of degree eight inside a determinant
+of parameter degree twenty. A single specialization can add
+accidental roots. Formula (1) concerns the function field.
+
+\nextpage{6. Recovering the global factor from point values}
+For a smooth curve of genus \(g\), write \(V\) for the rational
+vector field \(\delta_\phi\). Put \(P=(V)_\infty\),
+\(R_h=\operatorname{supp}((h)_\infty)\) as a reduced divisor,
+and \(B=P+\operatorname{supp}(P)+R_h\). These are effective divisors on the original
+curve, with no passage to its cyclic covers.
+
+\result{\textbf{Proposition 2.}
+Let \(L=k d+k^2\deg B\). At any \(L+1\) distinct points outside
+\(\operatorname{supp}B\), the nonzero specialized determinants,
+viewed in \(K[T]\), have monic gcd equal to (1), or to \(1\)
+in the nonfactorizing case. One can use the coarse bound
+\(\deg B\le 4g-4+4\deg\phi+d\).}
+
+\lead{Proof.}
+In a local parameter \(u\) write \(V=v(u)d/du\). At a pole
+of the argument, differentiation increases pole order by at
+most one before multiplication by \(v\). At a regular point it
+introduces no pole. At a pole of \(V\) outside \(R_h\), the
+first differentiation can use up to the pole order of \(V\)
+and subsequent differentiations can use one more.
+The reduced support of \(P\) in \(B\) accounts for this unit.
+By induction the poles of each coefficient of \(g_i\) are
+bounded by \((h)_\infty+iB\). The sum of the indices in a determinant
+term is \(k^2\). Thus every coefficient of \(D_\phi\) has poles
+bounded by \(k(h)_\infty+k^2 B\).
+
+Fix \(\lambda\in K\). Each coefficient in the expansion in
+\(T-\lambda\) obeys the same bound. Its first nonzero coefficient
+cannot vanish on a set with more points than the degree of that
+divisor. Consequently the minimum of the specialized orders at
+\(\lambda\) is exactly the order over the function field.
+At least one specialization is nonzero by the same reasoning.
+This proves the gcd assertion over the algebraically closed
+ground field.
+
+The vector field \(V\) is dual to \(d\phi/\phi\). The latter has simple
+poles only at zeros and poles of \(\phi\), so its zero divisor
+has degree at most \(2g-2+2\deg\phi\). This bounds \(\deg P\). Use \(\deg\operatorname{supp}(P)\le\deg P\) to conclude.\done
+
+\lead{What an observed factor reveals.}
+If the gcd has a root, its largest root multiplicity is \(k-s\).
+The roots of that multiplicity are \(\pm N/\nu\).
+Among integers in \([1,d]\), these signs identify \(N\) uniquely
+since \(p>2d\) in positive characteristic. A trivial gcd may
+also result from \(s>r\).
+
+\bib{1}{A. Bostan and P. Dumas, \emph{Wronskians and linear independence},
+\url{https://arxiv.org/abs/1301.6598}. The leading-order proof here
+uses the Wronskian argument with repeated nodes and a bounded pole divisor.}
+\bib{2}{O. Kozlovski and D. Sands, \emph{Higher order Schwarzian
+derivatives in interval dynamics}. \url{https://arxiv.org/abs/0812.2646}.
+This provides context for local rational approximation. Here the
+parameter is global and the test keeps multiplicities.}
+
+\end{document}

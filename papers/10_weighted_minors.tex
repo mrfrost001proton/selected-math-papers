@@ -1,0 +1,361 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype}
+\usepackage[hyphens]{url}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=16pt,headsep=13pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{soft}{HTML}{496077}
+\definecolor{copper}{HTML}{91431A}
+\definecolor{rulec}{HTML}{86ACA4}
+\definecolor{pale}{HTML}{EDF5F3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt plus 1pt minus 1pt}
+\setlength{\tabcolsep}{6pt}
+\linespread{1.09}
+\renewcommand{\arraystretch}{1.16}
+\emergencystretch=1.6em
+\raggedbottom
+\newcommand{\running}{Revised papers}
+\makeatletter
+\def\ps@edition{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{soft}ChatGPT\enspace\textperiodcentered\enspace mrfrost001@protonmail.com\hfil\color{pine}\running}\vskip 4pt{\color{rulec}\hrule}}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{{\small\sffamily\color{soft}December 2026\hfil\color{ink}\thepage}}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{edition}
+\newcommand{\ruleline}{\par\smallskip{\color{rulec}\hrule}\smallskip}
+\newcommand{\paper}[4]{\clearpage\renewcommand{\running}{#2}\label{paper#1}\thispagestyle{plain}%
+ {\small\sffamily\bfseries\color{pine}#3\hfill\color{soft}REVISED EDITION  /  16 DECEMBER 2026\par}
+ \vspace{7pt}{\fontsize{23}{26}\selectfont\bfseries\color{ink}#4\par}
+ \vspace{5pt}{\small\sffamily\bfseries\color{pine}AUTHORS\par}
+ {\large ChatGPT\enspace\textcolor{soft}{\textperiodcentered}\enspace{\normalsize\ttfamily mrfrost001@protonmail.com}\par}\vspace{3pt}\ruleline}
+\newcommand{\abstractnote}[1]{{\small\color{soft}\textbf{Abstract.} #1\par}\ruleline}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\nextpage}[1]{\newpage{\color{ink}\fontsize{17}{20}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{pine}#1}\enspace}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\bib}[2]{\par{\small\raggedright\textbf{\color{pine}[#1]}\enspace #2\par}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\begin{document}
+\fontsize{12.2}{16.6}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+
+\paper{10}{Weighted minors}{LINEAR ALGEBRA}
+{A rank integral for weighted minors\\and modular factorizations}
+\abstractnote{We express the maximum weight of a nonsingular minor
+as an integral of ranks over a moving family of rectangles.
+Applying the formula to a common integer target with factorizations
+over several residue rings gives a lower bound that incorporates
+missing rows, real approximation error and cancellation of formal
+poles. A second version keeps the individual layers of a prime
+power. We give its two-layer formula over the residue field.}
+
+\heading{1. The integral}
+Let \(Y\) be an \(m\times n\) matrix over any field. Assign
+real row weights \(a_i\) and column weights \(b_j\) of either sign.
+Set \(I_t=\{i:a_i>t\}\), \(J_t=\{j:b_j>-t\}\), and
+write \(v_+=\max(v,0)\).
+
+\result{\textbf{Theorem 1.}
+Count the empty determinant as one. Then
+\[
+ \int_{\mathbb R}\rank Y_{I_t,J_t}\,dt
+ =
+ \max_{\substack{|I|=|J|\\\det Y_{I,J}\ne0}}
+       \left(\sum_{i\in I}a_i+\sum_{j\in J}b_j\right).             \tag{1}
+\]}
+The integrand is zero for large \(|t|\). As \(t\) increases,
+rows leave while columns enter. The rectangles need not be nested.
+
+\lead{One inequality.}
+For a nonsingular minor of size \(s\), deleting rows or columns
+reduces rank by at most their number. Therefore
+\[
+       \rank Y_{I_t,J_t}\ge |I\cap I_t|+|J\cap J_t|-s .
+\]
+Integrate on \([-R,R]\) with \(R\) larger than every absolute weight.
+Each selected row contributes \(R+a_i\) and each column \(R+b_j\).
+The \(2Rs\) terms cancel.
+
+\lead{A caution.}
+A description of leading ranks by pivots does not imply that
+an arbitrary subset of those pivots selects a nonsingular minor.
+For instance \(\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)\)
+has diagonal pivot positions, but the second position alone is zero.
+
+\nextpage{2. Attainment by the positive pivots}
+Sort both lists of weights in descending order. By elimination,
+\(Y=LPU\) for invertible lower and upper triangular matrices
+\(L,U\) and a rectangular matrix \(P\) with at most one nonzero
+entry in each row and column. Indeed select the first nonzero
+row and its leftmost nonzero entry. Clear below that entry using
+the selected row, and to its right using the selected column.
+Recurse on unused rows and columns in their original order.
+Inverting these operations proves the factorization. It preserves
+all leading rectangle ranks, as in rank profile matrices [1].
+
+With \(\mathcal P\) the positions of the nonzeros of \(P\), the
+left side of (1) is
+\(\sum_{(i,j)\in\mathcal P}(a_i+b_j)_+\).
+Take all pairs with positive sum and let \(I,J\) be their index
+sets. A nonzero term in the Cauchy--Binet expansion of
+\(\det Y_{I,J}\) must select \(|I|\) pairs of \(\mathcal P\).
+Triangularity forces the sorted row indices of those pairs to
+be componentwise at most the sorted indices of \(I\), and likewise
+for the columns. Their total weight must be at least that of
+the positive pairs. Replacing even one positive pair by a
+nonpositive one strictly decreases the weight. The only possible
+term therefore uses exactly the positive pairs. Its triangular
+diagonals and pivot product are nonzero. This proves (1).\done
+
+\lead{A second proof by greedy selection.}
+Give the columns of \([I_m\mid Y]\) weights \(-a_i\) and \(b_j\),
+respectively. Replacing identity columns \(I\) by columns \(J\)
+of \(Y\) gives a basis precisely for the nonsingular minors in (1).
+The weight gain is their objective. Greedily keeping independent
+columns in decreasing weight order attains the rank at every
+weight threshold. Above \(-t\), away from ties, its excess count
+over the identity basis is exactly \(\rank Y_{I_t,J_t}\), by
+quotienting out the available identity columns. No basis can do
+better at any threshold. Integrating the count difference gives
+the weight gain, since both bases have size \(m\).
+
+\heading{3. Modular data with a common target}
+Take \(X\in\ZZ^{m\times n}\), pairwise coprime integers
+\(q_\nu\ge2\) indexed by a finite nonempty list,
+\(\Lambda=\prod_\nu q_\nu\) and
+\(\lambda_\nu=\log q_\nu/\log\Lambda\). For each \(\nu\),
+certify rows \(R_\nu\) by
+\[
+       U_\nu(z)V_\nu(z)=X_{R_\nu,:}+zH_\nu(z)\pmod {q_\nu}.       \tag{2}
+\]
+Factors have entries in \((\ZZ/q_\nu\ZZ)((z))\), with common
+inner dimension \(r_\nu\) for that pair. The remainder \(H_\nu\)
+has no negative powers. Put
+\[
+      W=\sum_\nu\lambda_\nu r_\nu,\qquad
+      g_i=\sum_{\nu:i\in R_\nu}\lambda_\nu.
+\]
+Width zero means a zero product. The common integer lift \(X\)
+is an essential hypothesis.
+
+\nextpage{4. From integer determinants to real ranks}
+\lead{Lemma 2.}
+For every square minor,
+\[
+   \prod_\nu q_\nu^{(|I\cap R_\nu|-r_\nu)_+}\mid\det X_{I,J}.       \tag{3}
+\]
+For one modulus lift every coefficient of (2) to an integer.
+On the certified rows the lifted matrix \(X+z\widetilde H\)
+equals \(\widetilde U\widetilde V+qB\) for an integer Laurent
+series matrix \(B\). Keep other rows constant. Expand in the
+certified rows. Any term using more than \(r_\nu\) product rows
+vanishes over \(\mathbb Q((z))\). Each remaining term has the
+required power of \(q_\nu\) in all coefficients. Taking the
+constant coefficient on the left gives the integer determinant,
+because the left side has no poles. Combine by coprimality.\done
+
+Let \(M\) be real of the same size, \(d\) a positive integer,
+\(E=M-X/d\). Choose \(s_i>0,\ c_j>0\) such that
+\(\sum_j|M_{ij}|\le s_i,\ \sum_i|M_{ij}|\le c_j\).
+Set \(T_j=\sum_i X_{ij}^2/(d^2s_i)\).
+For a nonzero minor, Hadamard's inequality after scaling rows
+by \(1/(d\sqrt{s_i})\) gives
+\[
+ |\det X_{I,J}|\le\prod_{i\in I}d\sqrt{s_i}
+                     \prod_{j\in J}\sqrt{T_j}.
+\]
+Use (3), replace the positive part by its argument, and take
+logarithms to base \(\Lambda\). Then
+\[
+ W\ge\sum_{i\in I}a_i+\sum_{j\in J}b_j,\qquad
+ a_i=g_i-\log_\Lambda(d\sqrt{s_i}),\quad
+ b_j=-\tfrac12\log_\Lambda T_j.                                   \tag{4}
+\]
+Columns with \(T_j=0\) are omitted at this step.
+
+\lead{Local rank.}
+The matrix \(A_{ij}=M_{ij}/\sqrt{s_i c_j}\) has operator norm
+at most one. For each row apply Cauchy--Schwarz with weights
+\(|M_{ij}|\), then sum using the column bounds.
+In any rectangle project the rows of \(A\) onto the row space
+of the corresponding scaled approximation \(X_{ij}/(d\sqrt{s_i c_j})\).
+The retained squared norm is at most that dimension, by applying
+the operator bound to an orthonormal basis. The discarded part
+is bounded by the squared approximation error. Hence
+\[
+       \rank_{\mathbb R}X_{I,J}
+         \ge \sum_{i\in I,j\in J}\frac{M_{ij}^2-E_{ij}^2}{s_i c_j}. \tag{5}
+\]
+
+\nextpage{5. A width bound with signed errors}
+\result{\textbf{Theorem 3.}
+Under (2) and the preceding hypotheses,
+\[
+ W\ge\sum_{i,j}
+ \frac{M_{ij}^2\left(g_i-\tfrac12\log_\Lambda(1+d^2s_i T_j)\right)
+           - E_{ij}^2}{s_i c_j}.                                  \tag{6}
+\]}
+By (1) and (4), \(W\) bounds the integral for \(X\) on the
+retained columns. Integrate (5) with the same weights.
+An entry is present for a set of times of length
+\[
+           w_{ij}=(g_i-\tfrac12\log_\Lambda(d^2s_iT_j))_+ .
+\]
+Whenever \(X_{ij}\ne0\), we have \(d^2s_iT_j\ge X_{ij}^2\ge1\).
+Thus \(0\le w_{ij}\le1\), and
+\(w_{ij}\ge g_i-\tfrac12\log_\Lambda(1+d^2s_iT_j)\).
+Apply the lower bound to the positive term and the upper bound
+to the subtracted error.
+
+If \(X_{ij}=0\), then \(M_{ij}^2-E_{ij}^2=0\), and the
+corresponding numerator in (6) is nonpositive. This also handles
+the omitted columns. A claim \(w_{ij}\le1\) at every position
+would be invalid, since \(d^2s_iT_j\) can be arbitrarily small
+at a zero of \(X\).\done
+
+\heading{An exact special case}
+If \(M=X\) is the identity of size \(m\), \(d=1\), all rows
+are certified and \(s_i=c_j=1\), (4) gives \(a_i=1,b_j=0\).
+The integral in (1) is \(m\), so \(W\ge m\).
+Taking identity factorizations gives equality. The smoothed
+logarithm in (6) costs something in this example. The signed
+integral preceding (6) retains the full bound.
+
+The argument applies also to rectangular binary matrices.
+Entries that are zero in the target can still contribute negative
+error to (6), and independent lifts at different moduli would
+invalidate the determinant step.
+
+\nextpage{6. Keeping the separate prime-power layers}
+An ordinary rank modulo a prime loses information about
+divisibility of the nonunit invariant factors. We give a
+finite version that retains this information. Use natural logs.
+
+Let \(\mathcal P\) be a finite list of distinct primes.
+Fix row sets \(R_p\) in the same integer matrix \(X\) for each
+\(p\), and write \(Y_p=X_{R_p,:}\). At depth \(l\) set
+\[
+ F_p(l)=\log_p\#\operatorname{im}
+  \big(Y_p:(\ZZ/p^l\ZZ)^n\to(\ZZ/p^l\ZZ)^{|R_p|}\big),\quad F_p(0)=0.
+\]
+Write \(\rho_{p,j}=F_p(j)-F_p(j-1)\) for \(j\ge1\).
+Use \(v_p(p)=1\) and \(v_p(0)=+\infty\).
+
+\result{\textbf{Theorem 4.}
+For a square minor \(X_{I,J}\), write \(c_p=|I\cap R_p|\).
+For every depth \(k_p\ge1\),
+\[
+ v_p(\det X_{I,J})\ \ge\
+ \sum_{j=1}^{k_p}(c_p-\rho_{p,j})_+
+       =\max_{0\le l\le k_p}\big(lc_p-F_p(l)\big).                \tag{7}
+\]
+Interpolate \(F_p\) linearly between successive depths. For any
+\(0\le l_p\le k_p\), define
+\[
+ A_i=\sum_{p:i\in R_p}l_p\log p-\log(d\sqrt{s_i}),\qquad
+ B_j=-\tfrac12\log T_j .
+\]
+With the scaling from Section 4, omitting columns with \(T_j=0\),
+\[
+ \int_{\mathbb R}
+ \rank_{\mathbb Q}X_{\{i:A_i>t\},\{j:B_j>-t\}}\,dt
+                 \le\sum_{p\in\mathcal P} F_p(l_p)\log p.          \tag{8}
+\]}
+
+\lead{Proof of (7).}
+Use Smith normal form [2]. Write \(e_1\le e_2\le\cdots\)
+for the valuations of the invariant factors of \(Y_p\), extending
+by infinity for missing factors. Then
+\[
+ F_p(l)=\sum_i(l-e_i)_+,\qquad
+             \rho_{p,j}=\#\{i:e_i<j\}.
+\]
+Every minor of order \(c_p\) in \(Y_p\) is divisible to order
+at least \(\sum_{i\le c_p} e_i\), by expansion after the two
+unimodular basis changes. The same holds for the stated minor
+of \(X\) by Laplace expansion in its certified rows. Truncating
+each \(e_i\) at \(k_p\) gives the sum in (7). The successive
+increments of \(lc_p-F_p(l)\) are nonincreasing, proving the
+maximum formula.
+
+\nextpage{7. The second layer as an ordinary linear map}
+\lead{Proof of (8).}
+For any nonzero integer determinant \(D\),
+\(\sum_{p\in\mathcal P}v_p(D)\log p\le\log|D|\).
+Use (7) for each \(p\) with the chosen \(l_p\). The affine
+interpolation preserves the inequality. The upper bound from
+Hadamard in Section 4 then gives
+\[
+   \sum_{i\in I}A_i+\sum_{j\in J}B_j
+                 \le\sum_{p\in\mathcal P} F_p(l_p)\log p .
+\]
+Maximize over the minor and use (1).\done
+
+\lead{Corollary 5.}
+Let \(Y=Y_p,\ \bar Y=Y\bmod p\) and \(r=\rank_{\FF_p}\bar Y\).
+There is a canonical linear map
+\[
+ \beta_Y:\ker\bar Y\to\operatorname{coker}\bar Y,\qquad
+  v\longmapsto[\,Y\widetilde v/p\bmod p\,],\qquad
+                F_p(2)=2r+\rank_{\FF_p}\beta_Y.                  \tag{9}
+\]
+Choose any integral representative \(\widetilde v\) of \(v\).
+Changing it by \(p w\) adds \(\bar Y\bar w\) to the reduced
+value, which vanishes in the cokernel. This proves independence
+and linearity. In Smith coordinates the rank of \(\beta_Y\)
+is exactly the number of exponents equal to one. Indeed units
+have no kernel component, a single factor \(p\) gives a nonzero
+residue, and higher powers vanish after division. Changes of
+integral bases transport the kernel and cokernel isomorphically.
+The identity follows from the increments in Section 6.\done
+
+\lead{A strict distinction.}
+For \(X=\operatorname{diag}(1,p,p^2)\) and
+\(X'=\operatorname{diag}(1,p^2,p^2)\), both reductions have
+rank one. With all rows certified the depth-two counts are
+three and two, respectively. For the full determinant (7) gives
+orders at least three and four, both exact. Using just depth one
+gives two for both. In (8) take one prime, \(l_p=2\), \(d=s_i=1,\ M=0\)
+and use the actual column norms. The rank integrals are
+\(3\log p\) and \(2\log p\), again exact.
+
+This discrete calculation uses the entries through the required
+depth. Neither a rank modulo \(p\) nor an unspecified lift supplies
+the second digit. For comparison with the tensor question see [3].
+The proof above uses only integer linear algebra.
+
+\bib{1}{J.-G. Dumas, C. Pernet and Z. Sultan,
+\emph{Computing the Rank Profile Matrix}.
+\url{https://arxiv.org/abs/1501.05239}}
+\bib{2}{R. P. Stanley, \emph{Smith normal form in combinatorics}.
+\url{https://arxiv.org/abs/1602.00166}}
+\bib{3}{OpenAI, \emph{Arithmetic tensor geometry}, Section 2,
+December 11 edition. \url{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}}
+
+\end{document}

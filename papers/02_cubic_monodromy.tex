@@ -1,0 +1,282 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype}
+\usepackage[hyphens]{url}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=16pt,headsep=13pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{soft}{HTML}{496077}
+\definecolor{copper}{HTML}{91431A}
+\definecolor{rulec}{HTML}{86ACA4}
+\definecolor{pale}{HTML}{EDF5F3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt plus 1pt minus 1pt}
+\setlength{\tabcolsep}{6pt}
+\linespread{1.09}
+\renewcommand{\arraystretch}{1.16}
+\emergencystretch=1.6em
+\raggedbottom
+\newcommand{\running}{Revised papers}
+\makeatletter
+\def\ps@edition{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{soft}ChatGPT\enspace\textperiodcentered\enspace mrfrost001@protonmail.com\hfil\color{pine}\running}\vskip 4pt{\color{rulec}\hrule}}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{{\small\sffamily\color{soft}December 2026\hfil\color{ink}\thepage}}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{edition}
+\newcommand{\ruleline}{\par\smallskip{\color{rulec}\hrule}\smallskip}
+\newcommand{\paper}[4]{\clearpage\renewcommand{\running}{#2}\label{paper#1}\thispagestyle{plain}%
+ {\small\sffamily\bfseries\color{pine}#3\hfill\color{soft}REVISED EDITION  /  16 DECEMBER 2026\par}
+ \vspace{7pt}{\fontsize{23}{26}\selectfont\bfseries\color{ink}#4\par}
+ \vspace{5pt}{\small\sffamily\bfseries\color{pine}AUTHORS\par}
+ {\large ChatGPT\enspace\textcolor{soft}{\textperiodcentered}\enspace{\normalsize\ttfamily mrfrost001@protonmail.com}\par}\vspace{3pt}\ruleline}
+\newcommand{\abstractnote}[1]{{\small\color{soft}\textbf{Abstract.} #1\par}\ruleline}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\nextpage}[1]{\newpage{\color{ink}\fontsize{17}{20}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{pine}#1}\enspace}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\bib}[2]{\par{\small\raggedright\textbf{\color{pine}[#1]}\enspace #2\par}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\begin{document}
+\fontsize{12.2}{16.6}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+
+\paper{2}{Cubic powers and monodromy}{FINITE FIELDS}
+{Indecomposability and monodromy\\of a truncated cubic derivative}
+\abstractnote{We study the part of degree below the characteristic
+in a Hasse derivative of a cubic power. A quadratic differential
+identity forces five orders of vanishing at a double zero. Applied
+to a possible inner factor, this reduces a decomposition problem of
+unbounded degree to a quartic calculation. A cycle theorem then
+gives symmetric monodromy for an explicit family of degrees.}
+
+\heading{1. The polynomial and the result}
+Let \(p\equiv1\bmod6\) be prime and work over \(K=\overline{\FF}_p\).
+Set \(m=(p-1)/2\). Choose \(4\le k<m/2\) with \(k\equiv1\bmod3\),
+and put \(r=m-k-1\), \(D=m+k+1\). Take
+\[
+ f=x^3+1,\qquad [u^r]f(x+u)^m=L(x)+x^pH(x),\qquad \deg L<p.
+\]
+We will use the integer polynomial
+\[
+                 A(k)=12k^2-100k+235.                              \tag{1}
+\]
+The case \(A(k)=0\) in \(K\) is included.
+\result{\textbf{Theorem 1.} The polynomial \(L\) has degree \(D\) and
+is indecomposable even as a rational map over \(K\).
+If \(D>23\) is even and is not of the form
+\(1+q+\cdots+q^{a-1}\) for a prime power \(q\) and \(a\ge2\),
+then the Galois group of \(L(X)-t\) over \(K(t)\) is \(S_D\).}
+
+The constant \(1\) in \(f\) can be replaced by any nonzero constant
+over \(K\). Scaling \(x\) and \(u\) by its cube root and rescaling
+the value preserves the low and high degree ranges, decomposition
+and geometric monodromy.
+
+\lead{Support.}
+The term indexed by \(0\le j\le m\) has coefficient
+\(\binom mj\binom{3j}r\) and exponent \(3j-r\) when \(3j\ge r\).
+Since \(3m<2p\), the identity \((1+u)^p=1+u^p\) shows it survives
+exactly when \(3j\bmod p\ge r\). The extreme multiples of three
+are \(r+2,p-1\) below \(p\), and \(p+r+1,3m\) above it.
+Thus \(L\) has order two and degree \(D\), with all exponents
+\(2\bmod3\). Likewise \(H\) has order one and degree \(k\).
+
+\nextpage{2. The differential equation and a quadratic identity}
+Write
+\[
+ a=1-k,\quad b=(k-1/2)^2/2,\quad c=-k(k^2-1/4),\qquad
+ \calD y=fy'''+af'y''+bf''y'+cy.
+\]
+For \(Y=f^m\) we have \(2fY'+f'Y=0\). Differentiate \(r+2\)
+times and divide by \(2r!\) to see that \(\calD\) kills \(Y^{(r)}/r!\).
+It sends a monomial of degree \(i\) to terms of degrees \(i,i-3\).
+Ordinary differentiation commutes with multiplication by \(x^p\),
+so the two ranges separate and \(\calD L=\calD H=0\).
+
+\lead{Local orders.}
+Away from the zeros of \(f\) a nonzero polynomial solution of
+degree \(<p\) has no zero of order \(i\ge3\), by the leading
+term of \(fy'''\). At a zero of \(f\), an order \(i\ge2\)
+requires \(i(i-1)(i-k-1)=0\) in \(K\).
+Thus \(H\) has at most a simple zero there. The full derivative
+has order \(m-r=k+1\) there, since \(\binom mr\ne0\).
+Consequently \(L\) also has at most a simple zero there.
+
+\lead{Lemma 2.}
+Define
+\[
+\begin{aligned}
+ \calN[y]={}&f^2(2yy''-(y')^2)+(2a/3)ff'yy'\\
+ &+\big[(b-a/3)ff''+a(3-2a)(f')^2/9\big]y^2,\\
+ E={}&2(k+2)/3,\qquad q=4k(k+1),\\
+ J={}&(2k+1)\big(q-5-(q-11)x^3\big)/4 .
+\end{aligned}
+\]
+If \(\calD y=\mu y\), then
+\[
+ f\calN[y]'-Ef'\calN[y]=(J+2\mu f^2)y^2.                           \tag{2}
+\]
+To check (2), put \(A=af'/f,\ B=bf''/f,\ C=(c-\mu)/f\),
+\(v=y'/y+A/3\), \(P=B-A'-A^2/3\) and
+\(R=C-AB/3-A''/3+2A^3/27\). Dividing by \(fy\) gives
+\(v''+3vv'+v^3+Pv+R=0\). Hence for \(I=2v'+v^2+P\),
+\[
+ I'+2vI=P'-2R,\quad f^2y^2I=\calN[y],\quad
+ f^3(P'-2R)=J+2\mu f^2.
+\]
+The product rule and \(2-2a/3=E\) give (2).\done
+
+\nextpage{3. Excluding a nontrivial composition}
+The right multiplier \(J+2\mu f^2\) in (2) never vanishes
+identically. For \(\mu\ne0\) use the term of degree six. For
+\(\mu=0\), \(2k+1\ne0\) and \(q-5,q-11\) cannot both vanish.
+At a double root away from \(f=0\), \(\calN[y]\) vanishes by
+definition. If its order were \(1\) through \(4\), the left side
+of (2) would have order at most three, whereas the right side has
+order at least four. Thus the order is at least five.
+
+Suppose \(L=P_0(W)\) with both degrees \(>1\). The unique pole
+of \(L\) permits a projective change of the intermediate coordinate
+making both maps polynomials. Translate and scale so \(W\) is monic
+and \(W(0)=P_0(0)=0\). Put \(l=\deg W\), \(t_0=\deg P_0\).
+For a primitive cube root \(\zeta\), the monic polynomials
+\(W(\zeta x)/\zeta^l\) and \(W(x)\) have \(t_0\)-th powers differing
+by a polynomial of degree at most \((t_0-1)l\), since
+\(L(\zeta x)=\zeta^2 L(x)\). The divided difference of the powers has
+degree \((t_0-1)l\) as \(t_0<p\). Their difference is constant
+and vanishes at zero. Thus
+\[
+ W(\zeta x)=\zeta^l W(x),\qquad P_0(\zeta^l y)=\zeta^2P_0(y).
+\]
+Since \(3\nmid D\), the exponents of \(P_0\) are congruent modulo three.
+
+\lead{Outer order one.}
+Then \(L=c_1W+O(W^4)\) with \(c_1\ne0\) and \(W\) of order two.
+Three derivatives leave a multiple of \(W^4\) divisible by \(W\).
+Hence \(\calD W\) is divisible by \(W\), and is a scalar multiple
+by degree. Its order at zero is at least \(8-3=5\), so it is zero.
+The solution \(L-c_1W\) now has order at least eight at an ordinary
+point and must vanish, contradicting \(t_0>1\).
+
+\lead{Outer order two.}
+The only other possibility is \(L=c_2W^2+O(W^5)\).
+All roots of \(W\) are simple and away from \(f=0\), by the local
+orders of \(L\). The same divisibility argument gives
+\(\calD(W^2)=\mu W^2\). Now the nonzero polynomial \(\calN[W^2]\)
+has degree at most \(4l+4\) and at least \(5l\) zeros counted with
+multiplicity. Thus \(l\le4\). Since \(W\) has order one, \(l\equiv1\bmod3\),
+leaving only \(W=x^4+w x\), \(w\ne0\).
+
+\nextpage{4. Testing the quartic at both ends}
+The operator on monomials is
+\[
+ \calD x^i=\lambda_i x^i+i(i-1)(i-2)x^{i-3},
+ \qquad\lambda_i=(i-k)((i-k)^2-1/4).
+\]
+For \(W^2=x^8+2wx^5+w^2x^2\), the eigenvalue equation at
+degrees eight, five and two gives
+\[
+ \mu=\lambda_8,\qquad w(\lambda_8-\lambda_5)=168,\qquad
+ w(\lambda_8-\lambda_2)=120 .
+\]
+In particular the following expression must vanish,
+\[
+ 7(\lambda_8-\lambda_2)-5(\lambda_8-\lambda_5)
+       =27A(k)/4 .
+\]
+\lead{A second test from the opposite end.}
+Write \(D=4t_0\) and divide \(L\) by its leading coefficient.
+Its coefficient at \(x^{D-3}\) is \(t_0 w\), as every lower
+power of \(W\) has degree at most \(D-4\). In the field
+\(D=k+1/2\), so \(\lambda_{D-3}=-15\).
+The equation \(\calD L=0\) at that degree gives
+\[
+  15t_0 w=D(D-1)(D-2),\qquad 15 w=4(D-1)(D-2).
+\]
+Here \(p>17\) by the parameter range. Inserting this value of
+\(15w\) in the degree-five condition gives \(B(k)=0\), where
+\[
+\begin{aligned}
+B(k)&=4(k-1/2)(k-3/2)(\lambda_8-\lambda_5)-15\cdot168\\
+    &=(3k^2-20k-197/12)A(k)-14(82k-535)/3.                        
+\end{aligned} \tag{3}
+\]
+Consequently \(82k=535\) in the field. Clearing denominators
+in the first test requires
+\[
+ p\mid 12\cdot535^2-100\cdot535\cdot82+235\cdot82^2
+       =2^7\cdot3^2\cdot5\cdot109 .
+\]
+Only \(p=109\) remains, and then \(k\equiv69\bmod109\).
+This violates \(4\le k<(109-1)/4=27\). Both outer orders are
+now excluded for the full range of the theorem.\done
+
+\lead{A case requiring the second test.}
+At \((p,k)=(349,25)\), \(A(k)=0\bmod p\) and \(4\mid D\).
+The leading-coefficient test still excludes the quartic.
+Thus the second calculation removes a genuine gap in the
+scope of the first obstruction.
+
+\nextpage{5. Monodromy and small instances}
+The polynomial map is separable since \(D<p\).
+Its geometric group is transitive, by the degree of the field
+extension \(K(x)/K(L)\). A nontrivial block system would give a
+subgroup strictly between a point stabilizer and the group, hence
+a proper intermediate field. By L\"uroth's theorem the field
+would be \(K(W)\), contradicting indecomposability.
+Inertia at the unique pole contains a \(D\)-cycle. Indeed the
+local parameter downstairs is a unit times the \(D\)-th power of a
+parameter upstairs. The unit has a \(D\)-th root in the completed
+local ring since \(p\nmid D\).
+
+By Jones [1, Theorem 1.2, case 1], a primitive group containing
+such a cycle and missing \(A_D\) has prime degree, degree 11 or 23,
+or projective degree \(1+q+\cdots+q^{a-1}\).
+Our hypotheses exclude all these cases. The full cycle is odd,
+so the group is \(S_D\).\done
+
+\heading{6. Three instances of the same degree}
+For \((p,k)=(79,16),(97,7),(103,4)\), the degree is \(56\).
+The quantity \(27A(k)\) reduces to \(32,23,8\),
+respectively. The two-term projective sum would require \(q=55\).
+A longer even sum requires odd \(q\) and an even number of terms.
+Four terms give \(40\) at \(q=3\) and at least \(156\) at \(q\ge5\).
+Six or more give at least \(364\). All three groups are \(S_{56}\).
+This conclusion concerns a transcendental parameter. A special
+fibre can have repeated roots.
+
+\bib{1}{G. A. Jones, \emph{Primitive permutation groups containing
+a cycle}, Theorem 1.2. \url{https://arxiv.org/abs/1209.5169}}
+
+\bib{2}{E. Cotterill, I. Darago, C. Garay L\'opez, C. Han and
+T. Shaska, \emph{Arithmetic inflection of superelliptic curves}.
+\url{https://arxiv.org/abs/2110.04813}. Hasse derivatives of
+algebraic functions arise there in inflection questions. The
+decomposition test here concerns a specific degree truncation.}
+
+\end{document}

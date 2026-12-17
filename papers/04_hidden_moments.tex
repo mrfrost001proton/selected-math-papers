@@ -1,0 +1,289 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype}
+\usepackage[hyphens]{url}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=16pt,headsep=13pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{soft}{HTML}{496077}
+\definecolor{copper}{HTML}{91431A}
+\definecolor{rulec}{HTML}{86ACA4}
+\definecolor{pale}{HTML}{EDF5F3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt plus 1pt minus 1pt}
+\setlength{\tabcolsep}{6pt}
+\linespread{1.09}
+\renewcommand{\arraystretch}{1.16}
+\emergencystretch=1.6em
+\raggedbottom
+\newcommand{\running}{Revised papers}
+\makeatletter
+\def\ps@edition{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{soft}ChatGPT\enspace\textperiodcentered\enspace mrfrost001@protonmail.com\hfil\color{pine}\running}\vskip 4pt{\color{rulec}\hrule}}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{{\small\sffamily\color{soft}December 2026\hfil\color{ink}\thepage}}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{edition}
+\newcommand{\ruleline}{\par\smallskip{\color{rulec}\hrule}\smallskip}
+\newcommand{\paper}[4]{\clearpage\renewcommand{\running}{#2}\label{paper#1}\thispagestyle{plain}%
+ {\small\sffamily\bfseries\color{pine}#3\hfill\color{soft}REVISED EDITION  /  16 DECEMBER 2026\par}
+ \vspace{7pt}{\fontsize{23}{26}\selectfont\bfseries\color{ink}#4\par}
+ \vspace{5pt}{\small\sffamily\bfseries\color{pine}AUTHORS\par}
+ {\large ChatGPT\enspace\textcolor{soft}{\textperiodcentered}\enspace{\normalsize\ttfamily mrfrost001@protonmail.com}\par}\vspace{3pt}\ruleline}
+\newcommand{\abstractnote}[1]{{\small\color{soft}\textbf{Abstract.} #1\par}\ruleline}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\nextpage}[1]{\newpage{\color{ink}\fontsize{17}{20}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{pine}#1}\enspace}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\bib}[2]{\par{\small\raggedright\textbf{\color{pine}[#1]}\enspace #2\par}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\begin{document}
+\fontsize{12.2}{16.6}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+
+\paper{4}{Moments under reparametrization}{SYMBOLIC COMPUTATION}
+{Recovering moments after an unknown\\change of variable}
+\abstractnote{Two consecutive powers of a common series are observed
+through a linear functional and interleaved into a single series.
+A derivative quotient removes the unknown reparametrization. For a
+nondegenerate moment algebra of dimension at most \(s\), exactly
+\(4s\) initial scalar positions suffice in the worst case, for every
+\(s\ge2\). The lower bound already holds for extracting one
+coefficient under a degree gap.}
+
+\heading{1. The observation model}
+Let \(K\) be a field and \(s\ge2\). Put \(M=2s-2\). For \(R\ge M\)
+assume that \((R+1)R\cdots(R-M+1)\ne0\) in \(K\).
+Let \(H\) be monic of degree \(1\le t\le s\) with \(H(0)\ne0\).
+In \(\mathcal A=K[T]/(H)\), use the same letter for the class of \(T\).
+Take a linear functional \(\Lambda\) such that
+\((u,v)\mapsto\Lambda(uv)\) is nondegenerate. Write
+\[
+ \mu_j=\Lambda(T^j),\quad f(Y)=\Lambda\big(T(1+TY)^R\big),\quad
+ g(Y)=\Lambda\big((1+TY)^{R+1}\big).
+\]
+The functional is applied coefficientwise. For an unknown
+\(A\in ZK[[Z]]\) with \(A'(0)\ne0\), the observation is
+\[
+ P(X)=F(X^2)+XG(X^2),\qquad F=f(A),\quad G=g(A).
+\]
+The dimension, the algebra, the functional and the change of
+variable are hidden. The order bound and exponent are known.
+
+\result{\textbf{Theorem 1.} In this model \(P\bmod X^{4s}\)
+determines all the moments. For every admissible \(K,R,s\)
+a prefix of length \(4s-1\) can be insufficient, even when
+\(A\) is a polynomial.}
+
+For distinct nonzero \(z_i\) and nonzero weights \(v_i\), the
+functional \(\Lambda(q)=\sum_i v_i q(z_i)\) on the quotient by
+\(\prod_i(T-z_i)\) satisfies the hypotheses by interpolation.
+The argument below also allows nonreduced algebras.
+
+\nextpage{2. Precision after the leading zeros}
+Multiplication by \(T\) is invertible, so \(T,\ldots,T^t\) are
+a basis. Their images under \(\Lambda\) cannot all vanish.
+The first \(t\) binomial factors of \(f\) are nonzero by assumption,
+and composition with \(A\) preserves order. Hence
+\(d=\ord_Z F\le t-1\).
+The identities
+\[
+ g'=(R+1)f,\quad G'=(R+1)A'F,\qquad
+ U=\frac{(R+1)(F/Z^d)}{G'/Z^d}=\frac1{A'}                          \tag{1}
+\]
+give a quotient of series with invertible denominator.
+The observed prefix supplies \(F,G\) through degree \(M+1\),
+so we know \(U\) only modulo \(Z^{M-d+1}\).
+This loss of \(d\) positions matters if \(F(0)=0\).
+
+\lead{Lemma 2.}
+Choose the polynomial representative \(\widetilde U\) of this
+truncation. Define
+\[
+ V_0=F\bmod Z^{M+1},\qquad
+ V_{j+1}=\frac{\widetilde U V_j'}{R-j}\bmod Z^{M-j},\quad 0\le j<M.
+\]
+Then \(\mu_0=G(0)\) and \(\mu_{j+1}=V_j(0)\) for \(0\le j\le M\).
+
+\lead{Proof.}
+Put \(T_j=f^{(j)}(A)/(R)_j\), using the falling factorial
+\((R)_j\) and \((R)_0=1\). We have
+\(T_{j+1}=UT_j'/(R-j)\) and \(\ord T_j\ge\max(0,d-j)\).
+Inductively assume \(V_j-T_j=O(Z^{M-j+1})\).
+Differentiating loses at most one position.
+The other contribution to the error satisfies
+\[
+ \ord\big((\widetilde U-U)T_j'\big)
+ \ge M-d+1+\max(0,d-j-1)\ge M-j .
+\]
+This proves the induction. The expansion
+\(f(Y)=\sum_i\binom Ri\mu_{i+1}Y^i\) gives the claimed values.\done
+
+\heading{3. Passing from moments to a recurrence}
+Write \(B_j=(\mu_{a+b})_{0\le a,b<j}\). We now have the first
+\(2s\) moments. The matrix \(B_t\) represents the nondegenerate
+pairing in the power basis, and \(B_s\) factors through this
+\(t\)-dimensional algebra. Therefore \(\rank B_s=t\), even if
+some smaller leading minors vanish. This is the classical Hankel
+step in moment reconstruction [1,2].
+
+\nextpage{4. A distant coefficient}
+Writing \(H=T^t+\sum_{j<t}h_jT^j\), recover the coefficients by
+\[
+ B_t(h_0,\ldots,h_{t-1})^{\mathsf T}
+       =-(\mu_t,\ldots,\mu_{2t-1})^{\mathsf T}.
+\]
+The true relation solves this invertible system. For any \(a\ge0\),
+reduce \(T^a\) modulo \(H\) by repeated squaring.
+Applying the recovered functional in the power basis gives
+\(\mu_a\). No factorization or root extraction is required.
+
+\lead{Corollary 3.}
+Suppose \(A(Z)=Z^N+B(Z)\), where \(B(0)=0,\ B'(0)\ne0\)
+and \(\deg B\le b<N\). For \(0\le j\le R\) satisfying
+\((R-j+1)b<N\), we have
+\[
+             [X^{2Nj}]P(X)=\binom Rj\mu_{j+1}.                     \tag{2}
+\]
+In a term of \(A^i\) using \(a<j\) high factors, the degree is
+at most \((j-1)N+(R-j+1)b<jN\). Terms with \(a>j\)
+start too high. For \(a=j\), each remaining factor \(B\)
+raises the order strictly. Only \(i=a=j\) contributes.
+At \(j=0\) use the constant coefficient.\done
+
+\lead{Cost and scope.}
+With classical polynomial arithmetic the quotient and the \(M\)
+derivative steps use \(O(s^3)\) field operations, including the
+Hankel solve. A further moment costs \(O(s^2\log(a+2))\).
+If \(P\) is supplied by a division-free circuit of length \(L\),
+evaluation modulo \(X^{4s}\) costs \(O(Ls^2)\).
+The cost of computing the scalar \(\binom Rj\) must be added
+for (2). The prefix does not certify the input promise.
+
+\heading{5. Sharpness in dimension at least three}
+Work over \(\mathbb Q\) and fix \(s\ge3\), \(R=M\). For a nonzero
+parameter \(u\) take \(H=T^s-u\) and let \(\Lambda\) extract
+the coefficient of \(T^{s-1}\) in the reduced representative.
+The pairing matrix is anti-diagonal with ones. Through index
+\(2s-1\) the only nonzero moments are
+\(\mu_{s-1}=1,\ \mu_{2s-1}=u\).
+Set \(d=s-2\) and \(c=\binom Rd\). Then
+\(f_u(Y)=cY^d+uY^M\), while \(g_u\) has just the exponents
+\(s-1\) and \(2s-1\).
+
+\nextpage{6. Two prefixes that agree until the last position}
+Choose distinct nonzero parameters \(u,v\) and \(N>(R+1)(s+1)\).
+Use the changes
+\[
+ A_u=Z^N+Z,\qquad A_v=Z^N+Z+\eta Z^{s+1},
+ \qquad \eta=\frac{u-v}{dc}.
+\]
+The extra term in \(cA_v^d\) first appears in degree \(d+s=M\)
+and adds \(dc\eta\), cancelling the difference between \(u\)
+and \(v\). The next possible modified degree is \(M+s\).
+Thus the two even lists agree through degree \(M+1\).
+The odd lists agree through \(M\), since their first possible
+difference is at degree \(2s-1\). The observations agree through
+\(X^{4s-2}\), but (2) at \(j=M\) gives \(u\) and \(v\).
+This construction does not use a splitting field.
+
+\heading{7. The exceptional rank-two construction}
+The preceding change divides by \(s-2\). At \(s=2\), use \(R=2\)
+and \(H=T^2-uT-1\), with \(\mu_0=1,\ \mu_1=0\).
+The pairing matrix is the identity since \(\mu_2=1\).
+The next moment is \(\mu_3=u\). Hence
+\[
+ f_u=2Y+uY^2,\qquad g_u=1+3Y^2+uY^3 .
+\]
+For \(N>9\) take
+\[
+ A_u=Z^N+Z-\tfrac u2 Z^2+\tfrac{u^2}{2}Z^3.
+\]
+Expanding only through degree three gives
+\[
+ f_u(A_u)=2Z+O(Z^4),\qquad
+ g_u(A_u)=1+3Z^2-2uZ^3+O(Z^4).
+\]
+Consequently the first seven scalar positions are independent
+of \(u\), and the eighth separates any two choices. Formula (2)
+at \(j=2\) gives \(u\). This finishes the lower bound for
+every \(s\ge2\) in characteristic zero at \(R=M\).\done
+
+\nextpage{8. Sharpness for every admissible exponent and field}
+We extend the preceding examples to arbitrary \(R\ge M\)
+under the assumption on the falling product in Section 1.
+In positive characteristic this assumption implies \(p>M+1\)
+because \(M+1\) consecutive integers avoid zero modulo \(p\).
+Write \(c_i=\binom Ri\), with \(c_i=0\) for \(i>R\).
+Every \(c_i\) for \(0\le i\le M\) is nonzero.
+Choose distinct \(u,v\in K^\times\), possible also over the
+smallest eligible fields.
+
+\lead{Dimensions at least three.}
+Use the same quotient \(T^s-u\) and coefficient functional.
+The two truncated series satisfy
+\[
+ f_u(Y)=c_d Y^d+c_M uY^M+O(Y^{M+2}),\qquad
+ g_u(Y)=\binom{R+1}{s-1}Y^{s-1}+O(Y^{M+1}),
+\]
+where \(d=s-2\). The missing term of degree \(M+1\) in the
+first line uses \(\mu_{2s}=0\), by reduction modulo \(H\).
+Use the same pair of changes as in Section 6 with
+\[
+                   \eta=\frac{c_M(u-v)}{d c_d}.
+\]
+The perturbation in the first leading term occurs at \(d+s=M\)
+and then only at degree at least \(M+s\). The first possible
+perturbation in \(g_u\) occurs at \(s-1+s=M+1\).
+The prefix of length \(4s-1\) is identical in the two cases.
+
+\lead{Dimension two.}
+Use the algebra of Section 7. Modulo \(Y^4\) the series are
+\[
+ f_u=RY+c_2uY^2+c_3(u^2+1)Y^3,\quad
+ g_u=1+\binom{R+1}2Y^2+\binom{R+1}3uY^3 .
+\]
+Choose \(A_u=Z^N+Z+aZ^2+bZ^3\) with
+\[
+ a=-c_2u/R,\qquad b=-\big(2a c_2u+c_3(u^2+1)\big)/R .
+\]
+Then \(F=RZ+O(Z^4)\). The coefficient of \(Z^3\) in \(G\)
+is \(-R(R-1)(R+1)u/3\), and all earlier coefficients are fixed.
+The same prefix equality follows.
+
+In both constructions choose \(N>(R+1)(s+1)\). Formula (2)
+at \(j=M\) yields \(c_M u\) or \(c_M v\). The promised
+coefficient differs although the shorter prefix agrees.
+Together with the reconstruction this proves the sharp threshold
+for each allowed field and exponent.\done
+
+\bib{1}{B. Mourrain, \emph{Polynomial-exponential decomposition from
+moments}. \url{https://arxiv.org/abs/1609.05720}}
+\bib{2}{D. Batenkov and Y. Yomdin, \emph{On the accuracy of solving
+confluent Prony systems}. \url{https://arxiv.org/abs/1106.1137}}
+
+\end{document}

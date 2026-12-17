@@ -1,0 +1,21 @@
+# Local TeX output
+/build/
+*.aux
+*.bbl
+*.bcf
+*.blg
+*.fdb_latexmk
+*.fls
+*.log
+*.out
+*.run.xml
+*.synctex.gz
+*.toc
+
+# Local Python and editor files
+.venv/
+__pycache__/
+*.py[cod]
+.DS_Store
+Thumbs.db
+*~

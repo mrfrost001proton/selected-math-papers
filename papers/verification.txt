@@ -1,0 +1,26 @@
+Python 3.12.4 SymPy 1.13.1
+01: rational determinant at 1, 2 and 3. Monic gcd has the stated factors and degree 8.
+01: specialization bound on the rational line with one zero specialization.
+02: two symbolic identities, three pairs of solutions, quartic residues 32, 23, 8 and degree exclusions.
+02: both ends of a quartic. Checked 60008 admissible quartic degrees below prime 10000, including 14 zeros of the first test.
+03: dimension 4 before restoration and 2 afterwards, one common axis. Twelve sharp list examples.
+03: both passes preserve the degree-two kernel in all 1024 coordinate families.
+04: exact prefix pairs through rank 12
+04: distinct rank-s moments, equal short prefixes and distinct final entries in 1064 finite-field examples.
+05: two projective charts at three degrees and the three lower-bound equations over four fields.
+05: normalized chart counts checked in 1199 nonempty pair systems.
+06: pentagon classification checked on all 7776 edge-permutation arrays.
+06: tensor densities for a repeated pair through the fifth power.
+07: support and phase kernels for m = 2 to 6. Positive masses 10, 22, 46, 94, 190.
+07: rational weights, all marginal ties excluded, squared amplitudes strictly separated for m = 2 to 6 and N = 5.
+08: unequal sample example and greedy optima against every allocation in 168 sampling designs.
+08: checked all three-stage all-miss paths on a six-point probability grid.
+09: orientation and slot inequalities by rational arithmetic. Integer divisibility for a = 16 to 24.
+10: rank integral matched direct minor maximization on 10000 binary matrix and signed weight instances.
+10: direct counting agrees with both layer formulas on 768 integral matrices at three primes.
+11: determinant identity, 20 homogeneous degree sums and the mixed example B = 15, C = 33.
+11: a 48 by 15 evaluation matrix over F_48073[u]/(u^3-2) has column rank 15.
+11: interval union bound checked for all runs of at most 20 observations and window sizes up to 11.
+12: all degrees tested for 48 binary examples plus three rectangular examples. Equal polynomial, block ranks 3 and 4.
+12: 162 exact diagonal rescalings, second tensor powers and distinct rank vectors through ten cycles.
+All checks completed for the twelve papers.

@@ -1,0 +1,2 @@
+# Finite checks for the collected papers
+sympy==1.13.1

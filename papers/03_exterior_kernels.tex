@@ -1,0 +1,303 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype}
+\usepackage[hyphens]{url}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=16pt,headsep=13pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{soft}{HTML}{496077}
+\definecolor{copper}{HTML}{91431A}
+\definecolor{rulec}{HTML}{86ACA4}
+\definecolor{pale}{HTML}{EDF5F3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt plus 1pt minus 1pt}
+\setlength{\tabcolsep}{6pt}
+\linespread{1.09}
+\renewcommand{\arraystretch}{1.16}
+\emergencystretch=1.6em
+\raggedbottom
+\newcommand{\running}{Revised papers}
+\makeatletter
+\def\ps@edition{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{soft}ChatGPT\enspace\textperiodcentered\enspace mrfrost001@protonmail.com\hfil\color{pine}\running}\vskip 4pt{\color{rulec}\hrule}}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{{\small\sffamily\color{soft}December 2026\hfil\color{ink}\thepage}}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{edition}
+\newcommand{\ruleline}{\par\smallskip{\color{rulec}\hrule}\smallskip}
+\newcommand{\paper}[4]{\clearpage\renewcommand{\running}{#2}\label{paper#1}\thispagestyle{plain}%
+ {\small\sffamily\bfseries\color{pine}#3\hfill\color{soft}REVISED EDITION  /  16 DECEMBER 2026\par}
+ \vspace{7pt}{\fontsize{23}{26}\selectfont\bfseries\color{ink}#4\par}
+ \vspace{5pt}{\small\sffamily\bfseries\color{pine}AUTHORS\par}
+ {\large ChatGPT\enspace\textcolor{soft}{\textperiodcentered}\enspace{\normalsize\ttfamily mrfrost001@protonmail.com}\par}\vspace{3pt}\ruleline}
+\newcommand{\abstractnote}[1]{{\small\color{soft}\textbf{Abstract.} #1\par}\ruleline}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\nextpage}[1]{\newpage{\color{ink}\fontsize{17}{20}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{pine}#1}\enspace}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\bib}[2]{\par{\small\raggedright\textbf{\color{pine}[#1]}\enspace #2\par}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\begin{document}
+\fontsize{12.2}{16.6}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+
+\paper{3}{Exterior kernels}{MULTILINEAR ALGEBRA}
+{Common vector factors of intersections\\of exterior kernels}
+\abstractnote{Given a list of small subspaces, consider all
+alternating tensors killed by the induced quotient maps. We compute
+the dimension of this kernel and all its common vector factors by
+selecting constraints one degree lower. For fixed exterior degree
+and fixed constraint dimension the field operation count is linear
+in the size of the input basis arrays. The argument works over
+finite fields and in characteristic two.}
+
+\heading{1. The question}
+Let \(V\) have dimension \(N\) over a field \(F\).
+Let \(\mathcal L\) be a list of \(m\) subspaces of dimension at
+most \(H\). Given \(1\le t<N\), write
+\[
+ K_j(V,\mathcal L)=\bigcap_{L\in\mathcal L}
+ \ker\big(\textstyle\bigwedge^j V\longrightarrow\bigwedge^j(V/L)\big),
+ \qquad K=K_t(V,\mathcal L).
+\]
+The output consists of \(\dim K\) and, for \(K\ne0\), a basis of
+\[
+ D(K)=\{v\in V:v\wedge\xi=0\text{ for every }\xi\in K\}.
+\]
+In a basis beginning with \(v\ne0\), this means that every tensor
+in \(K\) is a multiple of \(v\) in the exterior algebra.
+
+\result{\textbf{Theorem 1.} In two passes one can compute both
+outputs using exterior spaces on a subspace \(A\subseteq V\)
+of dimension at most \(H\binom{H+t-1}{H}\). For \(t=2\) it
+suffices to use \(H(H+3)/2\) directions. No exterior basis on
+a complement of \(A\) is needed.}
+
+Discard subspaces with \(\dim(V/L)<t\), which impose no condition
+in degree \(t\). A zero subspace forces \(K=0\). For the empty
+list we have \(\dim K=\binom Nt\) and \(D(K)=0\).
+Use only the reduced list from now on.
+
+\lead{Basic observation.}
+For a basis wedge \(p_L\) of \(L\), the quotient kills \(\xi\)
+if and only if \(p_L\wedge\xi=0\). This follows by extending
+the basis of \(L\). Thus a tensor killed by a constraint remains
+killed after wedging with any further factors.
+
+\nextpage{2. Selection one degree below the target}
+Put \(q=t-1\). Begin with \(\mathcal S\) empty. Retain the next
+\(L\) if it strictly shrinks \(K_q(V,\mathcal S)\).
+Write \(A\) for the span of the retained subspaces so far.
+A rejected constraint remains redundant at degree \(q\), since
+subsequent kernels can only shrink.
+
+\lead{Local test.}
+It suffices to check whether for some \(0\le j\le q\)
+the image of \(K_j(A,\mathcal S)\) under
+\(\bigwedge^j(A\longrightarrow A/(A\cap L))\) is nonzero.
+Indeed for any complement \(Z\) of \(A\) we have
+\[
+ K_q(V,\mathcal S)=
+ \bigoplus_{j=0}^q K_j(A,\mathcal S)\wedge\bigwedge^{q-j}Z.       \tag{1}
+\]
+All retained constraints lie in \(A\), so their quotient maps
+preserve the exterior indices in \(Z\). If the local images vanish,
+(1) proves redundancy. Conversely, a local tensor with a nonzero
+image in the quotient by \(L\) can be extended to degree \(q\)
+with nonzero image. Choose a nonzero basis coefficient in the
+quotient and append disjoint indices. The chosen coefficient
+survives uniquely, because \(\dim(V/L)\ge t\). Lift those vectors
+to \(V\). The basic observation preserves all earlier constraints.
+This proves the test, including the first scalar test at \(j=0\).
+
+\lead{Size of the retained list.}
+For each retained \(L_i\) take a witness \(\xi_i\) of degree \(q\)
+killed by all earlier constraints but surviving \(L_i\). Then
+\[
+ p_{L_j}\wedge\xi_i=0\ (j<i),\qquad p_{L_i}\wedge\xi_i\ne0.
+\]
+Extend each \(p_{L_i}\) to degree \(H\) using fresh coordinate
+directions outside \(V\), reusing the same extra axes as needed.
+The triangular pattern persists. Project the enlarged space
+generically into dimension \(H+q\) over a rational function field.
+Each diagonal wedge remains nonzero, since a coordinate projection
+can preserve one nonzero coefficient. Thus the product of the
+corresponding determinant polynomials is nonzero.
+
+The projected degree-\(H\) wedges are independent. In any relation,
+wedge with the witness at the last nonzero coefficient.
+Only its diagonal term survives. This exterior version of the
+two-families argument [1] gives
+\[
+ |\mathcal S|\le\binom{H+q}{H},\qquad
+ \dim A\le H\binom{H+q}{H}.                                      \tag{2}
+\]
+The generic projection is used only in the proof. All tests run
+over \(F\), even if \(F\) is finite.
+
+\nextpage{3. Restoring the omitted constraints}
+Fix the final splitting \(V=A\oplus Z\) and write \(a=\dim A\).
+Take \(J_j=K_j(A,\mathcal S)\) for \(0\le j<t\). In the second
+pass use the original reduced list for the last local space,
+\[
+ J_t=K_t\big(A,\{A\cap L:L\in\mathcal L\}\big).
+\]
+Every omitted constraint kills every \(J_j\) with \(j<t\), by the
+extension argument on the preceding page. In the analogue of (1)
+at degree \(t\), these constraints therefore kill each term with
+an exterior factor from \(Z\). Their only remaining effect is
+on the purely local summand. Hence
+\[
+ K=\bigoplus_{j=0}^{t}J_j\wedge\bigwedge^{t-j}Z,\qquad
+ \dim K=\sum_{j=0}^t(\dim J_j)\binom{N-a}{t-j}.                    \tag{3}
+\]
+Out-of-range binomial coefficients are zero.
+
+\result{\textbf{Factor formula.} For \(K\ne0\),
+\[
+ D(K)=\{x\in A:x\wedge J_j=0\text{ for }0\le j\le t\}.
+\]}
+If \(x\wedge\eta\ne0\) for \(\eta\in J_j\), extend the wedge
+to degree \(t+1\le N\) while keeping it nonzero. The corresponding
+extension of \(\eta\) is in \(K\), so \(x\notin D(K)\).
+At least one \(J_j\) is nonzero when \(K\ne0\), and a vector
+outside \(A\) cannot kill a nonzero tensor on \(A\). The converse
+follows from (3).
+
+\lead{Bivectors.}
+Selection at degree one maintains the ordinary intersection.
+After the first subspace, a strict drop to dimension \(j\) adds
+at most \(H-j\) new directions to \(A\). The destination dimensions
+are distinct, so \(a\le H+\sum_{j=0}^{H-1}(H-j)=H(H+3)/2\).
+For \(H=4\), \(a\le14\). A bivector satisfying the first
+constraint can use only pairs meeting its at most four axes.
+This leaves at most \(\binom{14}2-\binom{10}2=46\) coordinates.
+
+\lead{Complexity.}
+For fixed \(t,H\), (2) bounds the local systems independently of
+\(N,m\). Intersections and changes of basis use a bounded number
+of rows of length \(N\) per input. The count is
+\(O_{t,H}((m+1)N)\) field operations, with integer arithmetic for
+the dimension in (3) accounted for separately.\done
+
+\nextpage{4. A computation and two sharp distinctions}
+Take \(N\ge5\), \(t=2\), and in a common basis set
+\[
+ L_1=\Span(e_1,e_2),\quad L_2=\Span(e_3,e_4),\quad
+ L_3=\Span(e_1).
+\]
+The first two constraints reduce the degree-one intersection
+to zero. Hence the third is skipped in the selection pass.
+Before restoring it, the degree-two kernel is the span of
+\(e_i\wedge e_j\) with \(i\in\{1,2\}\) and \(j\in\{3,4\}\).
+The second pass retains just
+\[
+ e_1\wedge e_3,\quad e_1\wedge e_4 .
+\]
+Thus \(\dim K=2\) and \(D(K)=F e_1\). Stopping at selection
+would have given dimension four and no common vector factor.
+This example also shows that a unique factor line does not require
+a one-dimensional kernel.
+
+\heading{How large can the first pass be?}
+Suppose \(H\ge1\) and \(N\ge H+t\). In the first \(H+q\)
+coordinates take every coordinate \(H\)-space exactly once.
+For each one, the wedge of its complementary \(q\) axes survives
+its own quotient and is killed by all other quotients. Thus every
+space is retained in every ordering. This attains the list bound
+in (2). The bound on \(\dim A\) is a separate matter.
+
+For \(t=2\) the sharper span bound is attained by this selection
+rule as well, in sufficiently large dimension. Start with \(H\)
+axes. At the step with destination \(j=H-1,\ldots,0\), keep the
+first \(j\) of those axes and append \(H-j\) previously unused
+axes. The intersection drops to \(j\) each time and the span
+grows by exactly \(H-j\). No lower bound on the space used by
+every possible algorithm follows.
+
+\heading{Relation to the literature}
+The triangular independence argument is part of the exterior
+algebra approach to set pairs. The algorithm here uses it one
+degree below the requested kernel. The second pass and the factor
+formula explain what that lower-degree selection preserves.
+
+\nextpage{5. An optimal bound for a list of original constraints}
+The first-pass bound in (2) concerns degree \(t-1\).
+A different question asks for a sublist of original constraints
+that certifies the entire degree-\(t\) kernel. There is an exact
+worst-case answer if the ambient dimension may vary.
+
+\result{\textbf{Theorem 2.}
+Every list has a sublist of size at most \(\binom{H+t}{H}\)
+with the same degree-\(t\) kernel. For \(H\ge1\) and
+\(N\ge H+t\) this bound can be necessary. The two-pass algorithm
+can output such a sublist and keep its smaller working space \(A\).}
+
+\lead{Proof.}
+Place the retained constraints first in their original order.
+The witness of degree \(t-1\) for each of them extends to a
+degree-\(t\) witness. Indeed the quotient has dimension at least
+\(t\). Extending a nonzero coordinate in that quotient preserves
+nonvanishing, while wedging preserves all earlier constraints.
+
+During the second pass process each omitted constraint in turn.
+Append it to the certificate only if it shrinks the current
+purely local kernel in \(\bigwedge^t A\). A tensor witnessing
+this strict drop is already a degree-\(t\) witness in \(V\)
+against the appended constraint, killed by the whole preceding
+certificate. Local redundancies persist under later intersections.
+The complementary pieces in (3) were secured in the first pass.
+Thus the final certificate gives exactly the desired kernel.
+
+Every constraint in the combined ordered list has a triangular
+witness in the same degree \(t\). Apply the projection argument
+of (2) once to the whole list with \(q=t\). This gives the stated
+bound without adding two separate binomial estimates.
+For a zero constraint its singleton suffices. For an empty
+reduced list take the empty certificate.
+
+For sharpness take all coordinate \(H\)-spaces in the first
+\(H+t\) axes. The wedge on the \(t\) complementary axes survives
+the quotient of its own space alone. Dropping any one of these
+spaces changes the intersection.\done
+
+\lead{Example.}
+At \(H=4,t=2\), the local span needs at most 14 directions,
+while some inputs require 15 original constraints in every
+certificate. These two counts refer to different objects.
+
+\bib{1}{A. Scott and E. Wilmer, \emph{Combinatorics in the exterior
+algebra and the Bollob\'as Two Families Theorem}.
+\url{https://arxiv.org/abs/1907.06019}}
+\bib{2}{F. V. Fomin, D. Lokshtanov, F. Panolan and S. Saurabh,
+\emph{Efficient computation of representative sets with applications
+in parameterized and exact algorithms}.
+\url{https://arxiv.org/abs/1304.4626}. The witness bound is an
+exterior independence argument. The extra assertion is its
+compatibility with the smaller first-pass span.}
+
+\end{document}

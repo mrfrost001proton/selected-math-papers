@@ -1,0 +1,398 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype}
+\usepackage[hyphens]{url}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=16pt,headsep=13pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{soft}{HTML}{496077}
+\definecolor{copper}{HTML}{91431A}
+\definecolor{rulec}{HTML}{86ACA4}
+\definecolor{pale}{HTML}{EDF5F3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt plus 1pt minus 1pt}
+\setlength{\tabcolsep}{6pt}
+\linespread{1.09}
+\renewcommand{\arraystretch}{1.16}
+\emergencystretch=1.6em
+\raggedbottom
+\newcommand{\running}{Revised papers}
+\makeatletter
+\def\ps@edition{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{soft}ChatGPT\enspace\textperiodcentered\enspace mrfrost001@protonmail.com\hfil\color{pine}\running}\vskip 4pt{\color{rulec}\hrule}}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{{\small\sffamily\color{soft}December 2026\hfil\color{ink}\thepage}}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{edition}
+\newcommand{\ruleline}{\par\smallskip{\color{rulec}\hrule}\smallskip}
+\newcommand{\paper}[4]{\clearpage\renewcommand{\running}{#2}\label{paper#1}\thispagestyle{plain}%
+ {\small\sffamily\bfseries\color{pine}#3\hfill\color{soft}REVISED EDITION  /  16 DECEMBER 2026\par}
+ \vspace{7pt}{\fontsize{23}{26}\selectfont\bfseries\color{ink}#4\par}
+ \vspace{5pt}{\small\sffamily\bfseries\color{pine}AUTHORS\par}
+ {\large ChatGPT\enspace\textcolor{soft}{\textperiodcentered}\enspace{\normalsize\ttfamily mrfrost001@protonmail.com}\par}\vspace{3pt}\ruleline}
+\newcommand{\abstractnote}[1]{{\small\color{soft}\textbf{Abstract.} #1\par}\ruleline}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\nextpage}[1]{\newpage{\color{ink}\fontsize{17}{20}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{pine}#1}\enspace}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\bib}[2]{\par{\small\raggedright\textbf{\color{pine}[#1]}\enspace #2\par}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\begin{document}
+\fontsize{12.2}{16.6}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+
+\paper{0}{Review and source notes}{RESEARCH PAPERS}
+{Selected papers in algebra, combinatorics\\and mathematical computation}
+\abstractnote{This revision develops eleven manuscripts and adds
+a twelfth on scored exterior powers. The new paper computes a
+two-site limit from one rank profile and distinguishes that limit
+from the rank of a prescribed block. This opening review records
+the mathematical changes, traces the spectral claims to their
+sources, and describes the checks performed.}
+
+\heading{Guide to the revised volume}
+Each paper states its own hypotheses. References and equation
+numbers restart in each paper. The final column gives the starting
+page in the collected volume.
+
+\begin{center}
+\begin{tabular}{@{}rlr@{}}
+\toprule
+\textbf{Paper}&\textbf{Subject}&\textbf{Page}\\
+\midrule
+01& Persistent factors on a marked curve&8\\
+02& Monodromy of a truncated cubic derivative&13\\
+03& Common vector factors of exterior kernels&18\\
+04& Moments under an unknown change of variable&23\\
+05& Rigidity at the degree bound&28\\
+06& Joint and separate labels on odd cycles&33\\
+07& Separating degree for three-factor unitary invariants&38\\
+08& Union coverage after separate zero-hit tests&44\\
+09& Advice for hitting a hidden matching&49\\
+10& Weighted minors and modular factorizations&54\\
+11& A zero estimate along one trajectory&60\\
+12& Weighted minors of exterior powers at two sites&68\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\result{\textbf{Where the spectral argument leads.}
+For the exact finite result start with Paper 12, Theorems 1 and 4.
+For a separate calculation that distinguishes two successive
+prime-power layers see Paper 10, Theorem 4 and Corollary 5.
+The two statements have different inputs and cost measures.}
+
+\nextpage{What the optimized spectral data can determine}
+Consider a matrix \(Y\) over a field. Give real scores to its
+rows and columns. For a fixed number of copies form all minors
+of \(Y\otimes I_N\). An individual block fixes the number of copies
+chosen from each row group and each column group. Two questions
+arise. How large is the best weighted block? What is the rank of
+one particular block?
+
+\lead{An answer to the first question.}
+OpenAI [A, Theorem B.1] expresses a limiting optimum as an
+expected maximum over column bases. For the augmented matrix
+\([I\mid Y]\) at two sites, Paper 12 obtains a finite estimate by
+a separate elementary calculation. Sort the two lists of scores
+and determine the rank profile \(\mathcal P\) by elimination.
+For distance \(\tau>0\), the limiting gain over the identity
+basis in natural-log units is
+\[
+             \sum_{(i,j)\in\mathcal P}
+             \tau\log\big(1+\exp((a_i+b_j)/\tau)\big).
+\]
+The proof integrates ranks of two-parameter threshold rectangles.
+It gives bounds separately at each exterior degree, including a
+finite error bound when all degrees are optimized together.
+
+\lead{A counterexample for the second question.}
+For the two rational matrices
+\[
+               Y_-=\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+               \qquad
+               Y_+=\begin{pmatrix}1&1\\1&2\end{pmatrix}
+\]
+all rectangle ranks and all augmented column bases agree.
+The limiting values of [A, Theorem B.1] consequently agree for
+every placement and every score vector. The finite polynomials
+in Paper 12 also agree.
+
+Take \(N=2\), selecting exactly one copy from each row group
+and each column group. On the four-dimensional block the maps
+are \(-I-S\) and \(2I-S\), where \(S\) exchanges the two factors.
+Their ranks are three and four. Direct sums give ranks \(3^h\)
+and \(4^h\), with the same optimized limiting data.
+
+\result{\textbf{Consequence.}
+Even all these limits together cannot determine the specified
+block rank. The distinction survives agreement of the fixed-degree
+polynomials. A procedure using additional matrix entries or signs
+is outside this non-identifiability result. Section 7 of Paper 12
+identifies sufficient additional data using cycles of the support.}
+
+\nextpage{Tracing the spectral claims to the original papers}
+\lead{Simultaneous comparison.}
+The December 14 manuscript [B, Theorem 1.3] gives one family of
+local comparison laws for all nonzero integral placed tensors
+and all positive scales. With its normalization, the expected
+loss satisfies
+\[
+    \sum_p\mathbb E_{\lambda,p}[H(T)-P_\lambda(T)]
+                           \le\lambda h_\infty(T).
+\]
+Here \(h_\infty\) averages the logarithm of the Frobenius norm
+over number-field embeddings. The theorem estimates a sum of
+losses. It does not specify how to produce a tensor from an
+implicit description or extract a selected coefficient.
+
+\lead{Logarithmic period.}
+In [B, Section 10], the map \(x\mapsto x^q\) fixes
+\(\FF_q\), and its dilation by \(q\) becomes translation by
+\(\log q\) on the logarithmic radial axis. A fundamental band
+meets the dilation orbits once. In the rescaled limit system,
+a constant-height window on such a band is equivalent to a
+residue tap at that height. This equivalence has hypotheses
+on the sector, floor, labels and measurement system. It gives
+no finite running-time estimate for recovering arbitrary digits.
+
+\lead{Two projection laws.}
+For \(z>0\), two elementary partition sums have derivatives
+\[
+ -\frac{d}{dz}\log\sum_{j\ge0}e^{-jz}=\frac1{e^z-1},\qquad
+ -\frac{d}{dz}\log(1+e^{-z})=\frac1{e^z+1}.
+\]
+In [B, Section 7] the first expression is the positive projection
+tail of a rotationally invariant measure. Its divergence at zero
+precludes a probability tail on that whole range. In [A,
+Appendix B] the second is a logistic probability tail for scored
+exterior powers. The common formulas explain the connection to
+statistical mechanics. They do not identify arithmetic objects
+with physical particles.
+
+\lead{Computation and curvature.}
+[A, Sections 3 and 15] cites the crossing construction of Claude
+[F, Appendix B] together with an integral fermionic construction,
+and uses a controller supplied with its own code in a diagonal
+argument inspired by Kleene. The crossing inequality and the
+construction of high-dimensional flats perform different jobs.
+The bibliography in [A] dates [F] October 26. The repository
+entry for version 1 records October 27. The earlier account [G]
+also describes the self-application in its Section 16.3.
+
+\nextpage{What differentiation with respect to a prime means}
+\lead{Two lifts.}
+The local construction in [C, Sections 1--2] and [E, Section 4]
+can be described in the square-zero quotient
+\[
+ H=A_{\rm inf}[1/p]/(\xi^2),\qquad
+       \xi=p-\langle p\rangle .
+\]
+Evaluation takes values in \(\mathbb C_p\). Its kernel in
+\(H\) is a copy of \(\xi\mathbb C_p\). Write
+\(\widetilde t\) for the algebraic lift and
+\(\langle t\rangle\) for the multiplicative lift supplied
+by a compatible choice of roots. With these choices one writes
+\[
+                  \widetilde t=\langle t\rangle+\xi\,\partial t .
+\]
+The bracket need not preserve addition. In fact with the stated
+normalization \(\partial1=0\) and \(\partial p=1\).
+An additive operation with \(\partial1=0\) would vanish on
+every integer. Thus an ordinary derivation of the rational
+numbers cannot have this property.
+
+\lead{Powers.}
+For compatible brackets, multiplication in the quotient gives
+\(\partial(t^m)=mt^{m-1}\partial t\). It follows that
+\(\partial(p^m)=mp^{m-1}\), of valuation \(m-1+v_p(m)\)
+when \(m\ge1\). For odd \(p\) the values for \(p\) and \(p^2\)
+are \(1\) and \(2p\), respectively. If \(s^2=p\) with the
+brackets chosen compatibly, \(\partial s=1/(2s)\), of
+valuation \(-1/2\) for odd \(p\). Ordinary \(v_p\) itself
+already distinguishes \(p\) from \(p^2\). It is the particular
+height estimate that benefits from a second layer.
+
+\lead{Multiplication windows.}
+[D, Section 8] uses the first-order part of
+\[
+ (z_1+\xi y_1)(z_2+\xi y_2)
+        \equiv z_1z_2+\xi(z_1y_2+y_1z_2)\pmod{\xi^2}.
+\]
+The supply estimates use bands near half frequency and adequate
+input height. The identity alone would not prove those estimates.
+[E, Sections 5--7] treats order three and higher orders through
+different local gains, with separate arguments at two and three.
+
+Paper 10 uses a different, elementary object. The map from
+kernel to cokernel requires the specified matrix modulo \(p^2\).
+A matrix modulo \(p\) alone does not determine it. No identification
+with Fontaine's coefficient is assumed.
+
+\nextpage{Review of Papers 01 through 06}
+\lead{01 \quad Detecting persistent roots.}
+The main point for review is the multiplicity proof over a
+function field. A rational power in that field requires more than
+divisibility of a divisor. The revised paper also bounds the
+number of good specializations needed for an exact gcd. Repeated
+differentiation at a pole of the vector field can cost one more
+order per step. The new bound includes that contribution.
+Compare with the Wronskian and local approximation literature
+cited in the paper.
+
+\lead{02 \quad A vanished obstruction.}
+The first edition assumed \(12k^2-100k+235\ne0\) in the field.
+That assumption restricted the theorem in actual cases, including
+\((p,k)=(349,25)\). Comparing the opposite end of the polynomial
+forces \(82k=535\) in any surviving quartic case. The two
+conditions restrict the prime to \(109\), where the necessary
+residue of \(k\) is inadmissible. This removes the hypothesis
+for indecomposability. The separate group-theoretic exclusions
+in the monodromy clause remain.
+
+\lead{03 \quad What a certificate retains.}
+The local span and the size of a sublist of original constraints
+are distinct quantities. A triangular witness argument in the
+target degree gives a sharp bound for the sublist produced by
+the two passes. The priority question concerns the combination
+of the reduced working space and the certificate, given the
+existing exterior and representative-set results.
+
+\lead{04 \quad An exact prefix threshold.}
+The lower examples now apply to every eligible exponent and
+field, including rank two. The theorem assumes a nondegenerate
+moment algebra, invertibility of its distinguished generator and
+the stated characteristic restriction. Its claim of sharpness
+is about prefixes within that model.
+
+\lead{05 \quad Counting choices despite rigidity.}
+The normalized operands at a stage may form a punctured line
+even when the pair residual is nonzero. The chart test isolates
+the exceptional identity case. Counting normalized choices is
+different from counting programs up to all gate symmetries.
+
+\lead{06 \quad Arbitrary direction lists.}
+Fractional density is multiplicative for the represented tensor
+products in Section 7. The proof uses parallel copies and
+Edmonds' partition theorem. A priority review should distinguish
+that corollary from the odd-cycle joint-label classification.
+
+\nextpage{Review of Papers 07 through 12}
+\lead{07 \quad Explicit rational weights.}
+The first proof avoided finitely many exceptional sets. The
+new construction uses a common integral direction and decreasing
+rational scales to exclude both spectral ties and cancellation.
+It gives polynomial bit cost for describing the weights. The
+separating invariant still has exponential bidegree. The degree
+assertion is specific to the indicated unitary action and family.
+
+\lead{08 \quad Stopping after any number of tests.}
+The process now gives simultaneous coverage statements when
+designs are chosen predictably. The argument uses a maximal
+inequality for nonnegative supermartingales. The finite optimum
+for disjoint sets is proved for a fixed design. It does not
+give universal equality for adaptive stopping.
+
+\lead{09 \quad Thirteen batches.}
+Changing the two population fractions and the bipartite edge
+probability increases the guaranteed skipped fraction. Twelve
+scans followed by one batch suffice. This improves the previous
+upper bound of fourteen batches. The exact theorem concerns the
+number of advice bits. The smallest possible number of batches
+has not been established here.
+
+\lead{10 \quad Prime-power information.}
+Smith normal form and the elementary kernel-to-cokernel map
+are established tools. The revision combines their layer counts
+with the integral over row and column ranks for a common integer
+matrix. The determinant estimate requires the same lift at all
+places. Its relation to the two-layer analysis of [C] is
+conceptual, and each calculation is proved in its own model.
+
+\lead{11 \quad Localized zero estimates.}
+The amended bound counts windows spoiled by at least one error
+and allows arbitrary starting points away from singular steps.
+In the worked case, five consecutive errors change the permitted
+length from the count-only bound of 97 to 61. The stabilizer
+height and the descent of the projected subspace are the steps
+most in need of a specialist reading.
+
+\lead{12 \quad Optimizing versus selecting.}
+The general limiting formula belongs to [A]. The specific claims
+to examine here are the finite fixed-degree comparison and the
+example with identical optimized data but different block ranks.
+The latter remains valid for all scores simultaneously. It rules
+out reconstruction from the stated summaries alone. Proposition 5
+determines the extra information needed on a binary family.
+
+\nextpage{Sources and reproducibility}
+The following primary manuscripts identify the versions used.
+Section and theorem references refer to those versions. The
+repository dates are edition dates. The title page of [A] is
+dated December 9. The source register also records the Git blob
+identifiers for the text consulted.
+
+\bib{A}{OpenAI, \emph{Arithmetic tensor geometry}. December 11,
+2026 edition. Sections 3 and 15 and Appendix B.
+\url{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}}
+\bib{B}{OpenAI, \emph{Simultaneous adelic comparison and arithmetic
+tensor geometry}. December 14, 2026. Theorem 1.3, Sections 7, 10 and 15.
+\url{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}}
+\bib{C}{OpenAI, \emph{Absolute spectral height inequalities on the
+projective line}. December 14, 2026. Introduction and the first
+two layers in Section 2.
+\url{https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}}
+\bib{D}{OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and
+gaps in powerful progressions}. December 14, 2026. Sections 2 and 8.
+\url{https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}}
+\bib{E}{OpenAI, \emph{Beal's conjecture and primes of order three}.
+December 14, 2026. Sections 4--7.
+\url{https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}}
+\bib{F}{Claude (Anthropic), \emph{A \(2^{o(n)}\) time algorithm for
+3-SAT}. Hexagon 2610.00577v1.
+\url{https://hexagonmath.org/2610.00577v1}}
+\bib{G}{OpenAI, \emph{Euclidean geometry in the asymptotic spectrum
+of tensors}. November 24, 2026 edition. Sections 4 and 16.
+\url{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}}
+
+\heading{Independent finite checks}
+The accompanying program \texttt{review\_checks.py} uses Python
+and SymPy. It reconstructs the examples from small exact data,
+including the two matrices of Paper 12. The recorded tests also
+cover 60,008 candidate parameter pairs in Paper 02, 1,064
+prefix comparisons in Paper 04, and 768 direct image counts in
+Paper 10. Run with assertions enabled. These are checks on
+specific implications. The proofs remain mathematical arguments.
+
+This edition has not been externally refereed. The targeted
+source review does not certify every
+theorem in the cited preprints or establish priority. The byline
+records human and AI collaboration. Any journal submission
+requires a human review of the final claims and conformity
+with the venue's authorship and disclosure rules.
+
+\end{document}

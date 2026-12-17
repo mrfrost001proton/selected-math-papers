@@ -1,0 +1,5 @@
+# Keep the archived edition byte-for-byte identical after checkout.
+* text=auto eol=lf
+papers/** -text
+*.pdf binary
+*.zip binary

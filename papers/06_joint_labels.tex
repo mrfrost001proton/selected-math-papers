@@ -1,0 +1,306 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype}
+\usepackage[hyphens]{url}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=16pt,headsep=13pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{soft}{HTML}{496077}
+\definecolor{copper}{HTML}{91431A}
+\definecolor{rulec}{HTML}{86ACA4}
+\definecolor{pale}{HTML}{EDF5F3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt plus 1pt minus 1pt}
+\setlength{\tabcolsep}{6pt}
+\linespread{1.09}
+\renewcommand{\arraystretch}{1.16}
+\emergencystretch=1.6em
+\raggedbottom
+\newcommand{\running}{Revised papers}
+\makeatletter
+\def\ps@edition{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{soft}ChatGPT\enspace\textperiodcentered\enspace mrfrost001@protonmail.com\hfil\color{pine}\running}\vskip 4pt{\color{rulec}\hrule}}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{{\small\sffamily\color{soft}December 2026\hfil\color{ink}\thepage}}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{edition}
+\newcommand{\ruleline}{\par\smallskip{\color{rulec}\hrule}\smallskip}
+\newcommand{\paper}[4]{\clearpage\renewcommand{\running}{#2}\label{paper#1}\thispagestyle{plain}%
+ {\small\sffamily\bfseries\color{pine}#3\hfill\color{soft}REVISED EDITION  /  16 DECEMBER 2026\par}
+ \vspace{7pt}{\fontsize{23}{26}\selectfont\bfseries\color{ink}#4\par}
+ \vspace{5pt}{\small\sffamily\bfseries\color{pine}AUTHORS\par}
+ {\large ChatGPT\enspace\textcolor{soft}{\textperiodcentered}\enspace{\normalsize\ttfamily mrfrost001@protonmail.com}\par}\vspace{3pt}\ruleline}
+\newcommand{\abstractnote}[1]{{\small\color{soft}\textbf{Abstract.} #1\par}\ruleline}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\nextpage}[1]{\newpage{\color{ink}\fontsize{17}{20}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{pine}#1}\enspace}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\bib}[2]{\par{\small\raggedright\textbf{\color{pine}[#1]}\enspace #2\par}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\begin{document}
+\fontsize{12.2}{16.6}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+
+\paper{6}{Joint and separate labels}{COMBINATORICS}
+{Joint and separate labels for\\subspace sums on odd cycles}
+\abstractnote{A receiver observes one vector sum per label and must
+recover every summand. We exhibit a family for which joint labels
+require exactly \(3^n\) sums for blocks of length \(n\), over every
+field. Separate edge and direction labels incur an exponential loss.
+We classify the optimal single-copy choices, compute the exact
+finite-block direction cost and obtain the separate rate on a pentagon.}
+
+\heading{1. The observation model}
+Let \((V_i)_{i\in I}\) be nonzero subspaces of a finite-dimensional
+space \(V\) over \(K\). The unknowns are arbitrary \(v_i\in V_i\),
+all present simultaneously. A label assignment \(c:I\to[q]\)
+supplies
+\[
+           y_a=\sum_{i:c(i)=a}v_i,\qquad 1\le a\le q.
+\]
+Write \(q_n\) for the minimum number of labels for the family of
+all \(n\)-fold products \(V_{i_1}\otimes\cdots\otimes V_{i_n}\)
+in \(V^{\otimes n}\). Each word has its own arbitrary vector.
+We count sums, independently of the work of forming them.
+
+\lead{Recovery criterion.}
+For each label its subspaces must form an internal direct sum.
+Otherwise a nontrivial relation gives the same received vectors
+as the zero input. Conversely a direct sum has a linear inverse
+on its image. In particular
+\[
+                 q_n(\dim V)^n\ge\left(\sum_i\dim V_i\right)^n.   \tag{1}
+\]
+Taking product assignments shows \(q_{n+m}\le q_n q_m\).
+
+\heading{2. The odd cycle}
+Use an odd \(h\ge5\) and cyclic indices in \(\ZZ/h\ZZ\).
+In \(K^h\) put \(P_i=\Span(e_i,e_{i+1})\).
+In \(K^2\) take the lines generated by
+\[
+         w_0=(1,0),\quad w_1=(0,1),\quad w_2=(1,1).
+\]
+Our \(3h\) subspaces are \(P_i\otimes K w_j\) in
+\(K^h\otimes K^2\). For separate labels a word receives
+\((a(i_1,\ldots,i_n), b(j_1,\ldots,j_n))\). We count the product
+of the range sizes. Joint labels may depend on both words.
+
+\nextpage{3. Joint optima and their classification}
+\result{\textbf{Theorem 1.} For all \(n\ge1\), \(q_n=3^n\).
+Every optimal assignment with three named labels at \(n=1\)
+has the form
+\[
+ c(i,j)=\epsilon j+a_i\bmod 3,\qquad
+ \epsilon=\pm1,\quad a_i\ne a_{i+1}.
+\]
+There are \(2(2^h-2)\) such assignments.}
+
+\lead{Construction.}
+Choose a proper coloring of the cycle with three colors.
+For example alternate 0 and 1 through edge \(h-2\), then use 2.
+At each vertex and each label, the two incident edges supply
+two different directions. Every such pair is a basis, also in
+characteristic two. Solving independently at each vertex gives
+a linear inverse. Tensor products of these assignments give
+\(3^n\) labels, meeting the dimension bound (1).
+
+\lead{Necessity.}
+For one label, let \(m_i\) count its directions on edge \(i\).
+At a vertex each of the three labels can hold at most two
+independent scalars, and six scalars must fit. Thus
+\(m_{i-1}+m_i=2\). Going around an odd cycle forces \(m_i=1\).
+Each edge therefore permutes the three labels. Every permutation
+of three residues has the form \(\epsilon_i j+a_i\).
+Opposite signs on adjacent edges would give equality for one
+\(j\), repeating a direction. The signs must agree and adjacent
+offsets differ. There are two signs. The coloring count is
+\(\operatorname{tr}((\mathbf 1\mathbf 1^{\mathsf T}-I_3)^h)
+=2^h-2\), by the eigenvalues \(2,-1,-1\) over the reals.\done
+
+\heading{The pentagon with positive sign}
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Edge \(i\) & Offset \(a_i\) & \(j=0\) & \(j=1\) & \(j=2\)\\\midrule
+0&0&0&1&2\\
+1&1&1&2&0\\
+2&0&0&1&2\\
+3&1&1&2&0\\
+4&2&2&0&1\\\bottomrule
+\end{tabular}
+\end{center}
+At vertex zero the edges are 4 and 0. For label zero their
+directions are \(w_1,w_0\), yielding \((v,u)\) from a pair
+\((u,v)\). Labels one and two yield \((u,v-u)\) and \((u-v,v)\),
+respectively, from their own pairs.
+
+\nextpage{4. The exact contribution of direction labels}
+Let \(A_n\) and \(B_n\) be the separate minima for the \(P_i\)
+and the three lines, respectively. Then \(q_n^{\rm sep}=A_nB_n\).
+Indeed, fixing either word and tensoring with a fixed nonzero
+vector preserves dependence in the other family. Conversely,
+tensoring two direct-sum decompositions gives a direct-sum
+decomposition for every pair of labels.
+
+\result{\textbf{Theorem 2.}
+For every field and every block length,
+\[
+                         B_n=\ceil{(3/2)^n}.
+\]}
+\lead{Proof.}
+Regard the \(3^n\) generator words as the ground set of a vector
+matroid of rank \(2^n\). In each coordinate choose two of the
+three vectors uniformly and independently. The product of these
+pairs is a basis. For any subset \(Y\) of words its intersection
+with that basis has expectation \(|Y|(2/3)^n\), and every such
+intersection is independent. Hence
+\[
+                     |Y|\le (3/2)^n\rank(Y).
+\]
+By the matroid partition theorem of Edmonds [1], the words
+can be partitioned into \(\ceil{(3/2)^n}\) independent sets.
+The whole ground set gives the matching lower bound.\done
+
+\lead{A uniform case.}
+The same proof works for a family of \(m\) nonzero vectors
+of rank \(b\) admitting a distribution on bases in which every
+vector occurs with probability \(b/m\). The exact cost of
+partitioning the product words is \(\ceil{(m/b)^n}\).
+No assumption of linear independence for every \(b\)-subset
+is needed.
+
+\heading{5. The edge contribution}
+Put \(\beta=\cos(\pi/h)\). We show
+\[
+                      A_n\ge (1+1/\beta)^n .                      \tag{2}
+\]
+The edge supports are coordinate sets. Words sharing a label
+must have disjoint product supports. We apply the odd-cycle
+orthogonality argument of Lov\'asz [2]. Its real vectors bound a
+combinatorial property of the supports for every original field.
+If \(A\) is the cycle adjacency matrix, its eigenvalues are
+\(2\cos(2\pi j/h)\), so \(I+A/(2\beta)\) is positive semidefinite.
+Choose real unit vectors \(u_i\) with this Gram matrix.
+
+\nextpage{6. An exponential gap at every block length}
+Distinct nonneighbors have orthogonal vectors. The Gram matrix
+has constant row sum \(r=1+1/\beta\). The unit vector
+\(v=(\sum_i u_i)/\sqrt{hr}\) has
+\(|\langle v,u_i\rangle|^2=r/h\).
+Within one label class each pair of distinct words has a
+coordinate with disjoint edges. Thus their product vectors
+are orthonormal. Their squared inner products with \(v^{\otimes n}\)
+are all \((r/h)^n\), so a class has at most \((h/r)^n\) words.
+Covering \(h^n\) words proves (2). In particular
+\[
+ \frac{q_n^{\rm sep}}{q_n}\ge
+ \left(\frac{1+1/\cos(\pi/h)}{2}\right)^n>1 .
+\]
+
+\lead{Exact rate for \(h=5\).}
+Now \(r=\sqrt5\). For two edge coordinates use the label
+\(i_1+2i_2\bmod5\). Overlap in both coordinates requires each
+difference to lie in \(\{-1,0,1\}\) modulo five. Equality of
+labels then forces both differences to vanish, since the integer
+weighted sum has magnitude at most three. Hence \(A_2=5\).
+For \(n=2a\) this gives \(A_n=5^a\). For \(n=2a+1\), append
+a single three-coloring to obtain \(A_n\le3\cdot5^a\).
+These bounds yield the rates below.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Pentagon & One copy & Two copies & Limit of \(n\)-th roots\\\midrule
+Edges &3&5&\(\sqrt5\)\\
+Directions &2&3&\(3/2\)\\
+Separate labels &6&15&\(3\sqrt5/2\)\\
+Joint labels &3&9&\(3\)\\\bottomrule
+\end{tabular}
+\end{center}
+
+The distinction is between two restrictions on deterministic
+labels. Allowing an arbitrary linear encoding across labels
+would change the model. The dimension argument alone does not
+give the separate bound.
+
+\nextpage{7. The direction count for arbitrary vector families}
+We can dispense with the uniform basis hypothesis in Section 4.
+Let \(E\) be a finite nonempty list of nonzero vectors over a
+field. Treat repeated vectors as distinct indices. For \(Y\)
+a sublist let \(r(Y)\) be its span dimension. Define the maximum
+density
+\[
+             \rho(E)=\max_{\varnothing\ne Y\subseteq E}|Y|/r(Y).
+\]
+Write \(E\otimes F\) for the list of all tensor products of
+one vector from each list, over their common ground field.
+
+\result{\textbf{Theorem 3.}
+For two such lists \(\rho(E\otimes F)=\rho(E)\rho(F)\).
+Consequently the minimum number of independent classes for
+\(E^{\otimes n}\) is \(\ceil{\rho(E)^n}\) at every \(n\ge1\).}
+
+\lead{Proof.}
+For the lower bound take sublists attaining both maxima.
+Their product spans the tensor product of their spans, so its
+dimension is the product of the dimensions. Its density is the
+product of the two densities.
+
+Write \(\rho(E)=a/b\) with positive integers \(a,b\).
+Replace every index of \(E\) by \(b\) identical copies.
+Any sublist with underlying indices \(Y\) has at most
+\(b|Y|\le a r(Y)\) members. By Edmonds' theorem the enlarged
+list partitions into \(a\) independent sets. Empty classes may
+be added. A uniformly chosen class, projected to the original
+indices, is independent and contains each index with probability
+\(b/a\), since two copies cannot lie in the same class.
+
+Choose such independent sets independently for \(E\) and \(F\).
+Their product is independent. For a sublist \(Z\) of the product,
+the expected intersection size is
+\(|Z|/(\rho(E)\rho(F))\), at most \(r(Z)\). This proves the upper
+bound. Iteration and a final application of Edmonds' theorem
+give the integer assertion.\done
+
+\lead{Why the maximum matters.}
+For the three indexed vectors \(e_1,e_1,e_2\), the whole-list
+ratio is \(3/2\), but the repeated pair has density two. The
+direction cost is exactly \(2^n\). The distribution used in the
+proof need not be supported on bases.
+
+\bib{1}{J. Edmonds, \emph{Minimum partition of a matroid into
+independent subsets}, J. Res. Natl. Bur. Standards 69B (1965).
+\url{https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn1-2p67_A1b.pdf}}
+\bib{2}{L. Lov\'asz, \emph{On the Shannon capacity of a graph},
+IEEE Trans. Inform. Theory 25 (1979).
+\url{https://doi.org/10.1109/TIT.1979.1055985}}
+\bib{3}{K. Devriendt and R. Mulas, \emph{Uniform density in matroids,
+matrices and graphs}. \url{https://arxiv.org/abs/2306.15267}.
+Uniform density is the case in which the full list attains the
+maximum. The product argument uses representability over a
+common field.}
+
+\end{document}

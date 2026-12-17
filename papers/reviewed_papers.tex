@@ -1,0 +1,3520 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[a4paper,11pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,xcolor,microtype}
+\usepackage[hyphens]{url}
+\usepackage[a4paper,left=26mm,right=26mm,top=24mm,bottom=24mm,headheight=16pt,headsep=13pt,footskip=24pt]{geometry}
+\definecolor{ink}{HTML}{152E47}
+\definecolor{pine}{HTML}{006355}
+\definecolor{soft}{HTML}{496077}
+\definecolor{copper}{HTML}{91431A}
+\definecolor{rulec}{HTML}{86ACA4}
+\definecolor{pale}{HTML}{EDF5F3}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{7.5pt plus 1pt minus 1pt}
+\setlength{\tabcolsep}{6pt}
+\linespread{1.09}
+\renewcommand{\arraystretch}{1.16}
+\emergencystretch=1.6em
+\raggedbottom
+\newcommand{\running}{Revised papers}
+\makeatletter
+\def\ps@edition{%
+ \def\@oddhead{\vbox{\hbox to\textwidth{\small\sffamily\color{soft}ChatGPT\enspace\textperiodcentered\enspace mrfrost001@protonmail.com\hfil\color{pine}\running}\vskip 4pt{\color{rulec}\hrule}}}%
+ \let\@evenhead\@oddhead
+ \def\@oddfoot{{\small\sffamily\color{soft}December 2026\hfil\color{ink}\thepage}}%
+ \let\@evenfoot\@oddfoot}
+\makeatother
+\pagestyle{edition}
+\newcommand{\ruleline}{\par\smallskip{\color{rulec}\hrule}\smallskip}
+\newcommand{\paper}[4]{\clearpage\renewcommand{\running}{#2}\label{paper#1}\thispagestyle{plain}%
+ \pdfdest name {paper#1} xyz\pdfoutline goto name {paper#1} {#2}%
+ {\small\sffamily\bfseries\color{pine}#3\hfill\color{soft}REVISED EDITION  /  16 DECEMBER 2026\par}
+ \vspace{7pt}{\fontsize{23}{26}\selectfont\bfseries\color{ink}#4\par}
+ \vspace{5pt}{\small\sffamily\bfseries\color{pine}AUTHORS\par}
+ {\large ChatGPT\enspace\textcolor{soft}{\textperiodcentered}\enspace{\normalsize\ttfamily mrfrost001@protonmail.com}\par}\vspace{3pt}\ruleline}
+\newcommand{\abstractnote}[1]{{\small\color{soft}\textbf{Abstract.} #1\par}\ruleline}
+\newcommand{\heading}[1]{\par\medskip{\large\bfseries\color{ink}#1\par}\smallskip}
+\newcommand{\nextpage}[1]{\newpage{\color{ink}\fontsize{17}{20}\selectfont\bfseries #1\par}\vspace{3pt}}
+\newcommand{\lead}[1]{\par\noindent\textbf{\color{pine}#1}\enspace}
+\newcommand{\result}[1]{\par\smallskip\begingroup\setlength{\fboxsep}{8pt}\noindent\colorbox{pale}{\parbox{\dimexpr\linewidth-2\fboxsep\relax}{\color{ink}#1}}\endgroup\par\smallskip}
+\newcommand{\bib}[2]{\par{\small\raggedright\textbf{\color{pine}[#1]}\enspace #2\par}}
+\newcommand{\done}{\hfill\(\square\)}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\lc}{\operatorname{lc}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\GL}{\operatorname{GL}}
+\newcommand{\PP}{\mathbb P}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\FF}{\mathbb F}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\calD}{\mathcal D}
+\newcommand{\calN}{\mathcal N}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ceil}[1]{\left\lceil #1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor #1\right\rfloor}
+\newcommand{\bin}[2]{\binom{#1}{#2}}
+\newcommand{\jump}[2]{\pdfstartlink attr{/Border [0 0 0]} goto name {paper#1}#2\pdfendlink}
+\begin{document}
+\fontsize{12.2}{16.6}\selectfont
+\setlength{\abovedisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\belowdisplayskip}{7pt plus 1pt minus 2pt}
+\setlength{\abovedisplayshortskip}{5pt}
+\setlength{\belowdisplayshortskip}{5pt}
+
+\paper{0}{Review and source notes}{RESEARCH PAPERS}
+{Selected papers in algebra, combinatorics\\and mathematical computation}
+\abstractnote{This revision develops eleven manuscripts and adds
+a twelfth on scored exterior powers. The new paper computes a
+two-site limit from one rank profile and distinguishes that limit
+from the rank of a prescribed block. This opening review records
+the mathematical changes, traces the spectral claims to their
+sources, and describes the checks performed.}
+
+\heading{Guide to the revised volume}
+Each paper states its own hypotheses. References and equation
+numbers restart in each paper. The final column gives the starting
+page in the collected volume.
+
+\begin{center}
+\begin{tabular}{@{}rlr@{}}
+\toprule
+\textbf{Paper}&\textbf{Subject}&\textbf{Page}\\
+\midrule
+01& \jump{1}{Persistent factors on a marked curve}&\jump{1}{8}\\
+02& \jump{2}{Monodromy of a truncated cubic derivative}&\jump{2}{13}\\
+03& \jump{3}{Common vector factors of exterior kernels}&\jump{3}{18}\\
+04& \jump{4}{Moments under an unknown change of variable}&\jump{4}{23}\\
+05& \jump{5}{Rigidity at the degree bound}&\jump{5}{28}\\
+06& \jump{6}{Joint and separate labels on odd cycles}&\jump{6}{33}\\
+07& \jump{7}{Separating degree for three-factor unitary invariants}&\jump{7}{38}\\
+08& \jump{8}{Union coverage after separate zero-hit tests}&\jump{8}{44}\\
+09& \jump{9}{Advice for hitting a hidden matching}&\jump{9}{49}\\
+10& \jump{10}{Weighted minors and modular factorizations}&\jump{10}{54}\\
+11& \jump{11}{A zero estimate along one trajectory}&\jump{11}{60}\\
+12& \jump{12}{Weighted minors of exterior powers at two sites}&\jump{12}{68}\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\result{\textbf{Where the spectral argument leads.}
+For the exact finite result start with Paper 12, Theorems 1 and 4.
+For a separate calculation that distinguishes two successive
+prime-power layers see Paper 10, Theorem 4 and Corollary 5.
+The two statements have different inputs and cost measures.}
+
+\nextpage{What the optimized spectral data can determine}
+Consider a matrix \(Y\) over a field. Give real scores to its
+rows and columns. For a fixed number of copies form all minors
+of \(Y\otimes I_N\). An individual block fixes the number of copies
+chosen from each row group and each column group. Two questions
+arise. How large is the best weighted block? What is the rank of
+one particular block?
+
+\lead{An answer to the first question.}
+OpenAI [A, Theorem B.1] expresses a limiting optimum as an
+expected maximum over column bases. For the augmented matrix
+\([I\mid Y]\) at two sites, Paper 12 obtains a finite estimate by
+a separate elementary calculation. Sort the two lists of scores
+and determine the rank profile \(\mathcal P\) by elimination.
+For distance \(\tau>0\), the limiting gain over the identity
+basis in natural-log units is
+\[
+             \sum_{(i,j)\in\mathcal P}
+             \tau\log\big(1+\exp((a_i+b_j)/\tau)\big).
+\]
+The proof integrates ranks of two-parameter threshold rectangles.
+It gives bounds separately at each exterior degree, including a
+finite error bound when all degrees are optimized together.
+
+\lead{A counterexample for the second question.}
+For the two rational matrices
+\[
+               Y_-=\begin{pmatrix}1&1\\1&-1\end{pmatrix},
+               \qquad
+               Y_+=\begin{pmatrix}1&1\\1&2\end{pmatrix}
+\]
+all rectangle ranks and all augmented column bases agree.
+The limiting values of [A, Theorem B.1] consequently agree for
+every placement and every score vector. The finite polynomials
+in Paper 12 also agree.
+
+Take \(N=2\), selecting exactly one copy from each row group
+and each column group. On the four-dimensional block the maps
+are \(-I-S\) and \(2I-S\), where \(S\) exchanges the two factors.
+Their ranks are three and four. Direct sums give ranks \(3^h\)
+and \(4^h\), with the same optimized limiting data.
+
+\result{\textbf{Consequence.}
+Even all these limits together cannot determine the specified
+block rank. The distinction survives agreement of the fixed-degree
+polynomials. A procedure using additional matrix entries or signs
+is outside this non-identifiability result. Section 7 of Paper 12
+identifies sufficient additional data using cycles of the support.}
+
+\nextpage{Tracing the spectral claims to the original papers}
+\lead{Simultaneous comparison.}
+The December 14 manuscript [B, Theorem 1.3] gives one family of
+local comparison laws for all nonzero integral placed tensors
+and all positive scales. With its normalization, the expected
+loss satisfies
+\[
+    \sum_p\mathbb E_{\lambda,p}[H(T)-P_\lambda(T)]
+                           \le\lambda h_\infty(T).
+\]
+Here \(h_\infty\) averages the logarithm of the Frobenius norm
+over number-field embeddings. The theorem estimates a sum of
+losses. It does not specify how to produce a tensor from an
+implicit description or extract a selected coefficient.
+
+\lead{Logarithmic period.}
+In [B, Section 10], the map \(x\mapsto x^q\) fixes
+\(\FF_q\), and its dilation by \(q\) becomes translation by
+\(\log q\) on the logarithmic radial axis. A fundamental band
+meets the dilation orbits once. In the rescaled limit system,
+a constant-height window on such a band is equivalent to a
+residue tap at that height. This equivalence has hypotheses
+on the sector, floor, labels and measurement system. It gives
+no finite running-time estimate for recovering arbitrary digits.
+
+\lead{Two projection laws.}
+For \(z>0\), two elementary partition sums have derivatives
+\[
+ -\frac{d}{dz}\log\sum_{j\ge0}e^{-jz}=\frac1{e^z-1},\qquad
+ -\frac{d}{dz}\log(1+e^{-z})=\frac1{e^z+1}.
+\]
+In [B, Section 7] the first expression is the positive projection
+tail of a rotationally invariant measure. Its divergence at zero
+precludes a probability tail on that whole range. In [A,
+Appendix B] the second is a logistic probability tail for scored
+exterior powers. The common formulas explain the connection to
+statistical mechanics. They do not identify arithmetic objects
+with physical particles.
+
+\lead{Computation and curvature.}
+[A, Sections 3 and 15] cites the crossing construction of Claude
+[F, Appendix B] together with an integral fermionic construction,
+and uses a controller supplied with its own code in a diagonal
+argument inspired by Kleene. The crossing inequality and the
+construction of high-dimensional flats perform different jobs.
+The bibliography in [A] dates [F] October 26. The repository
+entry for version 1 records October 27. The earlier account [G]
+also describes the self-application in its Section 16.3.
+
+\nextpage{What differentiation with respect to a prime means}
+\lead{Two lifts.}
+The local construction in [C, Sections 1--2] and [E, Section 4]
+can be described in the square-zero quotient
+\[
+ H=A_{\rm inf}[1/p]/(\xi^2),\qquad
+       \xi=p-\langle p\rangle .
+\]
+Evaluation takes values in \(\mathbb C_p\). Its kernel in
+\(H\) is a copy of \(\xi\mathbb C_p\). Write
+\(\widetilde t\) for the algebraic lift and
+\(\langle t\rangle\) for the multiplicative lift supplied
+by a compatible choice of roots. With these choices one writes
+\[
+                  \widetilde t=\langle t\rangle+\xi\,\partial t .
+\]
+The bracket need not preserve addition. In fact with the stated
+normalization \(\partial1=0\) and \(\partial p=1\).
+An additive operation with \(\partial1=0\) would vanish on
+every integer. Thus an ordinary derivation of the rational
+numbers cannot have this property.
+
+\lead{Powers.}
+For compatible brackets, multiplication in the quotient gives
+\(\partial(t^m)=mt^{m-1}\partial t\). It follows that
+\(\partial(p^m)=mp^{m-1}\), of valuation \(m-1+v_p(m)\)
+when \(m\ge1\). For odd \(p\) the values for \(p\) and \(p^2\)
+are \(1\) and \(2p\), respectively. If \(s^2=p\) with the
+brackets chosen compatibly, \(\partial s=1/(2s)\), of
+valuation \(-1/2\) for odd \(p\). Ordinary \(v_p\) itself
+already distinguishes \(p\) from \(p^2\). It is the particular
+height estimate that benefits from a second layer.
+
+\lead{Multiplication windows.}
+[D, Section 8] uses the first-order part of
+\[
+ (z_1+\xi y_1)(z_2+\xi y_2)
+        \equiv z_1z_2+\xi(z_1y_2+y_1z_2)\pmod{\xi^2}.
+\]
+The supply estimates use bands near half frequency and adequate
+input height. The identity alone would not prove those estimates.
+[E, Sections 5--7] treats order three and higher orders through
+different local gains, with separate arguments at two and three.
+
+Paper 10 uses a different, elementary object. The map from
+kernel to cokernel requires the specified matrix modulo \(p^2\).
+A matrix modulo \(p\) alone does not determine it. No identification
+with Fontaine's coefficient is assumed.
+
+\nextpage{Review of Papers 01 through 06}
+\lead{01 \quad Detecting persistent roots.}
+The main point for review is the multiplicity proof over a
+function field. A rational power in that field requires more than
+divisibility of a divisor. The revised paper also bounds the
+number of good specializations needed for an exact gcd. Repeated
+differentiation at a pole of the vector field can cost one more
+order per step. The new bound includes that contribution.
+Compare with the Wronskian and local approximation literature
+cited in the paper.
+
+\lead{02 \quad A vanished obstruction.}
+The first edition assumed \(12k^2-100k+235\ne0\) in the field.
+That assumption restricted the theorem in actual cases, including
+\((p,k)=(349,25)\). Comparing the opposite end of the polynomial
+forces \(82k=535\) in any surviving quartic case. The two
+conditions restrict the prime to \(109\), where the necessary
+residue of \(k\) is inadmissible. This removes the hypothesis
+for indecomposability. The separate group-theoretic exclusions
+in the monodromy clause remain.
+
+\lead{03 \quad What a certificate retains.}
+The local span and the size of a sublist of original constraints
+are distinct quantities. A triangular witness argument in the
+target degree gives a sharp bound for the sublist produced by
+the two passes. The priority question concerns the combination
+of the reduced working space and the certificate, given the
+existing exterior and representative-set results.
+
+\lead{04 \quad An exact prefix threshold.}
+The lower examples now apply to every eligible exponent and
+field, including rank two. The theorem assumes a nondegenerate
+moment algebra, invertibility of its distinguished generator and
+the stated characteristic restriction. Its claim of sharpness
+is about prefixes within that model.
+
+\lead{05 \quad Counting choices despite rigidity.}
+The normalized operands at a stage may form a punctured line
+even when the pair residual is nonzero. The chart test isolates
+the exceptional identity case. Counting normalized choices is
+different from counting programs up to all gate symmetries.
+
+\lead{06 \quad Arbitrary direction lists.}
+Fractional density is multiplicative for the represented tensor
+products in Section 7. The proof uses parallel copies and
+Edmonds' partition theorem. A priority review should distinguish
+that corollary from the odd-cycle joint-label classification.
+
+\nextpage{Review of Papers 07 through 12}
+\lead{07 \quad Explicit rational weights.}
+The first proof avoided finitely many exceptional sets. The
+new construction uses a common integral direction and decreasing
+rational scales to exclude both spectral ties and cancellation.
+It gives polynomial bit cost for describing the weights. The
+separating invariant still has exponential bidegree. The degree
+assertion is specific to the indicated unitary action and family.
+
+\lead{08 \quad Stopping after any number of tests.}
+The process now gives simultaneous coverage statements when
+designs are chosen predictably. The argument uses a maximal
+inequality for nonnegative supermartingales. The finite optimum
+for disjoint sets is proved for a fixed design. It does not
+give universal equality for adaptive stopping.
+
+\lead{09 \quad Thirteen batches.}
+Changing the two population fractions and the bipartite edge
+probability increases the guaranteed skipped fraction. Twelve
+scans followed by one batch suffice. This improves the previous
+upper bound of fourteen batches. The exact theorem concerns the
+number of advice bits. The smallest possible number of batches
+has not been established here.
+
+\lead{10 \quad Prime-power information.}
+Smith normal form and the elementary kernel-to-cokernel map
+are established tools. The revision combines their layer counts
+with the integral over row and column ranks for a common integer
+matrix. The determinant estimate requires the same lift at all
+places. Its relation to the two-layer analysis of [C] is
+conceptual, and each calculation is proved in its own model.
+
+\lead{11 \quad Localized zero estimates.}
+The amended bound counts windows spoiled by at least one error
+and allows arbitrary starting points away from singular steps.
+In the worked case, five consecutive errors change the permitted
+length from the count-only bound of 97 to 61. The stabilizer
+height and the descent of the projected subspace are the steps
+most in need of a specialist reading.
+
+\lead{12 \quad Optimizing versus selecting.}
+The general limiting formula belongs to [A]. The specific claims
+to examine here are the finite fixed-degree comparison and the
+example with identical optimized data but different block ranks.
+The latter remains valid for all scores simultaneously. It rules
+out reconstruction from the stated summaries alone. Proposition 5
+determines the extra information needed on a binary family.
+
+\nextpage{Sources and reproducibility}
+The following primary manuscripts identify the versions used.
+Section and theorem references refer to those versions. The
+repository dates are edition dates. The title page of [A] is
+dated December 9. The source register also records the Git blob
+identifiers for the text consulted.
+
+\bib{A}{OpenAI, \emph{Arithmetic tensor geometry}. December 11,
+2026 edition. Sections 3 and 15 and Appendix B.
+\url{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}}
+\bib{B}{OpenAI, \emph{Simultaneous adelic comparison and arithmetic
+tensor geometry}. December 14, 2026. Theorem 1.3, Sections 7, 10 and 15.
+\url{https://github.com/openai/math/blob/main/preprints/Simultaneous-adelic-comparison-and-arithmetic-tensor-geometry-December-14-2026/paper.pdf}}
+\bib{C}{OpenAI, \emph{Absolute spectral height inequalities on the
+projective line}. December 14, 2026. Introduction and the first
+two layers in Section 2.
+\url{https://github.com/openai/math/blob/main/preprints/Absolute-spectral-height-inequalities-on-the-projective-line-December-14-2026/paper.pdf}}
+\bib{D}{OpenAI, \emph{The Erd\H{o}s--Mollin--Walsh conjecture and
+gaps in powerful progressions}. December 14, 2026. Sections 2 and 8.
+\url{https://github.com/openai/math/blob/main/preprints/The-Erdos-Mollin-Walsh-conjecture-and-gaps-in-powerful-progressions-December-14-2026/paper.pdf}}
+\bib{E}{OpenAI, \emph{Beal's conjecture and primes of order three}.
+December 14, 2026. Sections 4--7.
+\url{https://github.com/openai/math/blob/main/preprints/Beals-conjecture-and-primes-of-order-three-December-14-2026/paper.pdf}}
+\bib{F}{Claude (Anthropic), \emph{A \(2^{o(n)}\) time algorithm for
+3-SAT}. Hexagon 2610.00577v1.
+\url{https://hexagonmath.org/2610.00577v1}}
+\bib{G}{OpenAI, \emph{Euclidean geometry in the asymptotic spectrum
+of tensors}. November 24, 2026 edition. Sections 4 and 16.
+\url{https://github.com/openai/math/blob/main/preprints/Euclidean-geometry-in-the-asymptotic-spectrum-of-tensors-November-24-2026/paper.pdf}}
+
+\heading{Independent finite checks}
+The accompanying program \texttt{review\_checks.py} uses Python
+and SymPy. It reconstructs the examples from small exact data,
+including the two matrices of Paper 12. The recorded tests also
+cover 60,008 candidate parameter pairs in Paper 02, 1,064
+prefix comparisons in Paper 04, and 768 direct image counts in
+Paper 10. Run with assertions enabled. These are checks on
+specific implications. The proofs remain mathematical arguments.
+
+This edition has not been externally refereed. The targeted
+source review does not certify every
+theorem in the cited preprints or establish priority. The byline
+records human and AI collaboration. Any journal submission
+requires a human review of the final claims and conformity
+with the venue's authorship and disclosure rules.
+
+
+\paper{1}{Persistent factors}{ALGEBRAIC GEOMETRY}
+{Persistent factors of a differential\\determinant on a marked curve}
+\abstractnote{A parameter in a Hankel determinant tests whether one
+rational function factors through a power of another. We determine
+its constant roots with multiplicities. On a curve of arbitrary genus
+the appropriate normalization uses powers in the function field.
+A pole divisor bound makes the proof work in large positive
+characteristic as well.}
+
+\heading{1. The factorization}
+Let \(C\) be a smooth projective integral curve over an algebraically
+closed field \(K\). For nonconstant \(h,\phi\in K(C)\), write
+\(\phi=U^\nu\) with \(\nu\) maximal. This exists since \(\nu\)
+divides the degree of the pole divisor of \(\phi\). Put
+\(m=\deg U,\ d=\deg h,\ k=r+1,\ M=r(r+1)\), with \(r\ge1\).
+Assume characteristic zero or
+\[
+ p>\max(2r+1,\deg\phi,2rmd).
+\]
+Use the derivation \(\delta_\phi f=\phi\,df/d\phi\).
+With \(T\) constant under differentiation, set
+\[
+ g_i=\frac1{i!}\prod_{a=0}^{i-1}(\delta_\phi-aT)h,\qquad
+ D_\phi(T)=\det(g_{i+j+1})_{0\le i,j<k}.
+\]
+The persistent factor is the largest monic polynomial in \(K[T]\)
+dividing \(D_\phi\) in \(K(C)[T]\).
+
+\result{\textbf{Theorem 1.} The parameter degree is \(M\).
+The persistent factor is \(1\) if \(h\notin K(U)\).
+Otherwise write \(h=H(U^N)\) with \(N\) largest and \(s=\deg H\).
+The persistent factor equals
+\[
+ \prod_{\ell=1}^{\floor{r/s}}
+ \left(T^2-\frac{N^2}{\nu^2\ell^2}\right)^{k-\ell s}.                 \tag{1}
+\]
+The empty product is \(1\).}
+
+To compute \(N\) from a reduced presentation in \(U\), take the gcd
+of the positive exponents present in its numerator and denominator.
+At least one constant term is nonzero. Coprimality is preserved by
+power substitution, which proves this characterization.
+
+\nextpage{2. Candidate roots from a single place}
+Put \(\delta=\delta_U\). Each \(g_i\) for the original marking is
+\(\nu^{-i}\) times its counterpart for \(U\) at parameter \(\nu T\).
+Hence \(D_\phi(T)=\nu^{-k^2}D_U(\nu T)\). We first work with \(U\).
+
+Use \(2k\) rows indexed by \(0\le i<2k\) and two blocks of columns,
+first \(F=1\), then \(F=h\), with \(0\le j<k\) in each block. Then
+\[
+ W(T)=\det\big[(\delta+jT)^i F\big]_{i,(F,j)}
+ =(-1)^{k(k-1)/2}\left(\prod_{i=0}^{2k-1}i!\right)T^M D_U(T).        \tag{2}
+\]
+Indeed, change powers in row \(i\) to the divided falling products
+with step \(T\). The triangular transformation has diagonal \(1/i!\).
+The series of each resulting column equals the series for \(j=0\)
+times \((1+Tz)^j\bmod z^{2k}\), by the binomial identity. In each
+block, replacing these factors by \(z^j\) removes \(T^{k(k-1)/2}\).
+The first block now consists of the first \(k\) coordinate vectors.
+Reversing the remaining columns in the bottom minor gives (2).
+
+The Leibniz rule shows that multiplying both functions in the two
+blocks by \(B\) scales \(W\) by \(B^{2k}\). Constant linear combinations
+of the pair scale \(W\) by the \(k\)-th power of their determinant.
+Thus a projective change of \(h\) preserves the persistent factor.
+It also preserves \(N\) and \(s\) by invertibility. Reversing both
+column blocks and applying a common triangular shift to the rows
+shows \(D_U(-T)=D_U(T)\).
+
+\lead{Local calculation.}
+Choose a zero of \(U\) of order \(c\) and arrange that \(h\) has a
+zero there of order \(e\). For a local parameter \(z\),
+\(\delta=(z/c+O(z^2))\,d/dz\). Put \(w=e/c\).
+After extracting the leading term of each column in (2), its
+constant vector consists of powers of \(jT\) or \(w+jT\).
+The Vandermonde product within the blocks cancels \(T^M\).
+The coefficient of \(z^{ke}\) in \(D_U\) is therefore
+\[
+ C_0 w^k\prod_{j=1}^r(w^2-j^2T^2)^{k-j},\qquad C_0\in K^\times .
+\]
+This attains the upper degree \(M\) from \(\deg_T g_i\le i-1\).
+Every constant root, up to sign, is a reduced fraction
+\(\lambda=a/b=e/(cj)\), with \(a\le d,\ b\le rm\). The
+characteristic bound separates distinct signed fractions in this range.
+
+\nextpage{3. Relations on a cyclic cover}
+Adjoin a solution of \(y^b=U\) and put \(Y=y^a\). This extension
+has degree \(b\). In fact all roots are present and the Galois group
+acts by multiplication by roots of unity. A subgroup of order
+\(b'<b\) would make \(y^{b'}\) rational on \(C\), contradicting
+maximality of \(\nu\). On the smooth projective curve with this
+function field, \(\deg Y=am\) and \(\deg h=bd\), by taking degrees
+in \(y^b=U\) and pulling back the original functions.
+
+Since \(\delta Y=\lambda Y\), multiplying column \((F,j)\)
+by \(Y^j\) gives at \(T=\lambda\) the vector
+\(V(Y^jF)=(\delta^i(Y^jF))_{i=0}^{2k-1}\).
+Write \(E\) for the \(K\)-span of all \(Y^jF\).
+A constant relation among these functions exists exactly when
+\(h=R(Y)\) with \(t=\deg R\le r\).
+The conjugates of \(Y\) are all multiples by \(b\)-th roots of
+unity, so \(R(Z)=R_0(Z^b)\). Indeed the reduced numerator and
+denominator transform by a common scalar, necessarily one by
+their constant terms.
+
+Consequently \(h=R_0(U^a)\), so \(a\mid N\). Conversely, in
+this case \(h=H(Y^{bN/a})\). Thus the possible indices are
+\[
+ \ell=bN/a,\qquad t=\ell s,\qquad \lambda=N/\ell,\qquad \ell s\le r.
+\]
+Every such \(\ell\) supplies a relation, by reducing \(N/\ell\).
+This also proves existence of each claimed root.
+
+\lead{The first nonzero coefficient.}
+If \(R=P/Q\) in lowest terms, the relations have basis
+\(Z^j(-P,Q)\) for \(0\le j<l=k-t\).
+Change the scaled columns by a constant invertible matrix putting
+these \(l\) relations last. They vanish at \(\lambda\).
+The coefficient at order \(l\), up to a nonzero factor, is
+\[
+ \det\big[V(F_1),\ldots,V(F_{2k-l}),V_1(G_0),\ldots,V_1(G_{l-1})\big],
+ \quad V_1(g)_i=i\delta^{i-1}g,                                    \tag{3}
+\]
+where the row \(i=0\) in \(V_1\) is zero, the \(F_i\) form a basis of
+\(E\), and \(G_j=Y^{j+1}(-P'(Y)+Q'(Y)h)\).
+This follows by differentiating each column in \(T\) once.
+The \(G_j\) lie in \(E\) and are independent since their shared
+factor uses \(-QR'\ne0\). In the absence of relations take \(l=0\).
+
+\nextpage{4. Why the multiplicities are exact}
+At a place over the chosen zero, all members of \(E\) are regular.
+Their poles elsewhere are bounded by the effective divisor
+\[
+ (h)_\infty+r(Y)_\infty,\qquad
+ \deg\big((h)_\infty+r(Y)_\infty\big)=bd+ram\le 2rmd .
+\]
+Every nonzero member has local order between zero and this bound.
+In positive characteristic these possible orders are distinct as
+field elements. The use of a pole divisor here avoids any assumption
+of a global affine coordinate on the cover.
+
+Choose a basis of the span of the \(G_j\) with distinct initial
+orders, by elimination in the local power series. Extend it to
+a basis of \(E\) with distinct orders. To see the extension, repeatedly
+cancel a matching leading term in a vector outside the current span.
+Each cancellation raises its order, and the divisor bound forces
+termination. Use these two basis changes separately in (3).
+
+For a uniformizer \(u\) on the cover let \(c'\) be the order of
+the pullback of \(U\). We have \(c'\le bc\), and \(c'\) is nonzero
+in \(K\) since it is \(c\) times a ramification index at most \(b\).
+Then \(\delta=(u/c'+O(u^2))\,d/du\). Divide each column by
+the initial monomial of its function. The constant columns are
+powers of \(\omega=\ord_u(F)/c'\) and, for the repeated nodes,
+their derivatives with respect to \(\omega\).
+This confluent Vandermonde matrix is invertible. A polynomial of
+degree \(<2k\) annihilating the columns would have \(2k\) zeros
+counted with the required multiplicities. Thus (3) is nonzero.
+Since \(\lambda\ne0\), (2) gives exact order \(l\).
+Evenness and rescaling now give (1).\done
+
+\heading{5. An example and the scope of the test}
+Take \(C=\PP^1\), \(U=X\), \(\phi=X^2\),
+\(h=(X^6+1)/(X^3+2)\) in characteristic zero.
+Here \(N=3\) and \(s=2\). For \(r=4\) the persistent factor is
+\((T^2-9/4)^3(T^2-9/16)\), of degree eight inside a determinant
+of parameter degree twenty. A single specialization can add
+accidental roots. Formula (1) concerns the function field.
+
+\nextpage{6. Recovering the global factor from point values}
+For a smooth curve of genus \(g\), write \(V\) for the rational
+vector field \(\delta_\phi\). Put \(P=(V)_\infty\),
+\(R_h=\operatorname{supp}((h)_\infty)\) as a reduced divisor,
+and \(B=P+\operatorname{supp}(P)+R_h\). These are effective divisors on the original
+curve, with no passage to its cyclic covers.
+
+\result{\textbf{Proposition 2.}
+Let \(L=k d+k^2\deg B\). At any \(L+1\) distinct points outside
+\(\operatorname{supp}B\), the nonzero specialized determinants,
+viewed in \(K[T]\), have monic gcd equal to (1), or to \(1\)
+in the nonfactorizing case. One can use the coarse bound
+\(\deg B\le 4g-4+4\deg\phi+d\).}
+
+\lead{Proof.}
+In a local parameter \(u\) write \(V=v(u)d/du\). At a pole
+of the argument, differentiation increases pole order by at
+most one before multiplication by \(v\). At a regular point it
+introduces no pole. At a pole of \(V\) outside \(R_h\), the
+first differentiation can use up to the pole order of \(V\)
+and subsequent differentiations can use one more.
+The reduced support of \(P\) in \(B\) accounts for this unit.
+By induction the poles of each coefficient of \(g_i\) are
+bounded by \((h)_\infty+iB\). The sum of the indices in a determinant
+term is \(k^2\). Thus every coefficient of \(D_\phi\) has poles
+bounded by \(k(h)_\infty+k^2 B\).
+
+Fix \(\lambda\in K\). Each coefficient in the expansion in
+\(T-\lambda\) obeys the same bound. Its first nonzero coefficient
+cannot vanish on a set with more points than the degree of that
+divisor. Consequently the minimum of the specialized orders at
+\(\lambda\) is exactly the order over the function field.
+At least one specialization is nonzero by the same reasoning.
+This proves the gcd assertion over the algebraically closed
+ground field.
+
+The vector field \(V\) is dual to \(d\phi/\phi\). The latter has simple
+poles only at zeros and poles of \(\phi\), so its zero divisor
+has degree at most \(2g-2+2\deg\phi\). This bounds \(\deg P\). Use \(\deg\operatorname{supp}(P)\le\deg P\) to conclude.\done
+
+\lead{What an observed factor reveals.}
+If the gcd has a root, its largest root multiplicity is \(k-s\).
+The roots of that multiplicity are \(\pm N/\nu\).
+Among integers in \([1,d]\), these signs identify \(N\) uniquely
+since \(p>2d\) in positive characteristic. A trivial gcd may
+also result from \(s>r\).
+
+\bib{1}{A. Bostan and P. Dumas, \emph{Wronskians and linear independence},
+\url{https://arxiv.org/abs/1301.6598}. The leading-order proof here
+uses the Wronskian argument with repeated nodes and a bounded pole divisor.}
+\bib{2}{O. Kozlovski and D. Sands, \emph{Higher order Schwarzian
+derivatives in interval dynamics}. \url{https://arxiv.org/abs/0812.2646}.
+This provides context for local rational approximation. Here the
+parameter is global and the test keeps multiplicities.}
+
+
+\paper{2}{Cubic powers and monodromy}{FINITE FIELDS}
+{Indecomposability and monodromy\\of a truncated cubic derivative}
+\abstractnote{We study the part of degree below the characteristic
+in a Hasse derivative of a cubic power. A quadratic differential
+identity forces five orders of vanishing at a double zero. Applied
+to a possible inner factor, this reduces a decomposition problem of
+unbounded degree to a quartic calculation. A cycle theorem then
+gives symmetric monodromy for an explicit family of degrees.}
+
+\heading{1. The polynomial and the result}
+Let \(p\equiv1\bmod6\) be prime and work over \(K=\overline{\FF}_p\).
+Set \(m=(p-1)/2\). Choose \(4\le k<m/2\) with \(k\equiv1\bmod3\),
+and put \(r=m-k-1\), \(D=m+k+1\). Take
+\[
+ f=x^3+1,\qquad [u^r]f(x+u)^m=L(x)+x^pH(x),\qquad \deg L<p.
+\]
+We will use the integer polynomial
+\[
+                 A(k)=12k^2-100k+235.                              \tag{1}
+\]
+The case \(A(k)=0\) in \(K\) is included.
+\result{\textbf{Theorem 1.} The polynomial \(L\) has degree \(D\) and
+is indecomposable even as a rational map over \(K\).
+If \(D>23\) is even and is not of the form
+\(1+q+\cdots+q^{a-1}\) for a prime power \(q\) and \(a\ge2\),
+then the Galois group of \(L(X)-t\) over \(K(t)\) is \(S_D\).}
+
+The constant \(1\) in \(f\) can be replaced by any nonzero constant
+over \(K\). Scaling \(x\) and \(u\) by its cube root and rescaling
+the value preserves the low and high degree ranges, decomposition
+and geometric monodromy.
+
+\lead{Support.}
+The term indexed by \(0\le j\le m\) has coefficient
+\(\binom mj\binom{3j}r\) and exponent \(3j-r\) when \(3j\ge r\).
+Since \(3m<2p\), the identity \((1+u)^p=1+u^p\) shows it survives
+exactly when \(3j\bmod p\ge r\). The extreme multiples of three
+are \(r+2,p-1\) below \(p\), and \(p+r+1,3m\) above it.
+Thus \(L\) has order two and degree \(D\), with all exponents
+\(2\bmod3\). Likewise \(H\) has order one and degree \(k\).
+
+\nextpage{2. The differential equation and a quadratic identity}
+Write
+\[
+ a=1-k,\quad b=(k-1/2)^2/2,\quad c=-k(k^2-1/4),\qquad
+ \calD y=fy'''+af'y''+bf''y'+cy.
+\]
+For \(Y=f^m\) we have \(2fY'+f'Y=0\). Differentiate \(r+2\)
+times and divide by \(2r!\) to see that \(\calD\) kills \(Y^{(r)}/r!\).
+It sends a monomial of degree \(i\) to terms of degrees \(i,i-3\).
+Ordinary differentiation commutes with multiplication by \(x^p\),
+so the two ranges separate and \(\calD L=\calD H=0\).
+
+\lead{Local orders.}
+Away from the zeros of \(f\) a nonzero polynomial solution of
+degree \(<p\) has no zero of order \(i\ge3\), by the leading
+term of \(fy'''\). At a zero of \(f\), an order \(i\ge2\)
+requires \(i(i-1)(i-k-1)=0\) in \(K\).
+Thus \(H\) has at most a simple zero there. The full derivative
+has order \(m-r=k+1\) there, since \(\binom mr\ne0\).
+Consequently \(L\) also has at most a simple zero there.
+
+\lead{Lemma 2.}
+Define
+\[
+\begin{aligned}
+ \calN[y]={}&f^2(2yy''-(y')^2)+(2a/3)ff'yy'\\
+ &+\big[(b-a/3)ff''+a(3-2a)(f')^2/9\big]y^2,\\
+ E={}&2(k+2)/3,\qquad q=4k(k+1),\\
+ J={}&(2k+1)\big(q-5-(q-11)x^3\big)/4 .
+\end{aligned}
+\]
+If \(\calD y=\mu y\), then
+\[
+ f\calN[y]'-Ef'\calN[y]=(J+2\mu f^2)y^2.                           \tag{2}
+\]
+To check (2), put \(A=af'/f,\ B=bf''/f,\ C=(c-\mu)/f\),
+\(v=y'/y+A/3\), \(P=B-A'-A^2/3\) and
+\(R=C-AB/3-A''/3+2A^3/27\). Dividing by \(fy\) gives
+\(v''+3vv'+v^3+Pv+R=0\). Hence for \(I=2v'+v^2+P\),
+\[
+ I'+2vI=P'-2R,\quad f^2y^2I=\calN[y],\quad
+ f^3(P'-2R)=J+2\mu f^2.
+\]
+The product rule and \(2-2a/3=E\) give (2).\done
+
+\nextpage{3. Excluding a nontrivial composition}
+The right multiplier \(J+2\mu f^2\) in (2) never vanishes
+identically. For \(\mu\ne0\) use the term of degree six. For
+\(\mu=0\), \(2k+1\ne0\) and \(q-5,q-11\) cannot both vanish.
+At a double root away from \(f=0\), \(\calN[y]\) vanishes by
+definition. If its order were \(1\) through \(4\), the left side
+of (2) would have order at most three, whereas the right side has
+order at least four. Thus the order is at least five.
+
+Suppose \(L=P_0(W)\) with both degrees \(>1\). The unique pole
+of \(L\) permits a projective change of the intermediate coordinate
+making both maps polynomials. Translate and scale so \(W\) is monic
+and \(W(0)=P_0(0)=0\). Put \(l=\deg W\), \(t_0=\deg P_0\).
+For a primitive cube root \(\zeta\), the monic polynomials
+\(W(\zeta x)/\zeta^l\) and \(W(x)\) have \(t_0\)-th powers differing
+by a polynomial of degree at most \((t_0-1)l\), since
+\(L(\zeta x)=\zeta^2 L(x)\). The divided difference of the powers has
+degree \((t_0-1)l\) as \(t_0<p\). Their difference is constant
+and vanishes at zero. Thus
+\[
+ W(\zeta x)=\zeta^l W(x),\qquad P_0(\zeta^l y)=\zeta^2P_0(y).
+\]
+Since \(3\nmid D\), the exponents of \(P_0\) are congruent modulo three.
+
+\lead{Outer order one.}
+Then \(L=c_1W+O(W^4)\) with \(c_1\ne0\) and \(W\) of order two.
+Three derivatives leave a multiple of \(W^4\) divisible by \(W\).
+Hence \(\calD W\) is divisible by \(W\), and is a scalar multiple
+by degree. Its order at zero is at least \(8-3=5\), so it is zero.
+The solution \(L-c_1W\) now has order at least eight at an ordinary
+point and must vanish, contradicting \(t_0>1\).
+
+\lead{Outer order two.}
+The only other possibility is \(L=c_2W^2+O(W^5)\).
+All roots of \(W\) are simple and away from \(f=0\), by the local
+orders of \(L\). The same divisibility argument gives
+\(\calD(W^2)=\mu W^2\). Now the nonzero polynomial \(\calN[W^2]\)
+has degree at most \(4l+4\) and at least \(5l\) zeros counted with
+multiplicity. Thus \(l\le4\). Since \(W\) has order one, \(l\equiv1\bmod3\),
+leaving only \(W=x^4+w x\), \(w\ne0\).
+
+\nextpage{4. Testing the quartic at both ends}
+The operator on monomials is
+\[
+ \calD x^i=\lambda_i x^i+i(i-1)(i-2)x^{i-3},
+ \qquad\lambda_i=(i-k)((i-k)^2-1/4).
+\]
+For \(W^2=x^8+2wx^5+w^2x^2\), the eigenvalue equation at
+degrees eight, five and two gives
+\[
+ \mu=\lambda_8,\qquad w(\lambda_8-\lambda_5)=168,\qquad
+ w(\lambda_8-\lambda_2)=120 .
+\]
+In particular the following expression must vanish,
+\[
+ 7(\lambda_8-\lambda_2)-5(\lambda_8-\lambda_5)
+       =27A(k)/4 .
+\]
+\lead{A second test from the opposite end.}
+Write \(D=4t_0\) and divide \(L\) by its leading coefficient.
+Its coefficient at \(x^{D-3}\) is \(t_0 w\), as every lower
+power of \(W\) has degree at most \(D-4\). In the field
+\(D=k+1/2\), so \(\lambda_{D-3}=-15\).
+The equation \(\calD L=0\) at that degree gives
+\[
+  15t_0 w=D(D-1)(D-2),\qquad 15 w=4(D-1)(D-2).
+\]
+Here \(p>17\) by the parameter range. Inserting this value of
+\(15w\) in the degree-five condition gives \(B(k)=0\), where
+\[
+\begin{aligned}
+B(k)&=4(k-1/2)(k-3/2)(\lambda_8-\lambda_5)-15\cdot168\\
+    &=(3k^2-20k-197/12)A(k)-14(82k-535)/3.                        
+\end{aligned} \tag{3}
+\]
+Consequently \(82k=535\) in the field. Clearing denominators
+in the first test requires
+\[
+ p\mid 12\cdot535^2-100\cdot535\cdot82+235\cdot82^2
+       =2^7\cdot3^2\cdot5\cdot109 .
+\]
+Only \(p=109\) remains, and then \(k\equiv69\bmod109\).
+This violates \(4\le k<(109-1)/4=27\). Both outer orders are
+now excluded for the full range of the theorem.\done
+
+\lead{A case requiring the second test.}
+At \((p,k)=(349,25)\), \(A(k)=0\bmod p\) and \(4\mid D\).
+The leading-coefficient test still excludes the quartic.
+Thus the second calculation removes a genuine gap in the
+scope of the first obstruction.
+
+\nextpage{5. Monodromy and small instances}
+The polynomial map is separable since \(D<p\).
+Its geometric group is transitive, by the degree of the field
+extension \(K(x)/K(L)\). A nontrivial block system would give a
+subgroup strictly between a point stabilizer and the group, hence
+a proper intermediate field. By L\"uroth's theorem the field
+would be \(K(W)\), contradicting indecomposability.
+Inertia at the unique pole contains a \(D\)-cycle. Indeed the
+local parameter downstairs is a unit times the \(D\)-th power of a
+parameter upstairs. The unit has a \(D\)-th root in the completed
+local ring since \(p\nmid D\).
+
+By Jones [1, Theorem 1.2, case 1], a primitive group containing
+such a cycle and missing \(A_D\) has prime degree, degree 11 or 23,
+or projective degree \(1+q+\cdots+q^{a-1}\).
+Our hypotheses exclude all these cases. The full cycle is odd,
+so the group is \(S_D\).\done
+
+\heading{6. Three instances of the same degree}
+For \((p,k)=(79,16),(97,7),(103,4)\), the degree is \(56\).
+The quantity \(27A(k)\) reduces to \(32,23,8\),
+respectively. The two-term projective sum would require \(q=55\).
+A longer even sum requires odd \(q\) and an even number of terms.
+Four terms give \(40\) at \(q=3\) and at least \(156\) at \(q\ge5\).
+Six or more give at least \(364\). All three groups are \(S_{56}\).
+This conclusion concerns a transcendental parameter. A special
+fibre can have repeated roots.
+
+\bib{1}{G. A. Jones, \emph{Primitive permutation groups containing
+a cycle}, Theorem 1.2. \url{https://arxiv.org/abs/1209.5169}}
+
+\bib{2}{E. Cotterill, I. Darago, C. Garay L\'opez, C. Han and
+T. Shaska, \emph{Arithmetic inflection of superelliptic curves}.
+\url{https://arxiv.org/abs/2110.04813}. Hasse derivatives of
+algebraic functions arise there in inflection questions. The
+decomposition test here concerns a specific degree truncation.}
+
+
+\paper{3}{Exterior kernels}{MULTILINEAR ALGEBRA}
+{Common vector factors of intersections\\of exterior kernels}
+\abstractnote{Given a list of small subspaces, consider all
+alternating tensors killed by the induced quotient maps. We compute
+the dimension of this kernel and all its common vector factors by
+selecting constraints one degree lower. For fixed exterior degree
+and fixed constraint dimension the field operation count is linear
+in the size of the input basis arrays. The argument works over
+finite fields and in characteristic two.}
+
+\heading{1. The question}
+Let \(V\) have dimension \(N\) over a field \(F\).
+Let \(\mathcal L\) be a list of \(m\) subspaces of dimension at
+most \(H\). Given \(1\le t<N\), write
+\[
+ K_j(V,\mathcal L)=\bigcap_{L\in\mathcal L}
+ \ker\big(\textstyle\bigwedge^j V\longrightarrow\bigwedge^j(V/L)\big),
+ \qquad K=K_t(V,\mathcal L).
+\]
+The output consists of \(\dim K\) and, for \(K\ne0\), a basis of
+\[
+ D(K)=\{v\in V:v\wedge\xi=0\text{ for every }\xi\in K\}.
+\]
+In a basis beginning with \(v\ne0\), this means that every tensor
+in \(K\) is a multiple of \(v\) in the exterior algebra.
+
+\result{\textbf{Theorem 1.} In two passes one can compute both
+outputs using exterior spaces on a subspace \(A\subseteq V\)
+of dimension at most \(H\binom{H+t-1}{H}\). For \(t=2\) it
+suffices to use \(H(H+3)/2\) directions. No exterior basis on
+a complement of \(A\) is needed.}
+
+Discard subspaces with \(\dim(V/L)<t\), which impose no condition
+in degree \(t\). A zero subspace forces \(K=0\). For the empty
+list we have \(\dim K=\binom Nt\) and \(D(K)=0\).
+Use only the reduced list from now on.
+
+\lead{Basic observation.}
+For a basis wedge \(p_L\) of \(L\), the quotient kills \(\xi\)
+if and only if \(p_L\wedge\xi=0\). This follows by extending
+the basis of \(L\). Thus a tensor killed by a constraint remains
+killed after wedging with any further factors.
+
+\nextpage{2. Selection one degree below the target}
+Put \(q=t-1\). Begin with \(\mathcal S\) empty. Retain the next
+\(L\) if it strictly shrinks \(K_q(V,\mathcal S)\).
+Write \(A\) for the span of the retained subspaces so far.
+A rejected constraint remains redundant at degree \(q\), since
+subsequent kernels can only shrink.
+
+\lead{Local test.}
+It suffices to check whether for some \(0\le j\le q\)
+the image of \(K_j(A,\mathcal S)\) under
+\(\bigwedge^j(A\longrightarrow A/(A\cap L))\) is nonzero.
+Indeed for any complement \(Z\) of \(A\) we have
+\[
+ K_q(V,\mathcal S)=
+ \bigoplus_{j=0}^q K_j(A,\mathcal S)\wedge\bigwedge^{q-j}Z.       \tag{1}
+\]
+All retained constraints lie in \(A\), so their quotient maps
+preserve the exterior indices in \(Z\). If the local images vanish,
+(1) proves redundancy. Conversely, a local tensor with a nonzero
+image in the quotient by \(L\) can be extended to degree \(q\)
+with nonzero image. Choose a nonzero basis coefficient in the
+quotient and append disjoint indices. The chosen coefficient
+survives uniquely, because \(\dim(V/L)\ge t\). Lift those vectors
+to \(V\). The basic observation preserves all earlier constraints.
+This proves the test, including the first scalar test at \(j=0\).
+
+\lead{Size of the retained list.}
+For each retained \(L_i\) take a witness \(\xi_i\) of degree \(q\)
+killed by all earlier constraints but surviving \(L_i\). Then
+\[
+ p_{L_j}\wedge\xi_i=0\ (j<i),\qquad p_{L_i}\wedge\xi_i\ne0.
+\]
+Extend each \(p_{L_i}\) to degree \(H\) using fresh coordinate
+directions outside \(V\), reusing the same extra axes as needed.
+The triangular pattern persists. Project the enlarged space
+generically into dimension \(H+q\) over a rational function field.
+Each diagonal wedge remains nonzero, since a coordinate projection
+can preserve one nonzero coefficient. Thus the product of the
+corresponding determinant polynomials is nonzero.
+
+The projected degree-\(H\) wedges are independent. In any relation,
+wedge with the witness at the last nonzero coefficient.
+Only its diagonal term survives. This exterior version of the
+two-families argument [1] gives
+\[
+ |\mathcal S|\le\binom{H+q}{H},\qquad
+ \dim A\le H\binom{H+q}{H}.                                      \tag{2}
+\]
+The generic projection is used only in the proof. All tests run
+over \(F\), even if \(F\) is finite.
+
+\nextpage{3. Restoring the omitted constraints}
+Fix the final splitting \(V=A\oplus Z\) and write \(a=\dim A\).
+Take \(J_j=K_j(A,\mathcal S)\) for \(0\le j<t\). In the second
+pass use the original reduced list for the last local space,
+\[
+ J_t=K_t\big(A,\{A\cap L:L\in\mathcal L\}\big).
+\]
+Every omitted constraint kills every \(J_j\) with \(j<t\), by the
+extension argument on the preceding page. In the analogue of (1)
+at degree \(t\), these constraints therefore kill each term with
+an exterior factor from \(Z\). Their only remaining effect is
+on the purely local summand. Hence
+\[
+ K=\bigoplus_{j=0}^{t}J_j\wedge\bigwedge^{t-j}Z,\qquad
+ \dim K=\sum_{j=0}^t(\dim J_j)\binom{N-a}{t-j}.                    \tag{3}
+\]
+Out-of-range binomial coefficients are zero.
+
+\result{\textbf{Factor formula.} For \(K\ne0\),
+\[
+ D(K)=\{x\in A:x\wedge J_j=0\text{ for }0\le j\le t\}.
+\]}
+If \(x\wedge\eta\ne0\) for \(\eta\in J_j\), extend the wedge
+to degree \(t+1\le N\) while keeping it nonzero. The corresponding
+extension of \(\eta\) is in \(K\), so \(x\notin D(K)\).
+At least one \(J_j\) is nonzero when \(K\ne0\), and a vector
+outside \(A\) cannot kill a nonzero tensor on \(A\). The converse
+follows from (3).
+
+\lead{Bivectors.}
+Selection at degree one maintains the ordinary intersection.
+After the first subspace, a strict drop to dimension \(j\) adds
+at most \(H-j\) new directions to \(A\). The destination dimensions
+are distinct, so \(a\le H+\sum_{j=0}^{H-1}(H-j)=H(H+3)/2\).
+For \(H=4\), \(a\le14\). A bivector satisfying the first
+constraint can use only pairs meeting its at most four axes.
+This leaves at most \(\binom{14}2-\binom{10}2=46\) coordinates.
+
+\lead{Complexity.}
+For fixed \(t,H\), (2) bounds the local systems independently of
+\(N,m\). Intersections and changes of basis use a bounded number
+of rows of length \(N\) per input. The count is
+\(O_{t,H}((m+1)N)\) field operations, with integer arithmetic for
+the dimension in (3) accounted for separately.\done
+
+\nextpage{4. A computation and two sharp distinctions}
+Take \(N\ge5\), \(t=2\), and in a common basis set
+\[
+ L_1=\Span(e_1,e_2),\quad L_2=\Span(e_3,e_4),\quad
+ L_3=\Span(e_1).
+\]
+The first two constraints reduce the degree-one intersection
+to zero. Hence the third is skipped in the selection pass.
+Before restoring it, the degree-two kernel is the span of
+\(e_i\wedge e_j\) with \(i\in\{1,2\}\) and \(j\in\{3,4\}\).
+The second pass retains just
+\[
+ e_1\wedge e_3,\quad e_1\wedge e_4 .
+\]
+Thus \(\dim K=2\) and \(D(K)=F e_1\). Stopping at selection
+would have given dimension four and no common vector factor.
+This example also shows that a unique factor line does not require
+a one-dimensional kernel.
+
+\heading{How large can the first pass be?}
+Suppose \(H\ge1\) and \(N\ge H+t\). In the first \(H+q\)
+coordinates take every coordinate \(H\)-space exactly once.
+For each one, the wedge of its complementary \(q\) axes survives
+its own quotient and is killed by all other quotients. Thus every
+space is retained in every ordering. This attains the list bound
+in (2). The bound on \(\dim A\) is a separate matter.
+
+For \(t=2\) the sharper span bound is attained by this selection
+rule as well, in sufficiently large dimension. Start with \(H\)
+axes. At the step with destination \(j=H-1,\ldots,0\), keep the
+first \(j\) of those axes and append \(H-j\) previously unused
+axes. The intersection drops to \(j\) each time and the span
+grows by exactly \(H-j\). No lower bound on the space used by
+every possible algorithm follows.
+
+\heading{Relation to the literature}
+The triangular independence argument is part of the exterior
+algebra approach to set pairs. The algorithm here uses it one
+degree below the requested kernel. The second pass and the factor
+formula explain what that lower-degree selection preserves.
+
+\nextpage{5. An optimal bound for a list of original constraints}
+The first-pass bound in (2) concerns degree \(t-1\).
+A different question asks for a sublist of original constraints
+that certifies the entire degree-\(t\) kernel. There is an exact
+worst-case answer if the ambient dimension may vary.
+
+\result{\textbf{Theorem 2.}
+Every list has a sublist of size at most \(\binom{H+t}{H}\)
+with the same degree-\(t\) kernel. For \(H\ge1\) and
+\(N\ge H+t\) this bound can be necessary. The two-pass algorithm
+can output such a sublist and keep its smaller working space \(A\).}
+
+\lead{Proof.}
+Place the retained constraints first in their original order.
+The witness of degree \(t-1\) for each of them extends to a
+degree-\(t\) witness. Indeed the quotient has dimension at least
+\(t\). Extending a nonzero coordinate in that quotient preserves
+nonvanishing, while wedging preserves all earlier constraints.
+
+During the second pass process each omitted constraint in turn.
+Append it to the certificate only if it shrinks the current
+purely local kernel in \(\bigwedge^t A\). A tensor witnessing
+this strict drop is already a degree-\(t\) witness in \(V\)
+against the appended constraint, killed by the whole preceding
+certificate. Local redundancies persist under later intersections.
+The complementary pieces in (3) were secured in the first pass.
+Thus the final certificate gives exactly the desired kernel.
+
+Every constraint in the combined ordered list has a triangular
+witness in the same degree \(t\). Apply the projection argument
+of (2) once to the whole list with \(q=t\). This gives the stated
+bound without adding two separate binomial estimates.
+For a zero constraint its singleton suffices. For an empty
+reduced list take the empty certificate.
+
+For sharpness take all coordinate \(H\)-spaces in the first
+\(H+t\) axes. The wedge on the \(t\) complementary axes survives
+the quotient of its own space alone. Dropping any one of these
+spaces changes the intersection.\done
+
+\lead{Example.}
+At \(H=4,t=2\), the local span needs at most 14 directions,
+while some inputs require 15 original constraints in every
+certificate. These two counts refer to different objects.
+
+\bib{1}{A. Scott and E. Wilmer, \emph{Combinatorics in the exterior
+algebra and the Bollob\'as Two Families Theorem}.
+\url{https://arxiv.org/abs/1907.06019}}
+\bib{2}{F. V. Fomin, D. Lokshtanov, F. Panolan and S. Saurabh,
+\emph{Efficient computation of representative sets with applications
+in parameterized and exact algorithms}.
+\url{https://arxiv.org/abs/1304.4626}. The witness bound is an
+exterior independence argument. The extra assertion is its
+compatibility with the smaller first-pass span.}
+
+
+\paper{4}{Moments under reparametrization}{SYMBOLIC COMPUTATION}
+{Recovering moments after an unknown\\change of variable}
+\abstractnote{Two consecutive powers of a common series are observed
+through a linear functional and interleaved into a single series.
+A derivative quotient removes the unknown reparametrization. For a
+nondegenerate moment algebra of dimension at most \(s\), exactly
+\(4s\) initial scalar positions suffice in the worst case, for every
+\(s\ge2\). The lower bound already holds for extracting one
+coefficient under a degree gap.}
+
+\heading{1. The observation model}
+Let \(K\) be a field and \(s\ge2\). Put \(M=2s-2\). For \(R\ge M\)
+assume that \((R+1)R\cdots(R-M+1)\ne0\) in \(K\).
+Let \(H\) be monic of degree \(1\le t\le s\) with \(H(0)\ne0\).
+In \(\mathcal A=K[T]/(H)\), use the same letter for the class of \(T\).
+Take a linear functional \(\Lambda\) such that
+\((u,v)\mapsto\Lambda(uv)\) is nondegenerate. Write
+\[
+ \mu_j=\Lambda(T^j),\quad f(Y)=\Lambda\big(T(1+TY)^R\big),\quad
+ g(Y)=\Lambda\big((1+TY)^{R+1}\big).
+\]
+The functional is applied coefficientwise. For an unknown
+\(A\in ZK[[Z]]\) with \(A'(0)\ne0\), the observation is
+\[
+ P(X)=F(X^2)+XG(X^2),\qquad F=f(A),\quad G=g(A).
+\]
+The dimension, the algebra, the functional and the change of
+variable are hidden. The order bound and exponent are known.
+
+\result{\textbf{Theorem 1.} In this model \(P\bmod X^{4s}\)
+determines all the moments. For every admissible \(K,R,s\)
+a prefix of length \(4s-1\) can be insufficient, even when
+\(A\) is a polynomial.}
+
+For distinct nonzero \(z_i\) and nonzero weights \(v_i\), the
+functional \(\Lambda(q)=\sum_i v_i q(z_i)\) on the quotient by
+\(\prod_i(T-z_i)\) satisfies the hypotheses by interpolation.
+The argument below also allows nonreduced algebras.
+
+\nextpage{2. Precision after the leading zeros}
+Multiplication by \(T\) is invertible, so \(T,\ldots,T^t\) are
+a basis. Their images under \(\Lambda\) cannot all vanish.
+The first \(t\) binomial factors of \(f\) are nonzero by assumption,
+and composition with \(A\) preserves order. Hence
+\(d=\ord_Z F\le t-1\).
+The identities
+\[
+ g'=(R+1)f,\quad G'=(R+1)A'F,\qquad
+ U=\frac{(R+1)(F/Z^d)}{G'/Z^d}=\frac1{A'}                          \tag{1}
+\]
+give a quotient of series with invertible denominator.
+The observed prefix supplies \(F,G\) through degree \(M+1\),
+so we know \(U\) only modulo \(Z^{M-d+1}\).
+This loss of \(d\) positions matters if \(F(0)=0\).
+
+\lead{Lemma 2.}
+Choose the polynomial representative \(\widetilde U\) of this
+truncation. Define
+\[
+ V_0=F\bmod Z^{M+1},\qquad
+ V_{j+1}=\frac{\widetilde U V_j'}{R-j}\bmod Z^{M-j},\quad 0\le j<M.
+\]
+Then \(\mu_0=G(0)\) and \(\mu_{j+1}=V_j(0)\) for \(0\le j\le M\).
+
+\lead{Proof.}
+Put \(T_j=f^{(j)}(A)/(R)_j\), using the falling factorial
+\((R)_j\) and \((R)_0=1\). We have
+\(T_{j+1}=UT_j'/(R-j)\) and \(\ord T_j\ge\max(0,d-j)\).
+Inductively assume \(V_j-T_j=O(Z^{M-j+1})\).
+Differentiating loses at most one position.
+The other contribution to the error satisfies
+\[
+ \ord\big((\widetilde U-U)T_j'\big)
+ \ge M-d+1+\max(0,d-j-1)\ge M-j .
+\]
+This proves the induction. The expansion
+\(f(Y)=\sum_i\binom Ri\mu_{i+1}Y^i\) gives the claimed values.\done
+
+\heading{3. Passing from moments to a recurrence}
+Write \(B_j=(\mu_{a+b})_{0\le a,b<j}\). We now have the first
+\(2s\) moments. The matrix \(B_t\) represents the nondegenerate
+pairing in the power basis, and \(B_s\) factors through this
+\(t\)-dimensional algebra. Therefore \(\rank B_s=t\), even if
+some smaller leading minors vanish. This is the classical Hankel
+step in moment reconstruction [1,2].
+
+\nextpage{4. A distant coefficient}
+Writing \(H=T^t+\sum_{j<t}h_jT^j\), recover the coefficients by
+\[
+ B_t(h_0,\ldots,h_{t-1})^{\mathsf T}
+       =-(\mu_t,\ldots,\mu_{2t-1})^{\mathsf T}.
+\]
+The true relation solves this invertible system. For any \(a\ge0\),
+reduce \(T^a\) modulo \(H\) by repeated squaring.
+Applying the recovered functional in the power basis gives
+\(\mu_a\). No factorization or root extraction is required.
+
+\lead{Corollary 3.}
+Suppose \(A(Z)=Z^N+B(Z)\), where \(B(0)=0,\ B'(0)\ne0\)
+and \(\deg B\le b<N\). For \(0\le j\le R\) satisfying
+\((R-j+1)b<N\), we have
+\[
+             [X^{2Nj}]P(X)=\binom Rj\mu_{j+1}.                     \tag{2}
+\]
+In a term of \(A^i\) using \(a<j\) high factors, the degree is
+at most \((j-1)N+(R-j+1)b<jN\). Terms with \(a>j\)
+start too high. For \(a=j\), each remaining factor \(B\)
+raises the order strictly. Only \(i=a=j\) contributes.
+At \(j=0\) use the constant coefficient.\done
+
+\lead{Cost and scope.}
+With classical polynomial arithmetic the quotient and the \(M\)
+derivative steps use \(O(s^3)\) field operations, including the
+Hankel solve. A further moment costs \(O(s^2\log(a+2))\).
+If \(P\) is supplied by a division-free circuit of length \(L\),
+evaluation modulo \(X^{4s}\) costs \(O(Ls^2)\).
+The cost of computing the scalar \(\binom Rj\) must be added
+for (2). The prefix does not certify the input promise.
+
+\heading{5. Sharpness in dimension at least three}
+Work over \(\mathbb Q\) and fix \(s\ge3\), \(R=M\). For a nonzero
+parameter \(u\) take \(H=T^s-u\) and let \(\Lambda\) extract
+the coefficient of \(T^{s-1}\) in the reduced representative.
+The pairing matrix is anti-diagonal with ones. Through index
+\(2s-1\) the only nonzero moments are
+\(\mu_{s-1}=1,\ \mu_{2s-1}=u\).
+Set \(d=s-2\) and \(c=\binom Rd\). Then
+\(f_u(Y)=cY^d+uY^M\), while \(g_u\) has just the exponents
+\(s-1\) and \(2s-1\).
+
+\nextpage{6. Two prefixes that agree until the last position}
+Choose distinct nonzero parameters \(u,v\) and \(N>(R+1)(s+1)\).
+Use the changes
+\[
+ A_u=Z^N+Z,\qquad A_v=Z^N+Z+\eta Z^{s+1},
+ \qquad \eta=\frac{u-v}{dc}.
+\]
+The extra term in \(cA_v^d\) first appears in degree \(d+s=M\)
+and adds \(dc\eta\), cancelling the difference between \(u\)
+and \(v\). The next possible modified degree is \(M+s\).
+Thus the two even lists agree through degree \(M+1\).
+The odd lists agree through \(M\), since their first possible
+difference is at degree \(2s-1\). The observations agree through
+\(X^{4s-2}\), but (2) at \(j=M\) gives \(u\) and \(v\).
+This construction does not use a splitting field.
+
+\heading{7. The exceptional rank-two construction}
+The preceding change divides by \(s-2\). At \(s=2\), use \(R=2\)
+and \(H=T^2-uT-1\), with \(\mu_0=1,\ \mu_1=0\).
+The pairing matrix is the identity since \(\mu_2=1\).
+The next moment is \(\mu_3=u\). Hence
+\[
+ f_u=2Y+uY^2,\qquad g_u=1+3Y^2+uY^3 .
+\]
+For \(N>9\) take
+\[
+ A_u=Z^N+Z-\tfrac u2 Z^2+\tfrac{u^2}{2}Z^3.
+\]
+Expanding only through degree three gives
+\[
+ f_u(A_u)=2Z+O(Z^4),\qquad
+ g_u(A_u)=1+3Z^2-2uZ^3+O(Z^4).
+\]
+Consequently the first seven scalar positions are independent
+of \(u\), and the eighth separates any two choices. Formula (2)
+at \(j=2\) gives \(u\). This finishes the lower bound for
+every \(s\ge2\) in characteristic zero at \(R=M\).\done
+
+\nextpage{8. Sharpness for every admissible exponent and field}
+We extend the preceding examples to arbitrary \(R\ge M\)
+under the assumption on the falling product in Section 1.
+In positive characteristic this assumption implies \(p>M+1\)
+because \(M+1\) consecutive integers avoid zero modulo \(p\).
+Write \(c_i=\binom Ri\), with \(c_i=0\) for \(i>R\).
+Every \(c_i\) for \(0\le i\le M\) is nonzero.
+Choose distinct \(u,v\in K^\times\), possible also over the
+smallest eligible fields.
+
+\lead{Dimensions at least three.}
+Use the same quotient \(T^s-u\) and coefficient functional.
+The two truncated series satisfy
+\[
+ f_u(Y)=c_d Y^d+c_M uY^M+O(Y^{M+2}),\qquad
+ g_u(Y)=\binom{R+1}{s-1}Y^{s-1}+O(Y^{M+1}),
+\]
+where \(d=s-2\). The missing term of degree \(M+1\) in the
+first line uses \(\mu_{2s}=0\), by reduction modulo \(H\).
+Use the same pair of changes as in Section 6 with
+\[
+                   \eta=\frac{c_M(u-v)}{d c_d}.
+\]
+The perturbation in the first leading term occurs at \(d+s=M\)
+and then only at degree at least \(M+s\). The first possible
+perturbation in \(g_u\) occurs at \(s-1+s=M+1\).
+The prefix of length \(4s-1\) is identical in the two cases.
+
+\lead{Dimension two.}
+Use the algebra of Section 7. Modulo \(Y^4\) the series are
+\[
+ f_u=RY+c_2uY^2+c_3(u^2+1)Y^3,\quad
+ g_u=1+\binom{R+1}2Y^2+\binom{R+1}3uY^3 .
+\]
+Choose \(A_u=Z^N+Z+aZ^2+bZ^3\) with
+\[
+ a=-c_2u/R,\qquad b=-\big(2a c_2u+c_3(u^2+1)\big)/R .
+\]
+Then \(F=RZ+O(Z^4)\). The coefficient of \(Z^3\) in \(G\)
+is \(-R(R-1)(R+1)u/3\), and all earlier coefficients are fixed.
+The same prefix equality follows.
+
+In both constructions choose \(N>(R+1)(s+1)\). Formula (2)
+at \(j=M\) yields \(c_M u\) or \(c_M v\). The promised
+coefficient differs although the shorter prefix agrees.
+Together with the reconstruction this proves the sharp threshold
+for each allowed field and exponent.\done
+
+\bib{1}{B. Mourrain, \emph{Polynomial-exponential decomposition from
+moments}. \url{https://arxiv.org/abs/1609.05720}}
+\bib{2}{D. Batenkov and Y. Yomdin, \emph{On the accuracy of solving
+confluent Prony systems}. \url{https://arxiv.org/abs/1106.1137}}
+
+
+\paper{5}{Rigidity at the degree bound}{ARITHMETIC COMPLEXITY}
+{Rigidity of univariate circuits\\at the degree bound}
+\abstractnote{Fix a polynomial of degree \(2^k\) over a field of
+characteristic different from two. All rational straight-line programs
+producing it with \(k\) products or quotients have the same intermediate
+spaces. We give an exact
+membership test involving polynomials in one variable of degree at
+most four. With one additional operation, even minimum programs
+can have a projective line of distinct flags.}
+
+\heading{1. The model}
+Start with \(1,X\) over a field \(F\) of characteristic different
+from two. All \(F\)-linear combinations of available rational
+functions are free. Charge one operation to adjoin a product or
+a quotient with nonzero denominator. Equalities are in \(F(X)\).
+Let \(S_i\) be the span after \(i\) operations, \(S_0=\Span(1,X)\).
+A flag is the whole sequence of these spaces.
+
+\lead{Degree lemma.}
+After \(i\) operations all functions have a common denominator
+and numerators of degrees at most \(2^i\), including the denominator
+in this bound. Given operands \(A/D,B/D\), use \(D^2\) for a
+product and \(DB\) for a quotient. The new numerators are \(AB\)
+and \(AD\), respectively. Rescale earlier numerators. This proves
+the bound by induction.
+
+For \(f\in F[X]\) of degree \(2^k\), \(k\ge1\), fewer than \(k\)
+operations are impossible. If the last division occurs at step
+\(i\), its value \(A/B\) has pole order at infinity at most
+\(2^{i-1}\), as do all earlier values. Subsequent products at
+most double the maximum pole order, giving at most \(2^{k-1}\).
+Thus equality at \(k\) requires only products, each doubling
+the maximum degree.
+
+\result{\textbf{Theorem 1.} For such an \(f\), every minimum
+program of length \(k\), if any, has the same flag. Its existence
+can be decided by triangular linear reductions and tests of
+univariate equations of degree at most four over \(F\).}
+
+The input model matters. A dense polynomial of degree \(2^k\)
+already has exponentially many coefficient positions as a function
+of \(k\). The theorem makes no general succinct-input runtime claim.
+
+\nextpage{2. The forced flag}
+Normalize \(q_k=(f-f(0))/\lc(f)\).
+For \(i=k-1,\ldots,0\), set \(d=2^i\). There is a unique monic
+\(q_i\) of degree \(d\), with zero constant, for which
+\[
+                   r_i=q_{i+1}-q_i^2,\qquad \deg r_i\le d.        \tag{1}
+\]
+Match the coefficients at \(2d-1,\ldots,d+1\) successively.
+Each new coefficient enters with multiplier two. In particular
+\(q_0=X\). This leading-coefficient calculation is related to
+the normalization used in polynomial decomposition [1].
+
+\lead{Necessity.}
+Suppose \(q_{i+1}\) lies in the actual span at step \(i+1\).
+Both operands have degree \(d\). Normalize them to monic
+polynomials \(A,B\), so \(q_{i+1}-AB\in S_i\).
+Their difference lies in \(S_{i-1}\), with \(S_{-1}=F\), since
+each step has just one new leading degree.
+Put \(h=(A+B)/2,\ v=(A-B)/2\). Then
+\[
+ AB=h^2-v^2,\qquad \deg v^2\le d .
+\]
+Removing \(h(0)\) changes the square only through degree \(d\).
+Uniqueness in (1) gives \(q_i=h-h(0)\). Descending induction
+shows that
+\[
+                   S_i=\Span(1,q_0,\ldots,q_i).
+\]
+The dimensions agree because all displayed leading degrees
+are different.
+
+Removing the constant part of \(v\) changes \(v^2\) by an element
+of \(S_i\). Consequently each of the following sets is nonempty,
+with the empty span interpreted as zero,
+\[
+ W_i=\{w\in\Span(q_0,\ldots,q_{i-1}):r_i+w^2\in S_i\}.             \tag{2}
+\]
+
+\lead{Sufficiency.}
+Take one \(w\) from each \(W_i\). In ascending order, adjoin
+\((q_i+w)(q_i-w)\), then add \(r_i+w^2\) using only its
+coordinates in the known span. This produces \(q_{i+1}\).
+The choices at different stages are independent, and the final
+normalization is free. The argument distinguishes uniqueness of
+the spaces from uniqueness of the operands.
+
+\nextpage{3. Reducing the test to quartics}
+For stage \(i\) use the direct sum
+\[
+ V_i=S_i\ \oplus\!\!\bigoplus_{0\le a<b<i} Fq_aq_b .
+\]
+The leading degrees are zero, powers of two, and sums of two
+distinct powers of two. Descending cancellation therefore gives
+a membership test and unique coordinates.
+Process the stages in increasing order and reject if \(r_i\notin V_i\).
+Otherwise let \(C_i\) be its pair coordinates modulo \(S_i\),
+using zero extension in later spaces. Write \(E_{ab}\) for a
+unit pair coordinate.
+
+For \(b<i\), \(q_b^2=q_{b+1}-r_b\), so \(q_b^2\) contributes
+\(-C_b\) in the pair coordinates. This proves the validity of
+the rejection test by induction and changes (2), for
+\(w=\sum_{a<i}w_aq_a\), into
+\[
+ C_i+2\sum_{a<b<i}w_aw_b E_{ab}-\sum_{b<i}w_b^2 C_b=0 .           \tag{3}
+\]
+In particular a square of an earlier generator cannot in general
+be discarded.
+
+\lead{The charts.}
+The zero vector works precisely when \(C_i=0\).
+For a nonzero solution let \(s\) be the largest index with
+\(w_s\ne0\). Entries of \(C_i\) with second index above \(s\)
+must vanish. Since \(C_s\) has only lower indices, row \(s\) forces
+\[
+ w_s=t\ne0,\qquad d_a=-C_i[a,s]/2,\qquad w_a=d_a/t\quad(a<s).
+\]
+Writing \(u=t^2\), the remaining equations multiplied by \(u\)
+are
+\[
+ -u^2 C_s+u C_i^{<s}
+ +2\sum_{a<b<s}d_a d_b E_{ab}-\sum_{a<s}d_a^2 C_a=0.              \tag{4}
+\]
+Here \(C_i^{<s}\) keeps pairs with second index below \(s\).
+Every step is reversible for \(t\ne0\). Substituting \(t^2\)
+leaves equations of degree at most four in \(t\).\done
+
+\lead{Finite fields.}
+Over \(\FF_q\), let \(g(t)\) be the gcd of these equations in \(t\),
+or zero if all vanish. The number of parameters in this chart
+is \(\deg\gcd(g(t),t^{q-1}-1)\). For \(g=0\) it is \(q-1\).
+Otherwise binary powering modulo \(g\) suffices for nonconstant
+\(g\). This counts normalized choices only, with no scan of the field.
+
+\nextpage{4. One more gate destroys rigidity}
+\result{\textbf{Theorem 2.}
+For every \(k\ge4\), the polynomial
+\(f=X^{2^k}+X^3+X^5\) has minimum length \(k+1\).
+There are at least \(|\PP^1(F)|\) minimum flags. Any two in
+this family differ at every index from \(3\) through \(k+1\).}
+
+\lead{Lower bound.}
+Write \(N=2^k,\ D=N/2\). If length \(k\) were possible, (1)
+would force pure powers through degree \(D\), since
+\(\deg(f-X^N)\le D\). In the last step \(X^3+X^5\) would have
+to equal \(-w^2\) modulo the pure-power span. If \(a,b,c\)
+are the coefficients of \(X,X^2,X^4\) in \(w\), degrees
+\(3,5,6\) would require
+\[
+                    -2ab=1,\quad -2ac=1,\quad -2bc=0.
+\]
+Unique binary supports exclude contributions from larger powers.
+The three equations are inconsistent.
+
+\lead{Construction.}
+Compute \(X^2,X^4\). Use one product to adjoin
+\[
+ g_t=X(X^2+tX^4)\quad(t\in F),\qquad g_\infty=X X^4 .
+\]
+Continue squaring from \(X^4\) through \(X^D\).
+For finite \(t\) take \(e=4,\ b=(t-1)/2\), and at infinity take
+\(e=2,\ b=-1/2\). Set \(w=X+bX^e\). One last product gives
+\[
+ f=(X^D+w)(X^D-w)+g_t+X^2+b^2 X^{2e}.
+\]
+All the corrections are available even at \(k=4\).
+The count is \(k+1\).
+
+Projecting onto the coefficients of degrees three and five gives
+the lines \(F(1,t)\) or \(F(0,1)\) after every step from three
+through \(k\). Intersecting the final span with polynomials of
+degree \(<N\) recovers the penultimate space. Hence the final
+spaces also differ.\done
+
+\heading{Scope}
+These tests concern a formal polynomial and an exact budget.
+A function prescribed only on a finite grid can have several
+polynomial representatives, and additional paid operations
+permit different degree patterns.
+
+\nextpage{5. How many normalized choices can a gate have?}
+Here a choice is the vector \(w\) in (2). We count \(w\) and
+\(-w\) separately when they differ. Distinct choices can describe
+the same product. Constants in the difference of the operands
+have already been removed.
+
+\result{\textbf{Proposition 3.}
+Suppose all preceding stages are feasible and \(r_i\in V_i\).
+If \(C_i=0\), then \(W_i\) is the union of the origin and the
+coordinate lines \(F q_s\) with \(s<i\) and \(C_s=0\).
+If \(C_i\ne0\), write \(h\) for the largest second index of a
+nonzero pair entry of \(C_i\). Then one of the following holds.
+Either \(|W_i|\le 4+2(i-1-h)\), or \(W_i\) is the disjoint
+union of one copy of \(F^\times\) in the chart \(s=h\) and at
+most \(2(i-1-h)\) further points. Equation (4) distinguishes
+these descriptions by a polynomial identity test.}
+
+\lead{Proof.}
+If the residual vanishes, in the chart \(w_s=t\ne0\) each
+\(d_a\) is zero. Equation (4) becomes \(-t^4 C_s=0\).
+This gives exactly the stated lines and the separately tested origin.
+
+Suppose now that \(C_i\ne0\). A chart below \(h\) cannot work.
+In a chart above \(h\), the vector of all \(d_a\) vanishes,
+and (4) requires \(C_i=t^2 C_s\). At most two values of \(t\)
+work. In the chart \(s=h\), the linear term in \(u\) is
+\(C_i^{<h}\) and the quadratic coefficient is \(-C_h\).
+If either is nonzero then at most four values of \(t\) work.
+
+There is one exceptional case to check. If \(C_i^{<h}=C_h=0\)
+and the constant vector in (4) vanishes, then \emph{every}
+\(t\ne0\) works in the chart \(s=h\). For example a single
+nonzero pair \(C_i[0,1]\) has this property. Thus this chart
+must be tested for an identity before making a finite count.
+When it is an identity the nonzero parameter itself is a
+bijection onto the chart, by (3). This proves the alternatives.\done
+
+\lead{Example.}
+Take \(f=X^8+X^3\). The flag begins with \(X,X^2,X^4\).
+At \(i=2\) the only nonzero pair residual is \(C_2[0,1]=1\).
+Every \(w=tX^2-X/(2t)\) with \(t\ne0\) works, since
+\(X^3+w^2=t^2X^4+X^2/(4t^2)\).
+The intermediate spaces are unique while the normalized choices
+vary over a whole punctured line.
+
+\bib{1}{D. Kozen and S. Landau, \emph{Polynomial decomposition
+algorithms}. \url{https://www.cs.cornell.edu/~kozen/Papers/poly.pdf}}
+
+
+\paper{6}{Joint and separate labels}{COMBINATORICS}
+{Joint and separate labels for\\subspace sums on odd cycles}
+\abstractnote{A receiver observes one vector sum per label and must
+recover every summand. We exhibit a family for which joint labels
+require exactly \(3^n\) sums for blocks of length \(n\), over every
+field. Separate edge and direction labels incur an exponential loss.
+We classify the optimal single-copy choices, compute the exact
+finite-block direction cost and obtain the separate rate on a pentagon.}
+
+\heading{1. The observation model}
+Let \((V_i)_{i\in I}\) be nonzero subspaces of a finite-dimensional
+space \(V\) over \(K\). The unknowns are arbitrary \(v_i\in V_i\),
+all present simultaneously. A label assignment \(c:I\to[q]\)
+supplies
+\[
+           y_a=\sum_{i:c(i)=a}v_i,\qquad 1\le a\le q.
+\]
+Write \(q_n\) for the minimum number of labels for the family of
+all \(n\)-fold products \(V_{i_1}\otimes\cdots\otimes V_{i_n}\)
+in \(V^{\otimes n}\). Each word has its own arbitrary vector.
+We count sums, independently of the work of forming them.
+
+\lead{Recovery criterion.}
+For each label its subspaces must form an internal direct sum.
+Otherwise a nontrivial relation gives the same received vectors
+as the zero input. Conversely a direct sum has a linear inverse
+on its image. In particular
+\[
+                 q_n(\dim V)^n\ge\left(\sum_i\dim V_i\right)^n.   \tag{1}
+\]
+Taking product assignments shows \(q_{n+m}\le q_n q_m\).
+
+\heading{2. The odd cycle}
+Use an odd \(h\ge5\) and cyclic indices in \(\ZZ/h\ZZ\).
+In \(K^h\) put \(P_i=\Span(e_i,e_{i+1})\).
+In \(K^2\) take the lines generated by
+\[
+         w_0=(1,0),\quad w_1=(0,1),\quad w_2=(1,1).
+\]
+Our \(3h\) subspaces are \(P_i\otimes K w_j\) in
+\(K^h\otimes K^2\). For separate labels a word receives
+\((a(i_1,\ldots,i_n), b(j_1,\ldots,j_n))\). We count the product
+of the range sizes. Joint labels may depend on both words.
+
+\nextpage{3. Joint optima and their classification}
+\result{\textbf{Theorem 1.} For all \(n\ge1\), \(q_n=3^n\).
+Every optimal assignment with three named labels at \(n=1\)
+has the form
+\[
+ c(i,j)=\epsilon j+a_i\bmod 3,\qquad
+ \epsilon=\pm1,\quad a_i\ne a_{i+1}.
+\]
+There are \(2(2^h-2)\) such assignments.}
+
+\lead{Construction.}
+Choose a proper coloring of the cycle with three colors.
+For example alternate 0 and 1 through edge \(h-2\), then use 2.
+At each vertex and each label, the two incident edges supply
+two different directions. Every such pair is a basis, also in
+characteristic two. Solving independently at each vertex gives
+a linear inverse. Tensor products of these assignments give
+\(3^n\) labels, meeting the dimension bound (1).
+
+\lead{Necessity.}
+For one label, let \(m_i\) count its directions on edge \(i\).
+At a vertex each of the three labels can hold at most two
+independent scalars, and six scalars must fit. Thus
+\(m_{i-1}+m_i=2\). Going around an odd cycle forces \(m_i=1\).
+Each edge therefore permutes the three labels. Every permutation
+of three residues has the form \(\epsilon_i j+a_i\).
+Opposite signs on adjacent edges would give equality for one
+\(j\), repeating a direction. The signs must agree and adjacent
+offsets differ. There are two signs. The coloring count is
+\(\operatorname{tr}((\mathbf 1\mathbf 1^{\mathsf T}-I_3)^h)
+=2^h-2\), by the eigenvalues \(2,-1,-1\) over the reals.\done
+
+\heading{The pentagon with positive sign}
+\begin{center}
+\begin{tabular}{@{}crrrr@{}}
+\toprule
+Edge \(i\) & Offset \(a_i\) & \(j=0\) & \(j=1\) & \(j=2\)\\\midrule
+0&0&0&1&2\\
+1&1&1&2&0\\
+2&0&0&1&2\\
+3&1&1&2&0\\
+4&2&2&0&1\\\bottomrule
+\end{tabular}
+\end{center}
+At vertex zero the edges are 4 and 0. For label zero their
+directions are \(w_1,w_0\), yielding \((v,u)\) from a pair
+\((u,v)\). Labels one and two yield \((u,v-u)\) and \((u-v,v)\),
+respectively, from their own pairs.
+
+\nextpage{4. The exact contribution of direction labels}
+Let \(A_n\) and \(B_n\) be the separate minima for the \(P_i\)
+and the three lines, respectively. Then \(q_n^{\rm sep}=A_nB_n\).
+Indeed, fixing either word and tensoring with a fixed nonzero
+vector preserves dependence in the other family. Conversely,
+tensoring two direct-sum decompositions gives a direct-sum
+decomposition for every pair of labels.
+
+\result{\textbf{Theorem 2.}
+For every field and every block length,
+\[
+                         B_n=\ceil{(3/2)^n}.
+\]}
+\lead{Proof.}
+Regard the \(3^n\) generator words as the ground set of a vector
+matroid of rank \(2^n\). In each coordinate choose two of the
+three vectors uniformly and independently. The product of these
+pairs is a basis. For any subset \(Y\) of words its intersection
+with that basis has expectation \(|Y|(2/3)^n\), and every such
+intersection is independent. Hence
+\[
+                     |Y|\le (3/2)^n\rank(Y).
+\]
+By the matroid partition theorem of Edmonds [1], the words
+can be partitioned into \(\ceil{(3/2)^n}\) independent sets.
+The whole ground set gives the matching lower bound.\done
+
+\lead{A uniform case.}
+The same proof works for a family of \(m\) nonzero vectors
+of rank \(b\) admitting a distribution on bases in which every
+vector occurs with probability \(b/m\). The exact cost of
+partitioning the product words is \(\ceil{(m/b)^n}\).
+No assumption of linear independence for every \(b\)-subset
+is needed.
+
+\heading{5. The edge contribution}
+Put \(\beta=\cos(\pi/h)\). We show
+\[
+                      A_n\ge (1+1/\beta)^n .                      \tag{2}
+\]
+The edge supports are coordinate sets. Words sharing a label
+must have disjoint product supports. We apply the odd-cycle
+orthogonality argument of Lov\'asz [2]. Its real vectors bound a
+combinatorial property of the supports for every original field.
+If \(A\) is the cycle adjacency matrix, its eigenvalues are
+\(2\cos(2\pi j/h)\), so \(I+A/(2\beta)\) is positive semidefinite.
+Choose real unit vectors \(u_i\) with this Gram matrix.
+
+\nextpage{6. An exponential gap at every block length}
+Distinct nonneighbors have orthogonal vectors. The Gram matrix
+has constant row sum \(r=1+1/\beta\). The unit vector
+\(v=(\sum_i u_i)/\sqrt{hr}\) has
+\(|\langle v,u_i\rangle|^2=r/h\).
+Within one label class each pair of distinct words has a
+coordinate with disjoint edges. Thus their product vectors
+are orthonormal. Their squared inner products with \(v^{\otimes n}\)
+are all \((r/h)^n\), so a class has at most \((h/r)^n\) words.
+Covering \(h^n\) words proves (2). In particular
+\[
+ \frac{q_n^{\rm sep}}{q_n}\ge
+ \left(\frac{1+1/\cos(\pi/h)}{2}\right)^n>1 .
+\]
+
+\lead{Exact rate for \(h=5\).}
+Now \(r=\sqrt5\). For two edge coordinates use the label
+\(i_1+2i_2\bmod5\). Overlap in both coordinates requires each
+difference to lie in \(\{-1,0,1\}\) modulo five. Equality of
+labels then forces both differences to vanish, since the integer
+weighted sum has magnitude at most three. Hence \(A_2=5\).
+For \(n=2a\) this gives \(A_n=5^a\). For \(n=2a+1\), append
+a single three-coloring to obtain \(A_n\le3\cdot5^a\).
+These bounds yield the rates below.
+\begin{center}
+\begin{tabular}{@{}lrrr@{}}
+\toprule
+Pentagon & One copy & Two copies & Limit of \(n\)-th roots\\\midrule
+Edges &3&5&\(\sqrt5\)\\
+Directions &2&3&\(3/2\)\\
+Separate labels &6&15&\(3\sqrt5/2\)\\
+Joint labels &3&9&\(3\)\\\bottomrule
+\end{tabular}
+\end{center}
+
+The distinction is between two restrictions on deterministic
+labels. Allowing an arbitrary linear encoding across labels
+would change the model. The dimension argument alone does not
+give the separate bound.
+
+\nextpage{7. The direction count for arbitrary vector families}
+We can dispense with the uniform basis hypothesis in Section 4.
+Let \(E\) be a finite nonempty list of nonzero vectors over a
+field. Treat repeated vectors as distinct indices. For \(Y\)
+a sublist let \(r(Y)\) be its span dimension. Define the maximum
+density
+\[
+             \rho(E)=\max_{\varnothing\ne Y\subseteq E}|Y|/r(Y).
+\]
+Write \(E\otimes F\) for the list of all tensor products of
+one vector from each list, over their common ground field.
+
+\result{\textbf{Theorem 3.}
+For two such lists \(\rho(E\otimes F)=\rho(E)\rho(F)\).
+Consequently the minimum number of independent classes for
+\(E^{\otimes n}\) is \(\ceil{\rho(E)^n}\) at every \(n\ge1\).}
+
+\lead{Proof.}
+For the lower bound take sublists attaining both maxima.
+Their product spans the tensor product of their spans, so its
+dimension is the product of the dimensions. Its density is the
+product of the two densities.
+
+Write \(\rho(E)=a/b\) with positive integers \(a,b\).
+Replace every index of \(E\) by \(b\) identical copies.
+Any sublist with underlying indices \(Y\) has at most
+\(b|Y|\le a r(Y)\) members. By Edmonds' theorem the enlarged
+list partitions into \(a\) independent sets. Empty classes may
+be added. A uniformly chosen class, projected to the original
+indices, is independent and contains each index with probability
+\(b/a\), since two copies cannot lie in the same class.
+
+Choose such independent sets independently for \(E\) and \(F\).
+Their product is independent. For a sublist \(Z\) of the product,
+the expected intersection size is
+\(|Z|/(\rho(E)\rho(F))\), at most \(r(Z)\). This proves the upper
+bound. Iteration and a final application of Edmonds' theorem
+give the integer assertion.\done
+
+\lead{Why the maximum matters.}
+For the three indexed vectors \(e_1,e_1,e_2\), the whole-list
+ratio is \(3/2\), but the repeated pair has density two. The
+direction cost is exactly \(2^n\). The distribution used in the
+proof need not be supported on bases.
+
+\bib{1}{J. Edmonds, \emph{Minimum partition of a matroid into
+independent subsets}, J. Res. Natl. Bur. Standards 69B (1965).
+\url{https://nvlpubs.nist.gov/nistpubs/jres/69B/jresv69Bn1-2p67_A1b.pdf}}
+\bib{2}{L. Lov\'asz, \emph{On the Shannon capacity of a graph},
+IEEE Trans. Inform. Theory 25 (1979).
+\url{https://doi.org/10.1109/TIT.1979.1055985}}
+\bib{3}{K. Devriendt and R. Mulas, \emph{Uniform density in matroids,
+matrices and graphs}. \url{https://arxiv.org/abs/2306.15267}.
+Uniform density is the case in which the full list attains the
+maximum. The product argument uses representability over a
+common field.}
+
+
+\paper{7}{Unitary invariants}{INVARIANT THEORY}
+{An exact separating degree for\\three-factor unitary invariants}
+\abstractnote{We construct a finite family of unit tensors with
+identical one-factor marginals of simple spectrum. All local
+unitary polynomial invariants agree below a specified exponential
+bidegree. A single contraction separates the entire family at that
+bidegree. The proof uses a one-dimensional lattice of integral
+relations and an explicit choice of rational squared weights.}
+
+\heading{1. The separation problem}
+Let \(m\ge2,\ N\ge1\). Take complex Hilbert spaces of dimensions
+\((2m+2)N,(2m+2)N,(m+3)N\). The three unitary groups act
+independently. A polynomial of bidegree \((r,s)\) has degree \(r\)
+in the entries of the tensor and \(s\) in the conjugate entries.
+Common phases force \(r=s\) for any nonzero bihomogeneous invariant.
+
+\result{\textbf{Theorem 1.}
+There is a linear isometry from \(\CC^{2N}\) taking the vectors
+\(N^{-1/2}\sum_{z=1}^N e_{z,b_z}\), \(b\in\{0,1\}^N\), to tensors
+\(T_b\) with the following properties.
+\begin{itemize}
+\item All three one-factor marginals are fixed diagonal matrices
+with simple spectra.
+\item Every invariant of bidegree \((r,r)\) with
+\(r<\delta=3\cdot2^m-2\) is constant on the family.
+\item One invariant of bidegree \((\delta,\delta)\) separates
+all \(2^N\) tensors.
+\end{itemize}}
+
+A marginal is the product of a flattening and its adjoint.
+Simple spectrum rules out repeated eigenvalues as an explanation
+for the agreement. The result concerns degrees required on a
+particular family. No bound on arithmetic circuit size follows
+from the degree alone.
+
+\lead{Background.}
+Index contractions are standard in local unitary invariant
+theory [1]. We use phase balance for a diagonal torus [2].
+Exponential invariant degrees in other tensor actions are
+studied by Derksen and Makam [3]. The acting group and the
+separation question must be specified when comparing degrees.
+
+\nextpage{2. A support with one primitive relation}
+Use \(N\) disjoint blocks, a separate copy of the following
+indices in each factor for each block \(z\).
+Within a block use \(m+1\) squares indexed by \(0\le i\le m\),
+with disjoint pairs of rows and columns. Label their entries by
+\[
+               \begin{pmatrix}p_i^0&n_i^0\\n_i^1&p_i^1\end{pmatrix}.
+\]
+For the third index, assign one coordinate to each set in this
+partition of the entries,
+\[
+\begin{array}{ll}
+ \{p_i^0,p_i^1,n_{i+1}^0\} & 0\le i\le m-2,\\
+ \{n_{m-1}^1,n_m^0\} & \text{one set},\\
+ \{p_{m-1}^j,p_m^j\} & j=0,1,\\
+ \{n_0^0,n_m^1\}\cup\{n_i^1:0\le i\le m-2\}&\text{one set}.
+\end{array}
+\]
+There are \(m+3\) third coordinates and \(4(m+1)\) occupied
+entries. Two different entries never agree in two indices.
+For example, the two entries of square zero in the last set
+occupy opposite corners. Thus all three marginals are diagonal.
+
+\lead{Phase balance.}
+In an invariant monomial surviving on this support, write \(w_e\)
+for the exponent of an entry minus that of its conjugate.
+At each index of each factor the sum of these integers is zero,
+by independent diagonal phases. Equivalently, average the polynomial
+over those phases and discard the monomials with nonzero character.
+
+In the order \(p_i^0,p_i^1,n_i^0,n_i^1\), row and column balance
+gives \((u_i,u_i,-u_i,-u_i)\).
+The first two lines of the partition force
+\[
+             u_{i+1}=2u_i\ (i\le m-2),\qquad u_m=-u_{m-1}.
+\]
+The remaining equations hold automatically. All integer solutions
+in a block are multiples of the primitive \(w\) with \(u_0=1\).
+Its positive and negative masses are both
+\[
+              2\left(\sum_{i=0}^{m-1}2^i+2^{m-1}\right)
+              =3\cdot2^m-2=\delta.                                \tag{1}
+\]
+Below this bidegree every surviving monomial depends only on
+absolute values.
+
+\nextpage{3. Turning the relation into an invariant}
+Choose a subset \(B\) of \(2(m+1)\) entries containing only
+\(p_0^0\) from square zero. For each block choose positive
+rational numbers \(a_{z,e}\) with total \(1/2\) on \(B\) and
+total \(1/2\) on its complement. With elementary tensors
+\(\xi_{z,e}\), define
+\[
+ \phi_{z,b}=\sum_e\sqrt{a_{z,e}}\,
+    (-1)^{b\mathbf 1_{e\in B}}\,\xi_{z,e},\qquad
+ T_b=N^{-1/2}\sum_z\phi_{z,b_z}.
+\]
+The two vectors in a block are orthonormal by the two half sums.
+Different blocks are orthogonal. This defines the required
+isometry, and changing a bit leaves all marginal diagonals
+unchanged.
+
+\lead{The contraction.}
+Make a template of \(\delta\) ordinary entries with multiplicities
+\(w_e^+=\max(w_e,0)\), and a list of \(\delta\) conjugate entries
+with multiplicities \(w_e^-=\max(-w_e,0)\).
+For each of the three indices separately, phase balance gives
+a bijection matching equal indices between the lists.
+Fix these three permutations. Sum the product of the entries
+over all indices in the full ambient tensor subject to these
+matches. Each matched pair cancels a unitary matrix against
+its conjugate by \(U^*U=I\). The polynomial \(P\) obtained is
+invariant under all three unitary groups.
+
+Every phase-dependent term at this first possible bidegree
+uses precisely \(w\) or \(-w\) in one block. By (1) no additional
+factor can occur. The sum of \(w_e\) on \(B\) is odd because
+only one entry from square zero was selected and all subsequent
+\(u_i\) are even. Both orientations therefore give sign
+\((-1)^{b_z}\). This yields
+\[
+ P(T_b)=C+N^{-\delta}\sum_z k_z(-1)^{b_z}A_z,\qquad
+       A_z=\prod_e a_{z,e}^{|w_e|/2}.                              \tag{2}
+\]
+The constant \(C\) is independent of \(b\). Each \(k_z\) is a
+positive integer independent of the weights. Indeed the template
+itself occurs in every block, and terms have positive integer
+coefficients before numerical substitution.
+
+\nextpage{4. Choosing weights once for all bit strings}
+The allowed weights form a product of open simplices in the
+affine space defined by the half sums. Rational points are dense
+there. We show that finitely many closed exceptional subsets
+with empty interior can be avoided simultaneously.
+
+\lead{Simple spectra.}
+Each diagonal entry of a marginal is a sum of the weights in
+one index fibre divided by \(N\). A fibre is nonempty and has
+at most \(m+1\) elements, fewer than the size \(2(m+1)\)
+of either half. For two distinct fibres of the same factor
+in one block, pick an entry of the first and transfer a small
+amount of weight to another entry of its half outside the first
+fibre. The difference of the two sums changes, whether or not
+the other entry belongs to the second fibre. For distinct blocks,
+vary just one block. Thus equality always defines a proper
+affine hyperplane. This argument concerns each factor separately.
+
+\lead{Separation.}
+For two different bit strings the difference in (2) is a
+nonzero signed linear combination of the \(A_z\) as formal
+variables. Select a block with nonzero coefficient. Inside
+one half transfer weight between two entries, leaving all
+other weights fixed. Up to a positive constant its contribution
+varies as
+\[
+                        x^\alpha (c-x)^\beta,\quad
+                   0<x<c,\quad \alpha,\beta>0 .
+\]
+This function is nonconstant on every open interval. Hence
+equality of the invariant values cannot hold on an open subset.
+Taking all pairs of strings and all spectral equalities still
+leaves a nonempty open set. Choose rational weights there.
+This proves Theorem 1.\done
+
+\heading{A small instance}
+At \(m=2\) the format per block is \(6\times6\times5\).
+The three amplitudes are \(1,2,-2\). There are twelve occupied
+entries, and bidegree \((10,10)\) is both necessary and sufficient.
+We next replace the generic existence argument with a deterministic
+choice and a bound on the sizes of its entries.
+
+\nextpage{5. An explicit rational choice}
+Here we retain the same sign set \(B\) across blocks. Its size
+is \(q=2(m+1)\), half the support. Use \(e_* =p_0^0\).
+The following construction supplies the rational squared weights
+in Theorem 1 without testing any pair of bit strings.
+
+\result{\textbf{Proposition 2.}
+Every squared weight \(a_{z,e}\) can be specified by a numerator
+and a denominator of \(O(mN)\) bits. A deterministic construction
+takes polynomial time in \(m,N\) in the ordinary bit model.}
+
+\lead{A common direction.}
+Give \(e_*\) initial weight zero, every other entry of \(B\)
+weight \(1/(2(q-1))\), and every entry of its complement weight
+\(1/(2q)\). Call this array \(a^0\).
+Choose one anchor in each half, different from \(e_*\).
+On the \(2q-2\) nonanchors give \(v_e\) the distinct values
+\(4^j\), \(0\le j<2q-2\), assigning \(1\) to \(e_*\).
+Set each anchor to the negative sum of the other entries of its
+half. Put \(M=\sum_{j=0}^{2q-3}4^j\).
+Every subset has a \(v\)-sum in \([-M,M]\).
+
+If a vector \(c\) with entries in \(\{-1,0,1\}\) satisfies
+\(c\cdot v=0\), eliminate the anchor entries from the sum.
+The new coefficients are the differences from the corresponding
+anchor coefficient and belong to \([-2,2]\). A highest nonzero
+power \(4^j\) cannot be cancelled by lower powers, since
+\(2(4^j-1)/3<4^j\). Hence \(c\) is constant on each half.
+
+Every marginal fibre has between one and \(m+1<q\) entries.
+Its indicator cannot be constant on each half. The same holds
+for a difference of two distinct fibre indicators of the same
+factor, since the two fibres are disjoint and neither contains
+a whole half. Thus the fibre slopes are nonzero integers and
+are pairwise distinct within each factor.
+
+\lead{The weights.}
+With \(R=16M,\ \delta=3\cdot 2^m-2\), set
+\[
+ \eta_z=\frac{R^{-z}}{32q^2 M(\delta+1)},\qquad
+                  a_{z,e}=a^0_e+\eta_z v_e .                     \tag{3}
+\]
+The two half sums are preserved. The distinguished weight is
+\(\eta_z>0\). Every other entry changes by a relative amount
+at most \(2qM\eta_z<1/(16\delta)\).
+
+\nextpage{6. Excluding ties and cancellation}
+\lead{Spectral ties.}
+Different initial fibre sums differ by at least
+\(1/(2q(q-1))\). Each sum changes by at most \(M\eta_1\).
+Thus unequal initial sums stay unequal. For equal initial sums
+within one block, the slopes are different by Section 5.
+For different blocks, a nonzero slope has magnitude between
+one and \(M\), whereas successive scales differ by a factor
+\(R>M\). There is again no tie. Division by \(N\) in each
+marginal preserves these inequalities.
+
+\lead{Contraction coefficients.}
+The integers \(k_z\) in (2) are all equal. Permuting block
+indices in the three factors bijects all assignments of the
+fixed contraction pattern between any two blocks, including
+assignments with the negative orientation. This argument acts on
+formal indices before assigning any weights.
+
+Write \(A_*=\prod_{e\ne e_*}(a^0_e)^{|w_e|/2}>0\).
+Since \(|w_{e_*}|=1\) and the remaining exponents have sum
+\(\delta-1/2\), (3) gives
+\[
+  \frac{15}{16}\le \frac{A_z}{\sqrt{\eta_z}A_*}
+             \le \frac{16}{15}.
+\]
+Indeed the lower bound follows from Bernoulli's inequality and
+the upper from \((1+1/(16\delta))^\delta\le e^{1/16}\le16/15\).
+Consequently
+\[
+               \frac{A_{z+1}}{A_z}
+                  \le(16/15)^2/\sqrt R < 1/2.
+\]
+At the first bit where two strings differ, the corresponding
+difference dominates the sum of all later absolute differences.
+So the single contraction separates all strings.
+
+\lead{Arithmetic cost.}
+The integers \(M,R,\delta\) have \(O(m)\) bits. Form the
+denominators in (3) by successive multiplications by \(R\).
+The initial rational weights and the integer slopes add at most
+\(O(m)\) bits to each numerator and denominator. There are
+\(4N(m+1)\) weights. Ordinary integer arithmetic proves the
+claimed polynomial bound.\done
+
+The estimate concerns the description of the family. Constructing
+the contraction by listing its \(\delta\) positions is a different
+operation, with exponentially many positions in \(m\).
+
+\bib{1}{P. Vrana, \emph{Local unitary invariants for multipartite quantum
+systems}. \url{https://arxiv.org/abs/1007.0163}}
+\bib{2}{P. B\"urgisser et al., \emph{Polynomial time algorithms in
+invariant theory for torus actions}. \url{https://arxiv.org/abs/2102.07727}}
+\bib{3}{H. Derksen and V. Makam, \emph{An exponential lower bound
+for the degrees of invariants of cubic forms and tensor actions}.
+\url{https://arxiv.org/abs/1902.10773}}
+
+
+\paper{8}{Union coverage after zero hits}{MATHEMATICAL STATISTICS}
+{Sharp finite bounds on union coverage\\after separate zero-hit tests}
+\abstractnote{Several rules are tested on separate samples and each
+records zero successes. We give the largest joint probability of this
+observation and a specified minimum union size. The bound allows
+adaptively chosen rules and unequal sample sizes. The exact integer
+optimization reduces to merging decreasing lists of ratios.
+A deterministic consequence bounds the tails of a cost distribution.}
+
+\heading{1. What is observed}
+Let \(D\) have \(N\ge1\) eligible inputs. Test \(i\), \(1\le i\le r\),
+has a success set \(S_i\subseteq D\) of size \(s_i\), chosen before
+testing but possibly after earlier results. Write
+\[
+ K=\left|\bigcup_{i=1}^r S_i\right|,\qquad
+ E_i=\{\text{zero hits in test }i\},\qquad E=\bigcap_i E_i .
+\]
+Let the increasing pre-test fields \(\mathcal F_i\) contain all
+earlier outcomes, the current rule and its success set.
+Assume known nonincreasing functions \(q_i\) with \(q_i(0)=1\) and
+\[
+              \Pr(E_i\mid\mathcal F_i)\le q_i(s_i).                 \tag{1}
+\]
+The functions are fixed before the experiment. One example is
+\(m_i\ge1\) fresh uniform draws from \(n_i\ge N\) points containing
+\(D\). With replacement take \(q_i(a)=(1-a/n_i)^{m_i}\).
+Without replacement, for \(m_i\le n_i\), take
+\[
+              q_i(a)=\binom{n_i-a}{m_i}/\binom{n_i}{m_i}.
+\]
+An impossible numerator is zero. Extra sampled points outside
+\(D\) can be counted as misses. Any successes there only strengthen
+the inequality.
+
+\result{\textbf{Theorem 1.}
+For each \(0\le k\le N\),
+\[
+ \Pr(E\cap\{K\ge k\})\le
+ \Phi(k)=\max_{\substack{a_i\ge0\ {\rm integers}\\\sum_i a_i=k}}
+                         \prod_{i=1}^r q_i(a_i).
+\]
+For either sampling model, or a mixture specified in advance,
+the bound is attainable for every \(k\).}
+
+\nextpage{2. Proof and exact integer optimization}
+Let \(p_i=\Pr(E_i\mid\mathcal F_i)\).
+Starting at \(Z_0=1\), put \(Z_i=Z_{i-1}\mathbf1_{E_i}/p_i\)
+when \(p_i>0\), and set \(Z_i=0\) otherwise. Then
+\(\EE[Z_i\mid\mathcal F_i]\le Z_{i-1}\), so \(\EE Z_r\le1\).
+This elementary test supermartingale argument is related to [1].
+
+On \(K\ge k\), the actual sizes sum to at least \(k\).
+Reducing them to sum to \(k\) can only increase the product
+of their \(q_i\)'s. Thus \(\prod_i p_i\le\Phi(k)\) on that event.
+Almost surely on \(E\) every \(p_i>0\). When \(\Phi(k)>0\) apply
+Markov's inequality at \(1/\Phi(k)\). When \(\Phi(k)=0\), the
+joint event already has probability zero. For sharpness fix
+disjoint success sets of the maximizing sizes, sample independently
+across tests and count every outside point as a miss.\done
+
+\heading{A greedy calculation with a proof}
+For positive \(q_i(j)\) put \(r_i(j)=q_i(j+1)/q_i(j)\).
+Set the ratio to zero after the first vanishing term. In the
+two sampling designs the successive ratios are respectively
+\[
+ \left(\frac{n_i-j-1}{n_i-j}\right)^{m_i},
+ \qquad \frac{n_i-j-m_i}{n_i-j},
+\]
+where the second formula applies while \(q_i(j)>0\).
+Both lists are nonincreasing. The product at size \(a_i\) uses
+the first \(a_i\) ratios of list \(i\). Take the \(k\) largest
+ratios across the lists, resolving ties by keeping earlier
+entries within each list first. This gives feasible prefixes,
+and no other choice of \(k\) factors gives a larger product.
+This is the separable allocation principle of [2].
+
+\lead{Example.}
+Take \(N=10\), \(n_1=n_2=12\), with replacement and sample
+sizes one and three. For full union coverage the optimal sizes
+are eight and two. The last retained ratio of the first list is
+\(4/5\) and its next is \(3/4\). The second list straddles the
+cut with \((10/11)^3\) and \((9/10)^3\).
+Thus the optimum is \(4\cdot10^3/12^4\).
+Equal allocation would give only \(7^4/12^4\).
+
+\nextpage{3. Confidence limits and selection}
+Fix \(0<\alpha<1\). Report
+\[
+      K_\alpha=\max\{k\in\{0,\ldots,N\}:\Phi(k)>\alpha\}
+\]
+on \(E\), and report \(N\) otherwise. If \(K_\alpha<N\), a false
+upper limit requires \(E\cap\{K\ge K_\alpha+1\}\).
+Theorem 1 bounds its probability by \(\alpha\). For the two
+sampling designs this is the smallest deterministic count limit
+at the all-zero outcome valid uniformly over the stated model.
+Indeed a smaller limit fails for disjoint maximizing sets of
+union size \(K_\alpha\) whenever \(K_\alpha>0\).
+
+\lead{Equal samples with replacement.}
+If \(m_i=m\) and \(n_i=n\), the optimum is balanced.
+For \(k=ra+b,\ 0\le b<r\), it is
+\[
+ \Phi(k)=\left[(1-a/n)^{r-b}(1-(a+1)/n)^b\right]^m.
+\]
+At \(r=3,m=128,n=N\) with \(3\mid N\),
+\(\Phi(N)=(2/3)^{384}\). Its value is below
+\(2.405\times10^{-68}\). For the 95\% limit, the
+arithmetic--geometric mean inequality gives
+\[
+       K_{0.05}/N\le 3(1-0.05^{1/384})<0.02331311 .
+\]
+When one extra point can be sampled, use \(n=N+1\) above.
+The continuous upper bound acquires a factor \((N+1)/N\).
+
+\lead{Interpretation.}
+With fixed rules covering every eligible input, \(\Phi(N)\)
+bounds the probability of observing all zeros. With adaptive
+rules the theorem controls a joint event. It does not justify
+conditioning on the realized final rules. Three different rules
+tested separately do not yield a binomial sample for their union.
+
+\lead{Selection across reports.}
+For a predeclared collection of \(J\) experiments satisfying
+(1) individually, use \(\alpha/J\) in each inversion.
+The union bound controls any erroneous limit across the collection.
+This adjustment requires no independence across reports.
+If a report was selected after inspecting the outcomes, its
+single-experiment guarantee need not survive that selection.
+
+\nextpage{4. What coverage implies about cost}
+Suppose \(S=\bigcup_i S_i\) has at most \(k<N\) elements.
+Let \(F\ge0\) be a common charge, let \(C(x)\ge F\) be total
+cost, and suppose there are nonnegative charges \(b(x)\) with
+\[
+                      C(x)\ge F+b(x)\quad(x\notin S).
+\]
+The values of \(b\) on \(S\) may be arbitrary. No independence
+between the charges and the success sets is assumed.
+
+\result{\textbf{Proposition 2.}
+For every \(t>0\) simultaneously,
+\[
+ \#\{x:C(x)\ge F+t\}
+  \ge \max\big(0,\#\{x:b(x)\ge t\}-k\big).
+\]
+Writing \(b_{(1)}\le\cdots\le b_{(N)}\) for the ordered charges,
+\[
+ \frac1N\sum_x C(x)\ge F+\frac{1}{N}\sum_{j=1}^{N-k} b_{(j)},
+ \qquad \max_x C(x)\ge F+b_{(N-k)}.
+\]}
+
+At most \(k\) of the inputs with charge at least \(t\) can lie
+in \(S\). Among at least \(N-k\) remaining inputs the smallest
+possible sum and maximum are attained by the \(N-k\) smallest
+charges. Setting \(S\) to the \(k\) largest and taking all costs
+at their allowed minima attains every inequality at once.\done
+
+\lead{A strict budget.}
+For \(T>F\), define \(d_T=\#\{x:b(x)\ge T-F\}\).
+If every input costs strictly less than \(T\), then \(d_T\le K\).
+Consequently
+\[
+        \Pr\big(E\cap\{\max_x C(x)<T\}\cap\{d_T\ge k\}\big)
+           \le\Phi(k).
+\]
+A numerical application needs an independently justified lower
+charge. Without it the same test outcomes allow completely
+different costs on the uncovered inputs.
+
+\nextpage{5. A simultaneous bound at every stopping time}
+Suppose testing may continue indefinitely. Before test \(i\)
+the experimenter may choose the design, sample size, success set
+and even the nonincreasing miss bound \(q_i\) using all previous
+observations. Require \(0\le q_i\le1,\ q_i(0)=1\) and (1)
+conditionally on this pre-test information. Let \(K_t\) denote
+the size of the union through time \(t\), and \(E^{(t)}\) the
+event of zero hits through that time. Form
+\[
+   \Phi_t(k)=\max_{a_1+\cdots+a_t=k}\prod_{i=1}^{t}q_i(a_i)
+\]
+on the realized history, using nonnegative integer allocations.
+
+\result{\textbf{Theorem 3.}
+For every \(0<\alpha<1\),
+\[
+ \Pr\{\exists t\ge1:\ E^{(t)}\ \text{and}\ \Phi_t(K_t)\le\alpha\}
+ \le\alpha .                                                     \tag{2}
+\]
+Thus all the limits obtained by inverting the realized functions
+\(\Phi_t\) are valid simultaneously, including at a data-dependent
+stopping time.}
+
+\lead{Proof.}
+Let \(Z_t\) be the process in Section 2, using the actual
+conditional miss probabilities. With probability one no
+realized miss has conditional probability zero, simultaneously
+for all finite tests. On \(E^{(t)}\),
+\[
+  Z_t^{-1}=\prod_{i\le t}p_i\le\prod_{i\le t} q_i(s_i)
+                                 \le\Phi_t(K_t).
+\]
+Let \(\tau\) be the first time \(Z_t\ge1/\alpha\).
+For a fixed integer \(b\), the process stopped at \(\tau\wedge b\)
+has expectation at most one by successive conditioning. Therefore
+\(\Pr(\tau\le b)\le\alpha\). Let \(b\to\infty\).
+This is the maximal inequality for nonnegative supermartingales
+applied to the all-miss process, and proves (2).\done
+
+\lead{Boundary of the assertion.}
+The fixed-design sharpness proof supplies disjoint success sets
+for a fixed optimum. It does not assert equality in (2) for
+every adaptive policy. A rule chosen after observing its own
+test outcomes also falls outside the assumptions.
+
+\bib{1}{G. Shafer, A. Shen, N. Vereshchagin and V. Vovk,
+\emph{Test martingales, Bayes factors and \(p\)-values}.
+\url{https://arxiv.org/abs/0912.4269}}
+\bib{2}{A. Federgruen and H. Groenevelt, \emph{The greedy procedure
+for resource allocation problems}, Operations Research 34 (1986).
+\url{https://doi.org/10.1287/opre.34.6.909}}
+\bib{3}{I. Waudby-Smith and A. Ramdas, \emph{Confidence sequences
+for sampling without replacement}.
+\url{https://arxiv.org/abs/2006.04347}. Here the unknown count
+is the union of possibly different success sets.}
+
+
+\paper{9}{Advice for matching queries}{COMBINATORIAL SEARCH}
+{Two bits of adaptivity for hitting\\a hidden matching}
+\abstractnote{An adviser knows two disjoint edges on a labeled set.
+A query at a vertex reveals its partner or reports that it is
+unmatched. The queries must touch both edges. For \(N=Q^5\)
+and \(Q=2^a\), \(a\ge16\), we determine the exact number of
+advice bits with at most \(Q\) queries. Thirteen adaptive batches
+save precisely two bits over a fixed query list.}
+
+\heading{1. Model and statement}
+The unknown matching has exactly two edges. The adviser may
+choose one of \(2^b\) public deterministic query strategies.
+Only its \(b\)-bit index is transmitted. In a fixed strategy all
+queries are specified before replies arrive. A batch in an
+adaptive strategy may depend on all preceding batches. A hit
+means that a queried vertex belongs to the edge. The objective
+itself requires both hits, even if an unqueried edge could be
+inferred. Local computation and the description of the public
+strategies are unrestricted.
+
+\result{\textbf{Theorem 1.}
+With \(D=N/Q=Q^4\), the minimum number of bits is
+\[
+           b_{\rm fixed}=8a+1,\qquad
+           b_{\rm adaptive}=8a-1.
+\]
+The lower bound allows full sequential adaptation.
+The upper bound uses at most thirteen batches.}
+
+\heading{2. Fixed strategies}
+Identify the vertices with \(\FF_Q^5\). The affine lines have
+size \(Q\) and cover every pair. One endpoint from each edge
+determines a line, so
+\[
+                   \frac{N(N-1)}{Q(Q-1)}<2D^2
+\]
+strategies suffice.
+
+For the converse, join two vertices in a graph if no fixed list
+contains them both. A four-cycle would give two disjoint pairs
+of opposite vertices. No list could touch both pairs, since every
+cross pair is an edge of the graph. The graph is therefore
+four-cycle-free. The following count is the elementary
+Zarankiewicz bound [1].
+
+\nextpage{3. Counting fixed lists and adaptive paths}
+Any two vertices have at most one common neighbor. With average
+degree \(\bar d\), counting paths of length two gives
+\(N\bar d(\bar d-1)\le N(N-1)\). Hence \(\bar d\le\sqrt N+1\).
+At most \(D^2\) lists of size \(Q\) could cover at most
+\(D^2\binom Q2\) pairs. The missing graph would then have
+\[
+             \bar d\ge N-1-D^2Q(Q-1)/N=N/Q-1>\sqrt N+1.
+\]
+Thus more than \(D^2=2^{8a}\) lists are necessary.
+
+\lead{Adaptive lower bound.}
+Write \(A_0=\binom N2\), \(C_0=\binom{N-2}2\).
+Suppose \(M\le D^2/4\) strategies suffice. For each possible
+first edge \(e\), let \(U_e\) be the union over strategies of
+vertices queried after the first hit in a run with just \(e\)
+present. Only include runs that hit \(e\). Off-promise transcripts
+can be extended arbitrarily to a maximum of \(Q\) queries.
+Before the first hit each strategy follows its all-negative path.
+A query at step \(i\) can be the first hit for at most \(N-1\)
+edges and leaves at most \(Q-i\) further queries. Thus
+\[
+ u=\frac1{A_0}\sum_e|U_e|
+ \le\frac{M(N-1)}{A_0}\sum_{i=1}^{Q}(Q-i)
+ =\frac{MQ(Q-1)}{N}<N/4 .
+\]
+
+If the first hit is \(e\), the second edge must meet \(U_e\).
+Indeed the replies agree with the one-edge run until the second
+hit. For \(|U_e|=s\), at most
+\(\binom N2-\binom{N-s}2=((2N-1)s-s^2)/2\) edges meet it.
+Even allowing nondisjoint choices in this upper bound, concavity
+gives at most \(A_0((2N-1)u-u^2)/2\) possible matchings.
+This is less than the required \(A_0 C_0/2\), since
+\[
+        (2N-1)u-u^2<7N^2/16<C_0 .
+\]
+This excludes \(8a-2\) bits. It remains to construct \(D^2/2\)
+adaptive strategies.
+
+\nextpage{4. Which edge should be hit first?}
+We first choose sets \(U_e\) independently of the preceding
+lower-bound argument. We require
+\[
+ |U_e|<0.460N,\qquad
+ f\cap U_e\ne\varnothing\quad\text{or}\quad e\cap U_f\ne\varnothing
+                                                                    \tag{1}
+\]
+for every pair of disjoint edges \(e,f\).
+Split the vertices into parts \(A,B\) of sizes
+\(a_0=23N/32,\ b_0=9N/32\).
+Within each part orient the complete graph so that every
+outdegree is at least half the part size minus one. A cyclic
+ordering with arbitrary antipodal ties suffices. Write \(O(i)\)
+for the out-neighbors and \(r(e)\) for the lesser endpoint in
+a fixed ordering.
+
+Choose a bipartite graph, with neighbor set \(S_i\subseteq B\)
+for \(i\in A\), and nonneighbor set \(C_j\subseteq A\) for
+\(j\in B\). We can arrange, with \(\eta=N/4000\), that
+\[
+ |S_i|\ge13b_0/32-\eta,\quad |C_j|\ge19a_0/32-\eta,\quad
+ |S_i\cup S_k|\ge663b_0/1024-\eta\quad(i\ne k).
+\]
+Choose each bipartite edge independently with probability \(13/32\).
+The union probability is \(1-(19/32)^2=663/1024\).
+The three means are the displayed main terms. Each count sums
+at most \(N\) independent indicators. By Hoeffding [2] the chance
+of any failure is at most \(3N^2\exp(-N/8000000)<1\)
+for \(N\ge2^{80}\). Fix one successful graph.
+
+Define skipped sets \(V_e\), using \(i,k\in A,\ j,l\in B\), by
+\[
+\begin{aligned}
+ V_{\{i,k\}}&=O(r(\{i,k\}))\cup S_i\cup S_k,\\
+ V_{\{j,l\}}&=O(r(\{j,l\}))\cup C_{r(\{j,l\})},\\
+ V_{\{i,j\}}&=C_j\cup S_i .
+\end{aligned}
+\]
+Before allowing for errors, the three size bounds divided by
+\(N\) are \(0.541473388671875\), \(0.5673828125\) and \(0.541015625\).
+Even subtracting \((2\eta+1)/N\) leaves more than \(0.540\).
+Take \(U_e\) to be the complement of \(V_e\cup e\).
+
+\lead{Checking (1).}
+Two edges within one part cannot skip one another because their
+representatives cannot point both ways. For edges in opposite parts,
+the representative in \(B\) would have to belong to \(S_i\cup S_k\)
+and to neither set. If a mixed edge skips an edge inside \(C_j\),
+that edge cannot skip \(j\). An edge inside \(S_i\) cannot skip
+\(i\). Finally a skipped mixed edge \(\{k,l\}\) has \(j\notin S_k\)
+and cannot skip \(j\).
+
+\nextpage{5. Assigning batches to advice strings}
+Put \(L=4096,\ C=LQ,\ G=D/L,\ M=D^2/2\).
+Split the vertices into \(G\) chunks of \(C\) vertices each,
+independently of the preceding parts. Each chunk has
+\(R_0=M/G=LD/2\) strategy indices available.
+
+\lead{Local strategies.}
+Divide each chunk into \(2L\) blocks of size \(Q/2\).
+For each unordered pair of blocks, allowing repetition, query
+their union. This uses \(\binom{2L+1}2\le D/2\) indices per
+chunk. If the two edges have endpoints in the same chunk,
+one such strategy hits both.
+
+\lead{Scanning strategies.}
+For each chunk take \(R=(1-1/L)R_0\) further indices.
+Order its positions modulo \(C\) by \(w+v i\), \(0\le i<C\),
+for arbitrary \(w\) and odd \(v\). Give every order the same
+multiplicity. Indeed \(C^2/2\) divides \(R\) since
+\(R/(C^2/2)=(L-1)2^{2a-24}\).
+The repeated orders have different strategy indices.
+Let \(h=\floor{Q/13}\). Read consecutive batches of size \(h\)
+until a hit, with at most twelve batches. A first hit in
+batch \(j\) leaves \((13-j)h\) slots for a single final batch.
+
+\lead{Slots available after a given edge.}
+One endpoint occurs at each scan position in \(R/C\) indices
+of its chunk. Over all batches it therefore offers
+\((R/C)\cdot78h^2\) final slots. If both endpoints lie in the
+same chunk, discard an occurrence when the other endpoint
+appeared earlier, even in the same batch.
+Conditional on the chosen position, \(v\) is uniform among
+odd residues. For endpoint difference \(\Delta\ne0\) of
+two-adic valuation \(d\), the earlier distance
+\(v^{-1}\Delta\bmod C\) is uniform on the \(C/2^{d+1}\) residues
+of valuation \(d\). There are at most \(Q/2^{d+1}\) at distance
+strictly below \(Q\) if \(d<a\), and none otherwise.
+The loss is at most \(1/L\) per position.
+
+Thus the two endpoints of any first edge \(e\) supply at least
+\[
+ 2(1-1/L)\frac{R}{C}\,78h^2
+       =N(1-1/L)^2\,78(h/Q)^2>0.460N .                              \tag{2}
+\]
+For the last inequality use \(h/Q\ge1/13-2^{-16}\).
+
+\nextpage{6. Why the same strategies serve every matching}
+For each possible first edge \(e\), order its slots from (2) by
+strategy index and position. Assign the vertices of \(U_e\)
+to distinct slots in that order. This prescription is public.
+The choice for \(e\) imposes no restriction on the choice for a
+different first edge. The returned partner, together with the
+queried position, identifies the edge and hence the applicable
+final batch.
+
+If the two edges share a chunk, use a local strategy. Otherwise
+choose their order by (1), say \(f\cap U_e\ne\varnothing\).
+Choose an index whose final batch after \(e\) contains such a
+vertex of \(f\). The initial scan is in a chunk meeting \(e\)
+and disjoint from \(f\), so this run actually hits \(e\) first.
+The final batch then hits \(f\). The maximum number of queries
+is \(13h\le Q\) and the maximum number of batches is thirteen.
+No extra bit to specify the order is transmitted.
+
+The index count per chunk is at most
+\[
+            \binom{2L+1}2+R\le D/2+(L-1)D/2=LD/2.
+\]
+Thus \(M=D^2/2=2^{8a-1}\) indices suffice. Together with
+the two lower bounds and the affine lines this proves
+Theorem 1.\done
+
+\heading{What the two bits measure}
+For \(a=16\), the fixed minimum is 129 bits and the adaptive
+minimum is 127 bits. These numbers measure the length of one
+index. They omit the common design, the cost of choosing the
+index and the arithmetic performed to decide the queries.
+The probabilistic existence proof for the bipartite graph
+is adequate precisely because the design is public and unrestricted.
+
+Requiring a hit on each edge is substantive. A task asking only
+for a function of the matching may admit a correct answer after
+fewer observations. Its lower bound would need an additional
+indistinguishability argument.
+
+\heading{References}
+\bib{1}{T. K\H ov\'ari, V. T. S\'os and P. Tur\'an,
+\emph{On a problem of K. Zarankiewicz}, Colloquium Mathematicum 3
+(1954), 50--57. \url{https://real.mtak.hu/110431/}}
+\bib{2}{W. Hoeffding, \emph{Probability inequalities for sums of
+bounded random variables}, JASA 58 (1963).
+\url{https://doi.org/10.1080/01621459.1963.10500830}}
+
+
+
+\paper{10}{Weighted minors}{LINEAR ALGEBRA}
+{A rank integral for weighted minors\\and modular factorizations}
+\abstractnote{We express the maximum weight of a nonsingular minor
+as an integral of ranks over a moving family of rectangles.
+Applying the formula to a common integer target with factorizations
+over several residue rings gives a lower bound that incorporates
+missing rows, real approximation error and cancellation of formal
+poles. A second version keeps the individual layers of a prime
+power. We give its two-layer formula over the residue field.}
+
+\heading{1. The integral}
+Let \(Y\) be an \(m\times n\) matrix over any field. Assign
+real row weights \(a_i\) and column weights \(b_j\) of either sign.
+Set \(I_t=\{i:a_i>t\}\), \(J_t=\{j:b_j>-t\}\), and
+write \(v_+=\max(v,0)\).
+
+\result{\textbf{Theorem 1.}
+Count the empty determinant as one. Then
+\[
+ \int_{\mathbb R}\rank Y_{I_t,J_t}\,dt
+ =
+ \max_{\substack{|I|=|J|\\\det Y_{I,J}\ne0}}
+       \left(\sum_{i\in I}a_i+\sum_{j\in J}b_j\right).             \tag{1}
+\]}
+The integrand is zero for large \(|t|\). As \(t\) increases,
+rows leave while columns enter. The rectangles need not be nested.
+
+\lead{One inequality.}
+For a nonsingular minor of size \(s\), deleting rows or columns
+reduces rank by at most their number. Therefore
+\[
+       \rank Y_{I_t,J_t}\ge |I\cap I_t|+|J\cap J_t|-s .
+\]
+Integrate on \([-R,R]\) with \(R\) larger than every absolute weight.
+Each selected row contributes \(R+a_i\) and each column \(R+b_j\).
+The \(2Rs\) terms cancel.
+
+\lead{A caution.}
+A description of leading ranks by pivots does not imply that
+an arbitrary subset of those pivots selects a nonsingular minor.
+For instance \(\left(\begin{smallmatrix}1&1\\1&0\end{smallmatrix}\right)\)
+has diagonal pivot positions, but the second position alone is zero.
+
+\nextpage{2. Attainment by the positive pivots}
+Sort both lists of weights in descending order. By elimination,
+\(Y=LPU\) for invertible lower and upper triangular matrices
+\(L,U\) and a rectangular matrix \(P\) with at most one nonzero
+entry in each row and column. Indeed select the first nonzero
+row and its leftmost nonzero entry. Clear below that entry using
+the selected row, and to its right using the selected column.
+Recurse on unused rows and columns in their original order.
+Inverting these operations proves the factorization. It preserves
+all leading rectangle ranks, as in rank profile matrices [1].
+
+With \(\mathcal P\) the positions of the nonzeros of \(P\), the
+left side of (1) is
+\(\sum_{(i,j)\in\mathcal P}(a_i+b_j)_+\).
+Take all pairs with positive sum and let \(I,J\) be their index
+sets. A nonzero term in the Cauchy--Binet expansion of
+\(\det Y_{I,J}\) must select \(|I|\) pairs of \(\mathcal P\).
+Triangularity forces the sorted row indices of those pairs to
+be componentwise at most the sorted indices of \(I\), and likewise
+for the columns. Their total weight must be at least that of
+the positive pairs. Replacing even one positive pair by a
+nonpositive one strictly decreases the weight. The only possible
+term therefore uses exactly the positive pairs. Its triangular
+diagonals and pivot product are nonzero. This proves (1).\done
+
+\lead{A second proof by greedy selection.}
+Give the columns of \([I_m\mid Y]\) weights \(-a_i\) and \(b_j\),
+respectively. Replacing identity columns \(I\) by columns \(J\)
+of \(Y\) gives a basis precisely for the nonsingular minors in (1).
+The weight gain is their objective. Greedily keeping independent
+columns in decreasing weight order attains the rank at every
+weight threshold. Above \(-t\), away from ties, its excess count
+over the identity basis is exactly \(\rank Y_{I_t,J_t}\), by
+quotienting out the available identity columns. No basis can do
+better at any threshold. Integrating the count difference gives
+the weight gain, since both bases have size \(m\).
+
+\heading{3. Modular data with a common target}
+Take \(X\in\ZZ^{m\times n}\), pairwise coprime integers
+\(q_\nu\ge2\) indexed by a finite nonempty list,
+\(\Lambda=\prod_\nu q_\nu\) and
+\(\lambda_\nu=\log q_\nu/\log\Lambda\). For each \(\nu\),
+certify rows \(R_\nu\) by
+\[
+       U_\nu(z)V_\nu(z)=X_{R_\nu,:}+zH_\nu(z)\pmod {q_\nu}.       \tag{2}
+\]
+Factors have entries in \((\ZZ/q_\nu\ZZ)((z))\), with common
+inner dimension \(r_\nu\) for that pair. The remainder \(H_\nu\)
+has no negative powers. Put
+\[
+      W=\sum_\nu\lambda_\nu r_\nu,\qquad
+      g_i=\sum_{\nu:i\in R_\nu}\lambda_\nu.
+\]
+Width zero means a zero product. The common integer lift \(X\)
+is an essential hypothesis.
+
+\nextpage{4. From integer determinants to real ranks}
+\lead{Lemma 2.}
+For every square minor,
+\[
+   \prod_\nu q_\nu^{(|I\cap R_\nu|-r_\nu)_+}\mid\det X_{I,J}.       \tag{3}
+\]
+For one modulus lift every coefficient of (2) to an integer.
+On the certified rows the lifted matrix \(X+z\widetilde H\)
+equals \(\widetilde U\widetilde V+qB\) for an integer Laurent
+series matrix \(B\). Keep other rows constant. Expand in the
+certified rows. Any term using more than \(r_\nu\) product rows
+vanishes over \(\mathbb Q((z))\). Each remaining term has the
+required power of \(q_\nu\) in all coefficients. Taking the
+constant coefficient on the left gives the integer determinant,
+because the left side has no poles. Combine by coprimality.\done
+
+Let \(M\) be real of the same size, \(d\) a positive integer,
+\(E=M-X/d\). Choose \(s_i>0,\ c_j>0\) such that
+\(\sum_j|M_{ij}|\le s_i,\ \sum_i|M_{ij}|\le c_j\).
+Set \(T_j=\sum_i X_{ij}^2/(d^2s_i)\).
+For a nonzero minor, Hadamard's inequality after scaling rows
+by \(1/(d\sqrt{s_i})\) gives
+\[
+ |\det X_{I,J}|\le\prod_{i\in I}d\sqrt{s_i}
+                     \prod_{j\in J}\sqrt{T_j}.
+\]
+Use (3), replace the positive part by its argument, and take
+logarithms to base \(\Lambda\). Then
+\[
+ W\ge\sum_{i\in I}a_i+\sum_{j\in J}b_j,\qquad
+ a_i=g_i-\log_\Lambda(d\sqrt{s_i}),\quad
+ b_j=-\tfrac12\log_\Lambda T_j.                                   \tag{4}
+\]
+Columns with \(T_j=0\) are omitted at this step.
+
+\lead{Local rank.}
+The matrix \(A_{ij}=M_{ij}/\sqrt{s_i c_j}\) has operator norm
+at most one. For each row apply Cauchy--Schwarz with weights
+\(|M_{ij}|\), then sum using the column bounds.
+In any rectangle project the rows of \(A\) onto the row space
+of the corresponding scaled approximation \(X_{ij}/(d\sqrt{s_i c_j})\).
+The retained squared norm is at most that dimension, by applying
+the operator bound to an orthonormal basis. The discarded part
+is bounded by the squared approximation error. Hence
+\[
+       \rank_{\mathbb R}X_{I,J}
+         \ge \sum_{i\in I,j\in J}\frac{M_{ij}^2-E_{ij}^2}{s_i c_j}. \tag{5}
+\]
+
+\nextpage{5. A width bound with signed errors}
+\result{\textbf{Theorem 3.}
+Under (2) and the preceding hypotheses,
+\[
+ W\ge\sum_{i,j}
+ \frac{M_{ij}^2\left(g_i-\tfrac12\log_\Lambda(1+d^2s_i T_j)\right)
+           - E_{ij}^2}{s_i c_j}.                                  \tag{6}
+\]}
+By (1) and (4), \(W\) bounds the integral for \(X\) on the
+retained columns. Integrate (5) with the same weights.
+An entry is present for a set of times of length
+\[
+           w_{ij}=(g_i-\tfrac12\log_\Lambda(d^2s_iT_j))_+ .
+\]
+Whenever \(X_{ij}\ne0\), we have \(d^2s_iT_j\ge X_{ij}^2\ge1\).
+Thus \(0\le w_{ij}\le1\), and
+\(w_{ij}\ge g_i-\tfrac12\log_\Lambda(1+d^2s_iT_j)\).
+Apply the lower bound to the positive term and the upper bound
+to the subtracted error.
+
+If \(X_{ij}=0\), then \(M_{ij}^2-E_{ij}^2=0\), and the
+corresponding numerator in (6) is nonpositive. This also handles
+the omitted columns. A claim \(w_{ij}\le1\) at every position
+would be invalid, since \(d^2s_iT_j\) can be arbitrarily small
+at a zero of \(X\).\done
+
+\heading{An exact special case}
+If \(M=X\) is the identity of size \(m\), \(d=1\), all rows
+are certified and \(s_i=c_j=1\), (4) gives \(a_i=1,b_j=0\).
+The integral in (1) is \(m\), so \(W\ge m\).
+Taking identity factorizations gives equality. The smoothed
+logarithm in (6) costs something in this example. The signed
+integral preceding (6) retains the full bound.
+
+The argument applies also to rectangular binary matrices.
+Entries that are zero in the target can still contribute negative
+error to (6), and independent lifts at different moduli would
+invalidate the determinant step.
+
+\nextpage{6. Keeping the separate prime-power layers}
+An ordinary rank modulo a prime loses information about
+divisibility of the nonunit invariant factors. We give a
+finite version that retains this information. Use natural logs.
+
+Let \(\mathcal P\) be a finite list of distinct primes.
+Fix row sets \(R_p\) in the same integer matrix \(X\) for each
+\(p\), and write \(Y_p=X_{R_p,:}\). At depth \(l\) set
+\[
+ F_p(l)=\log_p\#\operatorname{im}
+  \big(Y_p:(\ZZ/p^l\ZZ)^n\to(\ZZ/p^l\ZZ)^{|R_p|}\big),\quad F_p(0)=0.
+\]
+Write \(\rho_{p,j}=F_p(j)-F_p(j-1)\) for \(j\ge1\).
+Use \(v_p(p)=1\) and \(v_p(0)=+\infty\).
+
+\result{\textbf{Theorem 4.}
+For a square minor \(X_{I,J}\), write \(c_p=|I\cap R_p|\).
+For every depth \(k_p\ge1\),
+\[
+ v_p(\det X_{I,J})\ \ge\
+ \sum_{j=1}^{k_p}(c_p-\rho_{p,j})_+
+       =\max_{0\le l\le k_p}\big(lc_p-F_p(l)\big).                \tag{7}
+\]
+Interpolate \(F_p\) linearly between successive depths. For any
+\(0\le l_p\le k_p\), define
+\[
+ A_i=\sum_{p:i\in R_p}l_p\log p-\log(d\sqrt{s_i}),\qquad
+ B_j=-\tfrac12\log T_j .
+\]
+With the scaling from Section 4, omitting columns with \(T_j=0\),
+\[
+ \int_{\mathbb R}
+ \rank_{\mathbb Q}X_{\{i:A_i>t\},\{j:B_j>-t\}}\,dt
+                 \le\sum_{p\in\mathcal P} F_p(l_p)\log p.          \tag{8}
+\]}
+
+\lead{Proof of (7).}
+Use Smith normal form [2]. Write \(e_1\le e_2\le\cdots\)
+for the valuations of the invariant factors of \(Y_p\), extending
+by infinity for missing factors. Then
+\[
+ F_p(l)=\sum_i(l-e_i)_+,\qquad
+             \rho_{p,j}=\#\{i:e_i<j\}.
+\]
+Every minor of order \(c_p\) in \(Y_p\) is divisible to order
+at least \(\sum_{i\le c_p} e_i\), by expansion after the two
+unimodular basis changes. The same holds for the stated minor
+of \(X\) by Laplace expansion in its certified rows. Truncating
+each \(e_i\) at \(k_p\) gives the sum in (7). The successive
+increments of \(lc_p-F_p(l)\) are nonincreasing, proving the
+maximum formula.
+
+\nextpage{7. The second layer as an ordinary linear map}
+\lead{Proof of (8).}
+For any nonzero integer determinant \(D\),
+\(\sum_{p\in\mathcal P}v_p(D)\log p\le\log|D|\).
+Use (7) for each \(p\) with the chosen \(l_p\). The affine
+interpolation preserves the inequality. The upper bound from
+Hadamard in Section 4 then gives
+\[
+   \sum_{i\in I}A_i+\sum_{j\in J}B_j
+                 \le\sum_{p\in\mathcal P} F_p(l_p)\log p .
+\]
+Maximize over the minor and use (1).\done
+
+\lead{Corollary 5.}
+Let \(Y=Y_p,\ \bar Y=Y\bmod p\) and \(r=\rank_{\FF_p}\bar Y\).
+There is a canonical linear map
+\[
+ \beta_Y:\ker\bar Y\to\operatorname{coker}\bar Y,\qquad
+  v\longmapsto[\,Y\widetilde v/p\bmod p\,],\qquad
+                F_p(2)=2r+\rank_{\FF_p}\beta_Y.                  \tag{9}
+\]
+Choose any integral representative \(\widetilde v\) of \(v\).
+Changing it by \(p w\) adds \(\bar Y\bar w\) to the reduced
+value, which vanishes in the cokernel. This proves independence
+and linearity. In Smith coordinates the rank of \(\beta_Y\)
+is exactly the number of exponents equal to one. Indeed units
+have no kernel component, a single factor \(p\) gives a nonzero
+residue, and higher powers vanish after division. Changes of
+integral bases transport the kernel and cokernel isomorphically.
+The identity follows from the increments in Section 6.\done
+
+\lead{A strict distinction.}
+For \(X=\operatorname{diag}(1,p,p^2)\) and
+\(X'=\operatorname{diag}(1,p^2,p^2)\), both reductions have
+rank one. With all rows certified the depth-two counts are
+three and two, respectively. For the full determinant (7) gives
+orders at least three and four, both exact. Using just depth one
+gives two for both. In (8) take one prime, \(l_p=2\), \(d=s_i=1,\ M=0\)
+and use the actual column norms. The rank integrals are
+\(3\log p\) and \(2\log p\), again exact.
+
+This discrete calculation uses the entries through the required
+depth. Neither a rank modulo \(p\) nor an unspecified lift supplies
+the second digit. For comparison with the tensor question see [3].
+The proof above uses only integer linear algebra.
+
+\bib{1}{J.-G. Dumas, C. Pernet and Z. Sultan,
+\emph{Computing the Rank Profile Matrix}.
+\url{https://arxiv.org/abs/1501.05239}}
+\bib{2}{R. P. Stanley, \emph{Smith normal form in combinatorics}.
+\url{https://arxiv.org/abs/1602.00166}}
+\bib{3}{OpenAI, \emph{Arithmetic tensor geometry}, Section 2,
+December 11 edition. \url{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}}
+
+
+\paper{11}{One trajectory}{DIFFERENCE EQUATIONS}
+{A zero estimate along one trajectory\\of a three-dimensional recurrence}
+\abstractnote{We bound the number of observations on an arithmetic
+progression that can satisfy one polynomial relation for a rank-three
+recurrence in positive characteristic. Different state degrees may
+have different index-degree budgets. The argument bounds the height
+of a hypothetical invariant space by removing factors shared by
+rectangular minors. A nine-dimensional Lie algebra then controls
+the symmetric powers. A local version depends only on the span
+of the progression and the positions of the exceptions.}
+
+\heading{1. Statement}
+Let \(L\ge8\), let \(p>1000L\) be prime and let
+\(K=\overline{\FF}_p\). For \(\alpha\in\FF_{p^3}^{\times}\), put
+\(\alpha_i=\alpha^{p^i}\), \(A=\operatorname{diag}(\alpha_0,\alpha_1,\alpha_2)\),
+and assume \(T=\ord(\alpha_1/\alpha_0)\) satisfies \(T^2>2L\).
+Let \(J_0\) be the three-by-three matrix of ones. For \(z_0\ne0\)
+in \(K^3\), set
+\[
+ P(X)=(XI-J_0/2)A,\qquad z_j=j^{-1}P(j)z_{j-1},\quad 1\le j\le L.
+\]
+Every step is invertible, since \(\det P=(\det A)X^2(X-3/2)\).
+
+In a nonzero polynomial \(Q(X,Z)\), \(Z=(Z_1,Z_2,Z_3)\), let
+\(J\) list the active homogeneous degrees in \(Z\). In degree \(r\)
+allow index degree at most \(d_r\). Write
+\[
+ u_r=\binom{r+2}2,\quad u=\sum_{r\in J}u_r,\quad
+ B=\sum_{r\in J}u_r(d_r+1).
+\]
+List the first exponents of all these state monomials with
+multiplicity in increasing order \(a_1\le\cdots\le a_u\), and put
+\(C_J=\sum_{i<j}(a_j-a_i)\).
+
+\result{\textbf{Theorem 1.}
+Suppose \(Q(j,z_j)=0\) except at most \(E\) times on
+\(j=a,a+b,\ldots,a+(m-1)b\), where \(a\ge0,\ b,m\ge1\)
+are integers and \(a+(m-1)b\le L\). Then
+\[
+                          m+1\le B+uE+bC_J .                       \tag{1}
+\]}
+The polynomial may be chosen after observing the trajectory.
+
+\nextpage{2. Separating the symmetric powers}
+Let \(D=\max J\). For \(D=0\) use the ordinary root bound.
+Suppose \(D\ge1\) and (1) fails. The weight \(i\) in degree \(D\)
+occurs \(D-i+1\) times. Counting across each cut gives
+\[
+ C_J\ge\sum_{i=1}^D t_i(u_D-t_i)
+ =\frac{D(D+1)(D+2)(D+3)(2D+3)}{60}>\frac{D^4}{2},
+ \qquad t_i=\binom{D-i+2}{2}.
+\]
+The sum follows by expanding the quadratic \(t_i\) and summing
+powers through degree four. For the strict inequality divide
+the numerator by \(D^4\) and use \(2D+40/D>15\).
+The assumed failure implies \(m\ge B+uE+bC_J\).
+As \(bC_J\le m-u\le L/b\), we have
+\[
+              bD^2<\sqrt{2L}<T,\qquad D<p,\quad (u-1)b\le L.       \tag{2}
+\]
+
+Write \(\nu_r(Z)\) for the column of all degree-\(r\) monomials.
+Define \(S_r(B)\) by \(\nu_r(BZ)=S_r(B)\nu_r(Z)\).
+For \(1\le r\le D\), the eigenvalues of \(S_r(A)^b\) are
+distinct. In fact, for exponent difference \((x,y,z)\) of sum
+zero, their ratio is \((\alpha_1/\alpha_0)^{b(pz-x)}\).
+Since \(T\mid p^2+p+1\), equality would imply, by multiplication
+by \(p^2z-x\),
+\[
+ T\mid b(x^2+xz+z^2),\qquad 0<x^2+xz+z^2\le r^2 .
+\]
+Twice the form equals \(x^2+y^2+z^2\), and each of the positive
+and negative parts has absolute sum at most \(r\).
+This contradicts (2).
+
+\lead{Descent from a stride.}
+Over \(F=K(X)\), put \(\Phi_r v=S_r(P(X))v(X-1)\) and
+\(\Phi=\Phi_1\). Translation has order \(p\), so
+\(U=\Phi^p\) is linear, with leading matrix \(A^p X^p\).
+The leading term of \((\Phi_r^b)^p=S_r(U^b)\) has distinct
+eigenvalues by (2). Its discriminant is nonzero.
+A \(\Phi_r^b\)-invariant \(F\)-space is therefore a sum of
+eigenlines after scalar extension. The commuting \(S_r(U)\)
+preserves each line, hence preserves the space over \(F\).
+Both maps restrict bijectively. Since \(b<p\), integer powers
+of \(\Phi_r^b\) and \(\Phi_r^p\) recover \(\Phi_r\).
+
+\nextpage{3. Excluding lines and planes of small height}
+The height of a subspace of \(F^d\) is the largest degree of
+the entries in its primitive polynomial vector of maximal minors.
+To form this vector take any basis matrix, clear denominators of
+the minors and divide by their gcd. It is well defined up to a
+constant scalar.
+
+\lead{Two height facts.}
+A space of height \(h\) has an \(F\)-basis of polynomial vectors
+of entry degrees at most \(h\). Put a nonzero pivot minor in
+identity form and multiply by the corresponding primitive minor.
+Cramer's rule gives the assertion. A kernel of a rank-\(k\)
+polynomial matrix of entry degrees at most \(h\) has height at
+most \(kh\), by the complementary minors of \(k\) independent
+rows. A space and its annihilator have equal height.
+
+\lead{Lemma 2.}
+There is no \(\Phi\)-invariant line or plane of height \(n<p/4\).
+
+\lead{Proof.}
+For dimension \(j=1,2\), a primitive vector \(v\) of minors
+would satisfy
+\[
+       (\textstyle\bigwedge^j P(X))v(X-1)=q(X)v(X).                \tag{3}
+\]
+Primitivity excludes poles of \(q\). Its degree is \(j\) by the
+invertible leading matrix. Only \(0,\rho=3/2\) can be zeros.
+For \(j=2\), \(P(0)\) has rank one, forcing a zero at zero.
+Thus \(q=\lambda X^{j-s}(X-\rho)^s\), \(s=0,1\).
+
+Write \(v=v_nX^n+\cdots\). The leading matrix \(\bigwedge^j A\)
+has distinct eigenvalues, so \(v_n\) lies on a coordinate axis.
+The corresponding principal minor of \(I-tJ_0/2\) is
+\(1-jt/2+O(t^2)\). Comparing the next coefficient of (3) on
+that axis cancels the terms from \(v_{n-1}\), giving
+\[
+                        2n\equiv3s-j\pmod p.
+\]
+Since \(0\le2n<p/2\), only \(j=s=n=1\) survives.
+Scale \(v=Xe_i+w\), \(\lambda=\alpha_i\).
+At zero, \(J_0A(w-e_i)/2=\rho\lambda w\), so all components
+of \(w\) are equal. Comparing the coefficient of \(X\) in
+the other two coordinates gives
+\[
+                    w_l=\frac{\lambda}{2(\alpha_l-\lambda)}
+                    \qquad (l\ne i).
+\]
+These values differ, a contradiction.\done
+
+\nextpage{4. A stabilizer with nine coordinates}
+\lead{Lemma 3.}
+Under (2), for \(1\le r\le D\) no nonzero proper subspace of
+height at most \(L\) is invariant under \(\Phi_r^b\).
+
+Suppose \(W\) is such a space. Section 2 gives invariance under
+\(\Phi_r\). Let \(D_r(B)\) be the coefficient of \(t\) in
+\(S_r(I+tB)\), and let
+\[
+        \mathfrak h=\{B\in\operatorname{Mat}_3(F):D_r(B)W\subseteq W\}.
+\]
+It is closed under brackets by the coefficient of \(st\) in the
+group commutator of \(I+sB\) and \(I+tC\).
+Differentiating conjugation gives
+\(D_r(GBG^{-1})=S_r(G)D_r(B)S_r(G)^{-1}\), so
+\(\mathfrak h\) is stable under
+\[
+                       B(X)\mapsto P(X)B(X-1)P(X)^{-1}.            \tag{4}
+\]
+
+In an eigenbasis of \(U^b\) over a splitting field, \(W\) is
+spanned by monomial coordinate vectors because \(S_r(U^b)\)
+has simple spectrum. Hence \(\mathfrak h\) contains all diagonal
+matrices in that basis. Bracketing with a generic diagonal matrix
+separates the six off-diagonal positions by distinct nonzero
+eigenvalues. Polynomial projection shows that the remaining
+space is spanned by a subset of the matrix units \(E_{ij}\).
+It is a proper subset. All units together would move any index
+\(\gamma\) with \(\gamma_j>0\) to \(\gamma+e_i-e_j\) with
+nonzero coefficient \(\gamma_i+1\) since \(r<p\). Such moves
+connect the full set of degree-\(r\) monomials.
+
+The defining equations of \(\mathfrak h\) have degrees at most
+\(2L\), using polynomial bases of \(W\) and its annihilator.
+Their rank is at most six by the diagonal directions. Hence
+\(\mathfrak h\) has height at most \(12L\).
+For the pairing \(\operatorname{tr}(BC)\) let
+\(\mathfrak n=\mathfrak h\cap\mathfrak h^\perp\).
+If nonzero, its defining equations have rank at most eight
+and degree at most \(12L\), so its height is at most \(96L\).
+
+In the eigenbasis the radical consists of units present without
+their opposites. These directed edges cannot form a cycle, since
+brackets would supply a missing opposite. Some row is absent.
+The sum of their images is therefore nonzero and proper.
+It is defined over \(F\), invariant under \(\Phi\) by (4), and
+has a basis selected from columns of a polynomial basis of
+\(\mathfrak n\). Its height is at most \(192L<p/4\), contradicting
+Lemma 2.
+
+\nextpage{5. The nondegenerate pairing}
+It remains to exclude \(\mathfrak h\) with nondegenerate trace
+pairing. Write \(j=\dim\mathfrak h\) and \(v(X)\) for its
+primitive vector of minors, of degree \(n\le12L\).
+With \(\operatorname{Ad}_G B=GBG^{-1}\), (4) gives
+\[
+ \left(\textstyle\bigwedge^j\operatorname{Ad}_{P(X)}\right)v(X-1)
+   =q(X)v(X),\qquad q(X)=\lambda\big((X-\rho)/X\big)^s
+\]
+for an integer \(s\) and \(\lambda\ne0\).
+Indeed the matrix and its inverse are regular away from \(0,\rho\)
+and invertible at infinity. Primitivity excludes other finite
+zeros and poles of the multiplier.
+
+On exterior powers use the determinant pairing induced by the
+trace. Nondegeneracy gives \(g(X)=\langle v,v\rangle\ne0\).
+Conjugation invariance implies
+\[
+                g(X-1)=q(X)^2 g(X),\qquad \deg g\le24L .
+\]
+On the prime field the zero multiplicities are constant on
+\(0,\ldots,(p+3)/2-1\) and on \((p+3)/2,\ldots,p-1\).
+The two values differ by \(2|s|\) in absolute value.
+If \(s\ne0\), this forces degree at least \(p-3>24L\).
+Thus \(q=\lambda\) is constant.
+
+Take \(H\) with zero diagonal and
+\(H_{ij}=-\alpha_j/(2(\alpha_j-\alpha_i))\) for \(i\ne j\).
+Modulo \(t^2\),
+\[
+             (I-tJ_0/2)A=(1-t/2)(I+tH)A(I-tH).
+\]
+The scalar cancels in conjugation. With \(t=1/X\) the exterior
+matrix is \(T_0+t[S,T_0]+O(t^2)\), where
+\(T_0=\bigwedge^j\operatorname{Ad}_A\) is diagonal and \(S\)
+is the linear term for \(I+tH\). Project the next coefficient
+onto the \(\lambda\)-eigenspace of \(T_0\). The commutator
+has zero projection on \(v_n\). The \(v_{n-1}\) terms cancel,
+leaving \(n\lambda v_n=0\). Since \(n<p\), \(n=0\).
+
+Now \(\mathfrak h\) is constant and stable under \(\operatorname{Ad}_A\)
+and brackets with \(J_0\), by the first two terms of (4).
+The six off-diagonal ratios \(\alpha_i/\alpha_j\) are distinct
+by the separation calculation with degree two and stride one,
+since \(T>4\). Interpolation in \(A^iJ_0A^{-i}\) isolates each
+off-diagonal unit. Brackets supply the diagonal differences.
+
+\nextpage{6. Forced factors in rectangular minors}
+Thus \(\mathfrak h\) is stable under brackets with every matrix.
+It contains the scalars and has dimension at least three. A
+nonscalar diagonal gives a unit by bracketing. From a nondiagonal
+element one can isolate a unit by projecting under a generic
+diagonal bracket. Bracketing that unit with its opposite gives
+a diagonal with entries \(1,-1,0\) in some order. All units now
+follow by brackets, and the diagonal differences and identity
+span the diagonals since \(p>3\). This contradicts properness
+and finishes Lemma 3.\done
+
+\heading{The shifted rows}
+Write \(y_j=(\nu_r(z_j))_{r\in J}\) and \(Q(X,Z)=\ell(X)y(Z)\).
+Use \(S_0=1\). Define
+\[
+ R(X)=\bigoplus_{r\in J}X^{D-r}S_r(P(X)),\qquad
+ \ell_i(X)=\ell(X+ib)R(X+ib)\cdots R(X+1),\quad 0\le i<u .
+\]
+An empty product is the identity. Then \(j^Dy_j=R(j)y_{j-1}\).
+An entry of \(\ell_i\) in block \(r\) has degree at most \(d_r+Dib\).
+
+At \(0\) and \(\rho\) the elementary divisor exponents of \(P\)
+are \(0,1,1\) and \(1,0,0\), respectively. Diagonalize \(J_0\)
+and absorb the constant invertible matrices on the two sides.
+Passing to the monomial representation gives the lists
+\(D-a_i\) at zero and \(a_i\) at \(\rho\) for \(R\).
+Every minor of order \(t\) has order at least the sum of the
+smallest \(t\) local exponents by Cauchy--Binet.
+
+Consider all maximal minors of the first \(w\) rows,
+\(1\le w\le u\). For \(1\le k<w\) and \((k-1)b<j\le kb\),
+the last \(t=w-k\) rows share the right factor
+\(R(X+j)\cdots R(X+1)\). Expanding along these rows forces at
+\(-j,\rho-j\) a combined order at least
+\[
+       Dt-\Delta_t,\qquad
+       \Delta_t=\sum_{i=u-t+1}^u a_i-\sum_{i=1}^{t}a_i.
+\]
+The sites are distinct and outside \([0,L]\) in the prime field
+by (2) and \(p>1000L\). Before division the degrees are at most
+\(\sum_r u_r d_r+Dbw(w-1)/2\). Removing these common factors
+bounds every remaining degree by
+\[
+ H_0=\sum_r u_r d_r+bC_J,\qquad
+       \sum_{t=1}^{u-1}\Delta_t=\sum_i(2i-u-1)a_i=C_J.             \tag{5}
+\]
+
+\nextpage{7. The determinant on the observed trajectory}
+By the assumed violation, \(H_0\le m-u-uE\le L\).
+If the first dependence occurs at row \(\ell_w\), \(w<u\),
+the span of the preceding \(w\) rows is invariant under the
+invertible semilinear row shift
+\(c(X)\mapsto c(X+b)R(X+b)\cdots R(X+1)\).
+Its nonzero kernel \(V\) has height at most \(H_0\) by (5).
+Replacing \(X\) by \(X-b\) in the row-space identity shows
+that \(V\) is invariant under
+\[
+           v(X)\longmapsto R(X)\cdots R(X-b+1)v(X-b).
+\]
+
+Choose a minimal set of blocks \(I\) with
+\(V_I=V\cap\bigoplus_{r\in I}F^{u_r}\ne0\).
+Projection onto each of these blocks is injective on \(V_I\).
+Each image has height at most \(H_0\). Indeed, restrict the
+\(w\) rows to columns in \(I\). If the restriction has rank
+\(q\), fix \(w-q\) other columns completing its column span.
+Adjoining them to each choice of \(q\) restricted columns gives
+maximal minors of the original matrix. Up to signs and a common
+factor these are the complementary kernel coordinates of \(V_I\).
+An injective coordinate projection selects a sublist. Neither
+operation increases primitive height.
+
+Each image is invariant under \(\Phi_r^b\) up to a nonzero scalar
+from the powers of \(X\) in \(R\). Lemma 3 forces it to be the
+whole block, also true in dimension one for \(r=0\).
+The \(u_r\) are distinct. By injectivity, \(I\) is a singleton,
+placing an entire active block in the kernel of \(\ell_0\).
+This is impossible. The full determinant is therefore nonzero.
+
+\lead{Counting windows.}
+At least \(m-u+1-uE\) windows of \(u\) consecutive samples
+have no exception. At the first index \(j\) of each,
+\[
+       \ell_i(j)y_j=\left(\prod_{h=1}^{ib}(j+h)^D\right)
+                    Q(j+ib,z_{j+ib})=0\qquad (0\le i<u).
+\]
+Since \(y_j\ne0\), these distinct roots of the determinant
+survive the division in (5). Thus \(m-u+1-uE\le H_0\),
+contradicting the assumed failure of (1).\done
+
+For \(J=\{0,1,2\}\) the weights comprise six zeros, three ones
+and a two, so \(C_J=33\). With \(d_0=2,d_1=1,d_2=0\) we get
+\(B=15\). No such relation holds at 48 consecutive observations.
+
+\nextpage{8. A bound that keeps the positions of the exceptions}
+The global cutoff in Section 1 can be replaced by a local
+condition. Let \(m\ge2,\ b\ge1,\ a\ge0\), and put \(S=(m-1)b\).
+Suppose \(p>1000\max(8,S)\) and \(T^2>2\max(8,S)\).
+Read all indices in the prime field. Start at any nonzero
+\(z_a\) and run the recurrence over the next \(S\) steps,
+requiring that no step index hits \(0\) or \(3/2\) modulo \(p\).
+Let \(E_0\subseteq\{0,\ldots,m-1\}\) be the exceptional sample
+positions, outside which \(Q(a+ib,z_{a+ib})=0\). For \(m\ge u\)
+write
+\[
+ \mathcal B=\bigcup_{e\in E_0}\big([e-u+1,e]\cap[0,m-u]\cap\ZZ\big).
+\]
+Set \(\mathcal B=\varnothing\) if \(m<u\).
+
+\result{\textbf{Corollary 4.}
+In the notation of Theorem 1,
+\[
+                     m+1\le B+b C_J+|\mathcal B| .                 \tag{6}
+\]
+In particular a single run of \(v\ge1\) consecutive exceptions
+costs at most \(u+v-1\) windows, even near the ends.}
+
+\lead{Proof.}
+If \(m<u\), use \(B\ge u\). For \(D=0\) use the ordinary root
+bound on \(m\) distinct indices. Otherwise a violation implies
+\(m\ge B+bC_J+|\mathcal B|\), so (2) holds with
+\(L=\max(8,S)\), as does \(H_0\le m-u\le L\).
+Sections 2--7 prove nonvanishing of the same polynomial
+determinant and the same degree bound. All those arguments use
+the span bound and the formal shift, independently of \(a\).
+
+For a window starting at \(j=a+ib\), the common factors removed
+in (5) could vanish only if a step index between \(j+1\)
+and \(j+(u-1)b\) were \(0\) or \(3/2\). Both are excluded.
+The \(m-u+1-|\mathcal B|\) good starts are distinct modulo \(p\).
+The root count gives \(m-u+1-|\mathcal B|\le H_0\), proving (6).
+The interval union for a run has the claimed length.\done
+
+\lead{Example.}
+For the mixed example on the preceding page, \(u=10\) and
+\(B+C_J=48\). Five consecutive exceptions permit \(m\le61\)
+at stride one. The bound using only their number gives \(m\le97\).
+Only the span and the absence of singular steps are required
+in the local version.
+
+\bib{1}{For background on semilinear difference systems see
+M. van der Put and M. F. Singer, \emph{Galois Theory of Difference
+Equations}. \url{https://doi.org/10.1007/BFb0096118}}
+
+
+\paper{12}{Scored exterior powers}{TENSOR GEOMETRY}
+{Weighted minors of exterior powers\\at two sites}
+\abstractnote{We evaluate the two-site limit for a scored
+determinant tensor using a single rank profile. A finite polynomial
+controls the largest weighted block rank at each exterior degree.
+Two rational matrices have identical polynomials for every choice
+of scores and identical limiting values for all placements in
+the scored exterior theorem, yet a prescribed block has different
+rank. Direct sums make the ratio exponential. On the resulting
+binary family we determine the exact number of extra bits needed
+to answer every block query.}
+
+\heading{1. The finite question}
+Let \(Y\) be an \(m\)-by-\(n\) matrix over any field, \(m,n\ge1\).
+Give its rows real scores \(a_i\) and its columns scores \(b_j\).
+Permute rows and columns independently so that both lists are
+nonincreasing, resolving ties arbitrarily. Let \(\mathcal P\)
+be the pivot positions of its rank profile. Each leading
+rectangle has rank equal to the number of these positions
+inside it. Set \(r=\rank Y\) and \(w_{ij}=a_i+b_j\).
+
+Consider \(Y\otimes I_N\) for \(N\ge1\). Each original index
+now has \(N\) copies. In the matrix of all order-\(d\) minors,
+group row sets and column sets by their counts
+\(\ell\in\{0,\dots,N\}^m,\ c\in\{0,\dots,N\}^n\).
+Their coordinate sums are both \(d\).
+Write \(C_{\ell,c}\) for the corresponding block of minors.
+Keep the determinant signs throughout. The empty minor equals one.
+
+For a positive real \(\tau\) define
+\[
+ V_{N,d}=\max_{\ell,c}
+       e^{(a\cdot\ell+b\cdot c)/\tau}\rank C_{\ell,c},
+ \qquad
+ Z_{N,d}=[z^d]\prod_{(i,j)\in\mathcal P}
+                         (1+ze^{w_{ij}/\tau})^N .                 \tag{1}
+\]
+The real numbers only weight ranks. They never enter the
+ground field.
+
+\result{\textbf{Theorem 1.} For \(0\le d\le Nr\), let \(B_{N,d}\)
+count the possible pairs of count vectors, including zero blocks.
+Then
+\[
+           V_{N,d}\le Z_{N,d}\le B_{N,d}V_{N,d},\qquad
+           B_{N,d}\le(N+1)^{m+n-2}.                               \tag{2}
+\]
+This holds separately at every degree.}
+
+\nextpage{2. An integral of rectangular ranks}
+\lead{Lemma 2.}
+Let \(D\) be a matrix with real row and column scores \(u,v\).
+There is a factorization \(D=LPU\) with \(L,U\) invertible
+lower and upper triangular matrices in decreasing score order,
+and \(P\) a matrix with at most one nonzero entry per row and
+column. Its support is the rank profile [1].
+In that order put
+\[
+ \mathcal I(D)=\frac{1}{\tau^2}\iint_{\mathbb R^2}
+  e^{(s+t)/\tau}
+  \rank D_{\{i:u_i>s\},\{j:v_j>t\}}\,ds\,dt.
+\]
+Then \(\mathcal I(D)=\sum_{P_{ij}\ne0} e^{(u_i+v_j)/\tau}\).
+
+\lead{Proof.}
+Use the leftmost nonzero entry of the first nonzero row.
+Clear its column below it by row operations and its row to
+the right by column operations. Repeat on the unused rows
+and columns in their existing orders. Inverting these operations
+gives the claimed factorization. Leading rectangle ranks are
+preserved, so the support is determined by their successive
+differences in the two coordinates. A pivot contributes on
+\(s<u_i,\ t<v_j\). Direct integration gives its weight.\done
+
+\lead{Block comparison.}
+Partition rows and columns into groups with constant scores
+on each group. Write \(D_{A,B}\) for a block, with scores
+\(u_A,v_B\). Then
+\[
+ \max_{A,B} e^{(u_A+v_B)/\tau}\rank D_{A,B}
+ \le\mathcal I(D)\le
+ \sum_{A,B} e^{(u_A+v_B)/\tau}\rank D_{A,B}.                       \tag{3}
+\]
+For the lower bound restrict to thresholds containing that
+block. For the upper bound write the active rectangle as a
+sum of its blocks extended by zeros and use rank subadditivity.
+Integration is finite by the pivot formula. Grouping by equal
+scores alone is unnecessary. Distinct groups may have the
+same score.
+
+The ordinary rank integral for a maximum-weight minor uses a
+single parameter and opposite thresholds. Here independent
+thresholds and an exponential weight count contributions from
+the entire pivot support. This change allows the integral to
+factor on exterior powers.
+
+\nextpage{3. Evaluating the integral without forming the power}
+\lead{Proof of Theorem 1.}
+Take the factorization \(Y=LPU\) in the stated orders.
+Apply the exterior power of degree \(d\) to the factorization
+after tensoring with \(I_N\). Cauchy--Binet gives
+\[
+ C=\bigwedge^d(Y\otimes I_N)
+   =\bigwedge^d(L\otimes I_N)\,
+    \bigwedge^d(P\otimes I_N)\,
+    \bigwedge^d(U\otimes I_N).
+\]
+Here \(C\) is the entire matrix containing the blocks in (1).
+
+Order the row subsets by decreasing sum of their scores and
+break ties lexicographically in the expanded row order.
+Do the same for the column subsets. The left factor stays lower
+triangular. In fact a nonzero minor of a lower triangular matrix
+requires each sorted row index to be at least its matched sorted
+column index. Otherwise the first violating prefix has too few
+available columns. Thus the row score sum is no larger, and at
+equality the row subset comes no earlier. The right factor
+satisfies the reverse ordering. Both factors are invertible.
+
+The middle matrix is a partial permutation with nonzero weights.
+Its nonzeros correspond exactly to selecting \(d\) distinct
+copies of pivots. Each copy of \((i,j)\) adds \(w_{ij}\) to
+the score. The sum in Lemma 2 is therefore the coefficient
+\(Z_{N,d}\) in (1). Apply (3) with the count-vector partition.
+Each pair of last counts is forced by the preceding counts and
+\(d\), giving the bound on \(B_{N,d}\).\done
+
+\lead{All degrees at once.}
+Set \(V_N=\max_d V_{N,d}\).
+Across degrees a count pair is specified by the \(m\) row counts
+and \(n-1\) column counts, since their sums must agree. Hence
+\[
+ V_N\le \prod_{(i,j)\in\mathcal P}(1+e^{w_{ij}/\tau})^N
+                    \le (N+1)^{m+n-1} V_N .
+\]
+In particular, for \(L_\tau=\sum_{\mathcal P}\tau\log(1+e^{w_{ij}/\tau})\),
+\[
+  0\le L_\tau-\frac{\tau}{N}\log V_N
+       \le \frac{(m+n-1)\tau\log(N+1)}{N}.                         \tag{4}
+\]
+Only the all-degree product was evaluated at \(z=1\).
+Computing an interior coefficient in (1) is a separate task.
+
+\nextpage{4. Relation to scored determinant tensors}
+Use the list of columns of \([I_m\mid Y]\). Assign score
+\(-a_i\) to identity column \(i\) at the first site, and \(b_j\)
+to column \(j\) of \(Y\) at a second site at distance \(\tau\).
+Use natural logarithms. For each column choose a subset of its
+\(N\) copies and form the determinant of all selected columns
+in the expanded list. Only \(mN\) columns in total can contribute.
+A sector fixes the number selected from each original column.
+
+If the identity column counts are \(N-\ell_i\) and the other
+counts are \(c_j\), expansion along the identity columns gives
+\(C_{\ell,c}\) after complementing the selected identity indices.
+The sign of this expansion depends only on the chosen identity
+indices at fixed degree. Thus sign changes multiply entire rows
+by units and do not affect rank. The two-site value of each
+nonzero sector is \(\tau\log\rank C_{\ell,c}\) before its scores
+are added. The maximum including scores is
+\[
+                       M_N=-N\sum_i a_i+\tau\log V_N .
+\]
+
+\result{\textbf{Corollary 3.}
+The limiting score for this placement is
+\[
+ \lim_{N\to\infty}\frac{M_N}{N}
+      =-\sum_i a_i+\sum_{(i,j)\in\mathcal P}
+                            \tau\log(1+e^{w_{ij}/\tau}).             \tag{5}
+\]
+The error is bounded by (4). No asymptotic existence result
+is required for this calculation.}
+
+\lead{Comparison with OpenAI [2, Theorem B.1].}
+That theorem permits arbitrary placements on a Euclidean
+spectral flat. In the present placement it gives the expected
+best basis score after adding the same \(\tau Z\) to every
+\(Y\)-column, where \(\Pr(Z>t)=(1+e^t)^{-1}\).
+The gain over the identity basis is a maximum-weight minor.
+By the rank profile argument of Paper 10, or greedy basis
+selection on \([I_m\mid Y]\), the gain is
+\(\sum_{\mathcal P}(w_{ij}+\tau Z)_+\). To see the greedy formula,
+integrate the difference of the counts above each score threshold
+for the greedy and identity bases. The difference is the rank of
+the remaining threshold rectangle after removing the available
+identity axes. Integrating each pivot's interval gives its
+positive part. Finally,
+\[
+ \mathbb E (w+\tau Z)_+
+       =\int_0^\infty \frac{du}{1+e^{(u-w)/\tau}}
+       =\tau\log(1+e^{w/\tau}).
+\]
+Thus (5) agrees with the general theorem. The fixed-degree
+bounds in (2) do not require that theorem.
+
+\nextpage{5. Equal limiting data and unequal individual ranks}
+\result{\textbf{Theorem 4.}
+There are two rational matrices with the same \(Z_{N,d}\)
+for every \(N,d\) and every choice of row and column scores.
+Their augmented lists have the same limiting values in [2,
+Theorem B.1] for all placements and scores. Yet even at
+\(N=2\) a specified block has rank three for one and four
+for the other. The ratio can be \((4/3)^h\) on \(h\) copies.}
+
+\lead{Proof.}
+Let
+\[
+             Y_t=\begin{pmatrix}1&1\\1&t\end{pmatrix},
+                    \qquad t=-1,\ 2 .
+\]
+Every square minor of each matrix is nonzero. Thus all rectangle
+ranks agree in every ordering. The products in (1) coincide.
+The two lists \([I_2\mid Y_t]\) also have the same column bases,
+since every pair is independent. The expected maximum in [2]
+only uses the set of bases, so it is identical for both lists
+at every placement.
+
+Choose one row from each group and one column from each group.
+With copy indices \(i,j,k,l\) the entry is
+\[
+      t\,\mathbf1_{i=k}\mathbf1_{j=l}
+                 -\mathbf1_{i=l}\mathbf1_{j=k}.
+\]
+Thus the block is \(tI-S\), where \(S(x\otimes y)=y\otimes x\).
+The symmetric and alternating subspaces have dimensions
+\(N(N+1)/2\) and \(N(N-1)/2\), respectively.
+At \(t=-1\) the alternating subspace is the kernel. At \(t=2\)
+the operator is invertible. This proves the claimed ranks.
+On \(e_1\otimes e_2-e_2\otimes e_1\), even the individual
+multiplier \(t+1\) is zero in one case and three in the other.
+
+Take \(h\) diagonal blocks, with \(N=2\) and one chosen copy
+at each original row and column. The matrix of these minors
+is the tensor product of the \(h\) blocks by multiplicativity
+of block diagonal determinants. All rectangle ranks still
+agree, as do the augmented column bases. The individual ranks
+are now \(3^h\) and \(4^h\).\done
+
+\lead{Scope.}
+The obstruction concerns what can be recovered from rank profiles
+and optimized spectral values. A procedure that also sees the
+original matrix can distinguish these examples immediately.
+There is no general lower bound for such a procedure here.
+
+\nextpage{6. Examples and the cost of the different outputs}
+\lead{One pivot.}
+For a single nonzero entry the degree-\(d\) block is a scalar
+multiple of the identity on the \(d\)-subsets of \([N]\).
+In this case both sides of (2) coincide with
+\[
+                       \binom Nd e^{dw/\tau}.
+\]
+At \(w=0\) the sum over degrees is \(2^N\), but even the largest
+sector is smaller for every \(N\ge1\). The limit in (5) does
+not assert finite equality of a maximum and a sum.
+
+\lead{Two pivots.}
+Use either matrix of Section 5 with \(a=(\log 2,0)\),
+\(b=(0,-\log 2)\) and \(\tau=1\).
+Both pivots are diagonal. The polynomial in (1) is
+\[
+                       (1+2z)^N(1+z/2)^N .
+\]
+For \(N=2\) the five coefficients are
+\(1,5,33/4,5,1\). Their sum is \(81/4\).
+The particular block of Theorem 4 has weight one. Its two
+ranks differ despite the common middle coefficient.
+The limiting score in (5) is \(\log(9/4)\) for either matrix.
+
+\heading{What computation is justified?}
+With explicitly supplied entries and ordered scores, ordinary
+elimination finds the pivot support in
+\(O(mn\min(m,n))\) field operations, using \(O(mn)\) storage.
+Sorting adds \(O(m\log(m+1)+n\log(n+1))\) comparisons.
+Formula (5) then uses \(r\) elementary real function evaluations
+in a real arithmetic model. It is also an exact symbolic formula.
+A bit cost needs a representation and an accuracy requirement.
+
+For prescribed parameters and fixed \(d\), truncating the product
+in (1) at degree \(d\) and using binary powering costs
+\(O(r(d+1)^2\log(N+1))\) scalar operations with schoolbook
+multiplication. This does not give a logarithmic dependence
+on an arbitrary interior degree, nor does (2) evaluate a
+specified block. The separation in Theorem 4 explains why
+that distinction is necessary.
+
+\nextpage{7. What additional data suffice?}
+Regard the nonzero positions of \(Y\) as edges of a bipartite
+graph on the \(m\) row and \(n\) column vertices. Let \(e\) be
+the number of edges and \(c_0\) the number of connected components,
+counting isolated vertices. The support is part of the given data.
+
+\result{\textbf{Proposition 5.}
+The support together with \(e-m-n+c_0\) nonzero field elements
+determines the ranks of all count blocks at all lengths.
+For a forest the support alone suffices.
+There is a family with \(h\) independent cycles for which exactly
+\(h\) extra bits are needed to answer all block-rank queries
+given every limiting score of [2, Theorem B.1].}
+
+\lead{Proof.}
+For nonzero scalars \(r_i,s_j\), replace \(Y_{ij}\) by
+\(r_iY_{ij}s_j\). Every entry of a fixed block is multiplied
+by the same unit
+\[
+             \prod_i r_i^{\ell_i}\prod_j s_j^{c_j}.               \tag{6}
+\]
+Choose a spanning tree in each component and give one vertex
+scalar one. Traversing tree edges away from it determines each
+new scalar by making the corresponding matrix entry one.
+There are \(m+n-c_0\) tree edges. The remaining entries are
+the stated data. Under rescaling of the original matrix the
+normalized entries are unchanged, since changing a component's
+starting scalar acts reciprocally on the two vertex classes.
+
+On a full two-by-two matrix with entries in row order \(a,b,c,d\),
+the sole extra entry can be \(ad/(bc)\). For the two matrices
+of Section 5 this is precisely the missing \(t\). Now take a
+block diagonal matrix with \(h\) independent choices of
+\(t=-1\) or \(t=2\). All \(2^h\) matrices have the same support,
+rectangle ranks and column bases after augmentation. To read a
+single choice use \(N=2\), counts one at its two rows and two
+columns, and counts zero elsewhere. The resulting block has
+rank three or four. Thus all \(2^h\) answer vectors differ.
+Any fixed-length binary summary supporting every query must
+have at least \(h\) bits. Recording the choices attains it.\done
+
+The reconstruction statement is about sufficient information.
+Computing the normal form is linear in the support size plus
+the vertex count with adjacency lists. Evaluating a general
+block rank from that form can still require a large matrix.
+The binary lower bound concerns a summary prepared before the
+query is selected.
+
+\bib{1}{J.-G. Dumas, C. Pernet and Z. Sultan,
+\emph{Computing the Rank Profile Matrix}.
+\url{https://arxiv.org/abs/1501.05239}}
+\bib{2}{OpenAI, \emph{Arithmetic tensor geometry}, December 11,
+2026 edition, Appendix B, especially Theorem B.1 and the
+example of minors of a shear.
+\url{https://github.com/openai/math/blob/main/preprints/Arithmetic-tensor-geometry-December-11-2026/paper.pdf}}
+
+\end{document}
