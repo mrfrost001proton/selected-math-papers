@@ -1,0 +1,59 @@
+name: Publish English marked-norm note
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'notes/marked-norms/source_bundle.json.xz'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: publish-marked-norms
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - name: Check out publication sources
+        uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          ref: main
+      - name: Install document tools
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends texlive-latex-recommended texlive-fonts-recommended lmodern python3-pymupdf poppler-utils
+      - name: Verify and extract the English source bundle
+        run: |
+          /usr/bin/python3 - <<'PY'
+          from pathlib import Path
+          import hashlib, json, lzma
+          root = Path('notes/marked-norms')
+          archive = root / 'source_bundle.json.xz'
+          data = archive.read_bytes()
+          assert hashlib.sha256(data).hexdigest() == '49f00ba440765ee7e0116dc46ea70d9db6596069216e17504562334d8f4a0e43'
+          files = json.loads(lzma.decompress(data))
+          allowed = {'marked_norms_scalar_recovery.tex', 'verify.py', 'results.json', 'build.py', 'README.md'}
+          assert set(files) == allowed
+          for name, text in files.items():
+              assert isinstance(text, str)
+              (root / name).write_text(text, encoding='utf-8')
+          PY
+      - name: Compile, sanitize and verify
+        run: |
+          /usr/bin/python3 notes/marked-norms/build.py
+          pdfinfo notes/marked-norms/marked_norms_scalar_recovery.pdf
+          cd notes/marked-norms
+          sha256sum --check SHA256SUMS
+      - name: Publish the verified PDF and supporting files
+        run: |
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -- notes/marked-norms/marked_norms_scalar_recovery.pdf notes/marked-norms/marked_norms_scalar_recovery.tex notes/marked-norms/verify.py notes/marked-norms/results.json notes/marked-norms/build.py notes/marked-norms/README.md notes/marked-norms/privacy_audit.json notes/marked-norms/SHA256SUMS
+          if git diff --cached --quiet; then exit 0; fi
+          git commit -m 'Publish unsigned English marked-norm note and exact checks'
+          git push origin HEAD:main
