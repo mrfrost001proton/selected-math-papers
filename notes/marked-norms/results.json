@@ -1,0 +1,170 @@
+{
+  "scope": "Exact tests of reductions; reference H oracles are not compact evaluators.",
+  "fibres": [
+    {
+      "q": 67,
+      "n": 79,
+      "b": 1153,
+      "field_polynomial": "u^16+1u+6",
+      "zeta_seed": "u+0",
+      "c": 616,
+      "points_checked": 79,
+      "oracle_calls_per_recovery": 16,
+      "largest_value_fibre": 2,
+      "CM_least_roots": [
+        23,
+        55
+      ],
+      "CM_alignment": {
+        "23": [],
+        "55": []
+      },
+      "orientation_and_recovery": "PASS",
+      "green_equation": "PASS",
+      "origin_indicator": "PASS"
+    },
+    {
+      "q": 79,
+      "n": 67,
+      "b": 97,
+      "field_polynomial": "u^16+1u+1",
+      "zeta_seed": "u+0",
+      "c": 82,
+      "points_checked": 67,
+      "oracle_calls_per_recovery": 16,
+      "largest_value_fibre": 2,
+      "CM_least_roots": [
+        29,
+        37
+      ],
+      "CM_alignment": {
+        "29": [],
+        "37": []
+      },
+      "orientation_and_recovery": "PASS",
+      "green_equation": "PASS",
+      "origin_indicator": "PASS"
+    },
+    {
+      "q": 349,
+      "n": 313,
+      "b": 449,
+      "field_polynomial": "u^16+1u+2",
+      "zeta_seed": "u+0",
+      "c": 381,
+      "points_checked": 313,
+      "oracle_calls_per_recovery": 20,
+      "largest_value_fibre": 2,
+      "CM_least_roots": [
+        98,
+        214
+      ],
+      "CM_alignment": {
+        "98": [],
+        "214": []
+      },
+      "orientation_and_recovery": "PASS",
+      "green_equation": "PASS",
+      "origin_indicator": "PASS"
+    },
+    {
+      "q": 733,
+      "n": 691,
+      "b": 337,
+      "field_polynomial": "u^16+1u+16",
+      "zeta_seed": "u+0",
+      "c": 177,
+      "points_checked": 691,
+      "oracle_calls_per_recovery": 22,
+      "largest_value_fibre": 6,
+      "CM_least_roots": [
+        253,
+        437
+      ],
+      "CM_alignment": {
+        "253": [],
+        "437": []
+      },
+      "orientation_and_recovery": "PASS",
+      "green_equation": "PASS",
+      "origin_indicator": "PASS"
+    },
+    {
+      "q": 967,
+      "n": 907,
+      "b": 10529,
+      "field_polynomial": "u^16+1u+1",
+      "zeta_seed": "u+0",
+      "c": 5718,
+      "points_checked": 907,
+      "oracle_calls_per_recovery": 22,
+      "largest_value_fibre": 2,
+      "CM_least_roots": [
+        384,
+        522
+      ],
+      "CM_alignment": {
+        "384": [],
+        "522": []
+      },
+      "orientation_and_recovery": "PASS",
+      "green_equation": "PASS",
+      "origin_indicator": "PASS"
+    },
+    {
+      "q": 97,
+      "n": 79,
+      "b": 51,
+      "field_polynomial": "u^16+1u+19",
+      "zeta_seed": "u+6",
+      "c": 14,
+      "points_checked": 79,
+      "oracle_calls_per_recovery": 16,
+      "largest_value_fibre": 4,
+      "CM_least_roots": [
+        23,
+        55
+      ],
+      "CM_alignment": {
+        "23": [
+          [
+            3,
+            -1
+          ]
+        ],
+        "55": [
+          [
+            12,
+            1
+          ]
+        ]
+      },
+      "orientation_and_recovery": "PASS",
+      "green_equation": "PASS",
+      "origin_indicator": "PASS"
+    }
+  ],
+  "total_points_checked": 2136,
+  "secp256k1": {
+    "p": "115792089237316195423570985008687907853269984665640564039457584007908834671663",
+    "n": "115792089237316195423570985008687907852837564279074904382605163141518161494337",
+    "b": "733750304412278613618480432299585967297642727005020058270749377485",
+    "c": "133669331655928231969945216350211556761951350162797964873188446181",
+    "field_polynomial": "u^16+u+9",
+    "field_irreducible": true,
+    "zeta_seed": "u",
+    "zeta_exact_order": true,
+    "ord_b_p": 16,
+    "CM_non_alignment": true,
+    "scalar_tests": [
+      "0",
+      "1",
+      "57896044618658097711785492504343953926418782139537452191302581570759080747168",
+      "57896044618658097711785492504343953926418782139537452191302581570759080747169",
+      "115792089237316195423570985008687907852837564279074904382605163141518161494335",
+      "115792089237316195423570985008687907852837564279074904382605163141518161494336"
+    ],
+    "oracle_calls_per_recovery": 514,
+    "scope": "Six known-scalar tests of the reduction, NOT a compact evaluator for H"
+  }
+}

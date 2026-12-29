@@ -1,0 +1,627 @@
+\ifdefined\pdfinfoomitdate\pdfinfoomitdate=1\fi
+\ifdefined\pdftrailerid\pdftrailerid{}\fi
+\ifdefined\pdfsuppressptexinfo\pdfsuppressptexinfo=15\fi
+\ifdefined\pdfomitinfodict\pdfomitinfodict=1\fi
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype}
+\usepackage[margin=23mm,headheight=15pt,headsep=13pt,footskip=25pt]{geometry}
+\usepackage{booktabs,array,xcolor,fancyhdr,listings,float}
+\usepackage[hidelinks,pdfencoding=auto]{hyperref}
+\hypersetup{pdfauthor={},pdftitle={},pdfsubject={},pdfkeywords={},pdfcreator={},pdfproducer={}}
+\definecolor{ink}{HTML}{173247}
+\definecolor{accent}{HTML}{12645D}
+\definecolor{muted}{HTML}{536570}
+\definecolor{papergray}{HTML}{F3F5F6}
+\pagestyle{fancy}\fancyhf{}
+\fancyhead[L]{\small\sffamily\color{muted}MARKED NORMS AND SCALAR RECOVERY}
+\fancyhead[R]{\small\sffamily\color{muted}RESEARCH NOTE}
+\fancyfoot[C]{\small\sffamily\thepage}
+\renewcommand{\headrulewidth}{0.3pt}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\theoremstyle{remark}\newtheorem{remark}[theorem]{Remark}
+\newcommand{\F}{\mathbf F}
+\newcommand{\Z}{\mathbf Z}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\Span}{\operatorname{span}}
+\newcommand{\Norm}{\operatorname{Norm}}
+\newcommand{\ord}{\operatorname{ord}}
+\newcommand{\pop}{\operatorname{popcount}}
+\newcommand{\ceil}[1]{\left\lceil#1\right\rceil}
+\newcommand{\floor}[1]{\left\lfloor#1\right\rfloor}
+\setlength{\parskip}{2pt}
+\setlength{\emergencystretch}{2em}
+\widowpenalty=10000\clubpenalty=10000
+\lstset{basicstyle=\small\ttfamily,backgroundcolor=\color{papergray},frame=single,
+ rulecolor=\color{muted!25},columns=fullflexible,keepspaces=true,
+ xleftmargin=7pt,xrightmargin=7pt,framexleftmargin=5pt,framexrightmargin=5pt,
+ aboveskip=10pt,belowskip=10pt,breaklines=true,showstringspaces=false}
+\begin{document}
+\thispagestyle{empty}
+\noindent{\small\sffamily\bfseries\color{accent}FINITE FIELDS / ELLIPTIC CURVES / EXACT COMPUTATION}\par
+\vspace{9pt}
+\noindent{\fontsize{24}{28}\selectfont\bfseries\color{ink}
+Marked norms, cyclic carries,\\and exact scalar recovery\par}
+\vspace{7pt}
+\noindent{\large\color{muted}An oracle equivalence and sharp bounds for stable linear realizations}\par
+\vspace{10pt}\hrule\vspace{12pt}
+\begin{abstract}
+For an odd-order cyclic subgroup of an elliptic curve, consider the even mark
+$H([r]G)=\zeta^{r-c}+\zeta^{c-r}$, where $r$ is the representative in
+$\{0,\ldots,n-1\}$, $\zeta$ has odd order $b$ coprime to $n$, and
+$2c\equiv n\pmod b$. Two consecutive values of $H$ recover the oriented
+phase $\zeta^r$. Its multiplicative defect detects carries modulo $n$;
+repeated doubling then recovers $r$ with exactly
+$2(\lceil\log_2 n\rceil+1)$ calls to an exact evaluator for $H$.
+No discrete logarithm in the coefficient field is required. Separately,
+the Green equation for this mark forces every stable linear realization
+of the symmetric translation operator to have dimension at least
+$(n+1)/2$. The bound is exact. A degree-$16$ semilinear realization
+satisfies the corresponding bound $16d\ge(n+1)/2$.
+We give proofs, executable reduction pseudocode, operation counts,
+and reproducible checks on six finite-field fibres and specified
+secp256k1 parameters.
+\end{abstract}
+\vspace{4pt}
+\noindent\textbf{Scope.} This note proves an equivalence of exact computational tasks
+and an expansion theorem for a declared class of realizations. It does
+\emph{not} construct a low-cost evaluator for $H$, does not claim to solve
+an unknown discrete logarithm, and does not give a lower bound for
+unrestricted nonlinear arithmetic circuits.
+
+\section{Setting and the marked norm}
+Let $E/\F_q$ be the smooth projective curve
+\[
+ Y^2Z=X^3+7Z^3,\qquad O=(0:1:0),
+\]
+with characteristic different from $2,3,7$. Let
+$\Gamma=\langle G\rangle\subseteq E(\F_q)$ have odd order $n>1$ and put
+$m=(n-1)/2$. In the target fibres, $\Gamma=E(\F_q)$, $n$ is prime,
+$q\equiv1\pmod3$, and $k=\F_{q^{16}}$.
+Let $\zeta\in k$ have exact odd order $b>1$, with $\gcd(b,n)=1$.
+Choose the unique $c\in\{0,\ldots,b-1\}$ satisfying $2c\equiv n\pmod b$.
+In fact $c\ne0$.
+
+For $1\le j\le m$, set $P_j=[j]G$, $x_j=x(P_j)$, and
+$h_j=\zeta^{j-c}+\zeta^{c-j}$. Define
+\begin{align}
+ K_\Gamma(T)&=\prod_{j=1}^m(T-x_j),\label{eq:K}\\
+ M_H(T)&=\sum_{j=1}^m h_j\prod_{i\ne j}(T-x_i).\label{eq:M}
+\end{align}
+These products specify the mathematical objects; they are not instructions
+to build dense polynomials.
+
+\begin{proposition}[Marked norm and evaluation]\label{prop:norm}
+In $A=k[Z]/(K_\Gamma(Z))$, let the element $H_A$ have components $h_j$.
+For $\epsilon^2=0$,
+\begin{equation}
+ \Norm_{A/k}(T-Z+\epsilon H_A)=K_\Gamma(T)+\epsilon M_H(T).
+ \label{eq:norm}
+\end{equation}
+The roots $x_j$ are distinct, $K_\Gamma'(x_j)\ne0$, and
+$M_H(x_j)/K_\Gamma'(x_j)=h_j$.
+\end{proposition}
+\begin{proof}
+Equality of abscissas on a smooth short Weierstrass curve in odd
+characteristic implies equality of points up to sign. For indices in
+$\{1,\ldots,m\}$, $i\equiv\pm j\pmod n$ forces $i=j$.
+Thus $A\simeq\prod_{j=1}^m k$. The norm is
+$\prod_j(T-x_j+\epsilon h_j)$; expansion to first order gives
+\eqref{eq:norm}. At $T=x_j$, exactly one cofactor remains, and
+$K_\Gamma'(x_j)=\prod_{i\ne j}(x_j-x_i)\ne0$.
+\end{proof}
+
+Define $H:\Gamma\to k$ by this quotient away from $O$, and separately set
+$H(O)=\zeta^{-c}+\zeta^c$. This last value is a prescribed component,
+not an assertion about a removable pole of the affine quotient.
+For $0\le r\le n$, write
+\begin{equation}
+ h_r=\zeta^{r-c}+\zeta^{c-r}.
+ \label{eq:hr}
+\end{equation}
+The centre condition gives
+\begin{equation}
+ h_{n-r}=h_r\quad(0\le r\le n),\qquad h_n=h_0.
+ \label{eq:even}
+\end{equation}
+Consequently $H([r]G)=h_r$ for $0\le r<n$.
+One must reduce to these representatives before using the formula:
+the exponential sequence is not $n$-periodic in general.
+
+\section{Oriented phase and cyclic carries}
+The symmetry in \eqref{eq:hr} loses orientation in a single value.
+A second value at a translated point restores it without root extraction.
+
+\begin{theorem}[Two-value phase recovery]\label{thm:phase}
+Put $\eta=\zeta^c/(\zeta-\zeta^{-1})$. Then
+\begin{equation}
+ U(P)=\eta\bigl(H(P+G)-\zeta^{-1}H(P)\bigr)
+ \quad\Longrightarrow\quad U([r]G)=\zeta^r
+ \quad(0\le r<n).
+ \label{eq:phase}
+\end{equation}
+The formula is total, including at $O$ and $-G$.
+\end{theorem}
+\begin{proof}
+The constant denominator is nonzero, since an element of odd order
+$b>1$ cannot satisfy $\zeta^2=1$. Direct subtraction gives
+\[
+ h_{r+1}-\zeta^{-1}h_r=(\zeta-\zeta^{-1})\zeta^{r-c}.
+\]
+For $r=n-1$, the queried value $H(O)=h_0$ equals $h_n$ by
+\eqref{eq:even}; hence the same calculation applies at the cyclic seam.
+Multiplication by $\eta$ proves the assertion.
+\end{proof}
+
+Let $A_0=\zeta^n\ne1$. For representatives $r,s\in\{0,\ldots,n-1\}$,
+define $\kappa(r,s)=\lfloor(r+s)/n\rfloor\in\{0,1\}$. Then
+\begin{equation}
+ \frac{U([r]G)U([s]G)}{U([r+s]G)}=A_0^{\kappa(r,s)}.
+ \label{eq:carry}
+\end{equation}
+Thus $U$ is not a character of $\Gamma$: its multiplicative defect is
+exactly the cyclic carry. Nonvanishing of every value of $U$ makes the
+quotient meaningful. In particular,
+\begin{equation}
+ U(2P)=
+ \begin{cases}
+ U(P)^2,&2r<n,\\
+ A_0^{-1}U(P)^2,&2r\ge n,
+ \end{cases}
+ \qquad P=[r]G.
+ \label{eq:double}
+\end{equation}
+Since $A_0\ne1$, the two cases are distinguished by a field equality.
+
+\begin{theorem}[Exact oracle equivalence]\label{thm:recovery}
+With $G$ and $\zeta$ fixed, evaluation of $H$ and recovery of the unique
+$r\in\{0,\ldots,n-1\}$ with $Q=[r]G$ are deterministically reducible to
+one another with polynomial overhead in $\log q,\log n,\log b$.
+The reduction from $H$ uses exactly $2(\ell+1)$ oracle calls,
+where $\ell=\lceil\log_2n\rceil$, and does not take a discrete logarithm
+in $k$.
+\end{theorem}
+\begin{proof}
+Let $P_i=[2^i]Q=[r_i]G$, with $0\le r_i<n$. From \eqref{eq:double},
+the test $U(P_{i+1})=U(P_i)^2$ gives the bit
+$e_i=\lfloor2r_i/n\rfloor$. Set $B_0=0$ and
+\begin{equation}
+ r_{i+1}=2r_i-ne_i,\qquad B_{i+1}=2B_i+e_i.
+ \label{eq:rec}
+\end{equation}
+Induction gives $2^ir=nB_i+r_i$, so
+$B_i=\lfloor2^ir/n\rfloor$. Hence
+\[
+ \frac{nB_\ell}{2^\ell}\le r<\frac{n(B_\ell+1)}{2^\ell}.
+\]
+Because $n$ is odd and $n>1$, $n<2^\ell$; this interval has length
+less than one and contains $r$. Therefore
+\begin{equation}
+ r=\ceil{\frac{nB_\ell}{2^\ell}}.
+ \label{eq:round}
+\end{equation}
+Each of the $\ell+1$ phase values uses two calls to $H$.
+Conversely, a known $r$ gives $H(Q)$ directly from \eqref{eq:hr}
+by binary exponentiation, with exponents reduced modulo $b$.
+\end{proof}
+
+\begin{remark}[Repeated values do not defeat the reduction]
+No assumption $b>n$ is made. Although $H$ and even $U$ can take the
+same value at several group points, their values on the related inputs
+$P_i$ and $P_i+G$ expose all the carries. The theorem concerns an exact,
+error-free evaluator for the same fixed $G$ and $\zeta$ on every input.
+\end{remark}
+
+\section{Executable reduction and cost model}
+The following algorithm uses $H$ as a named oracle. It is not a
+construction of that oracle. All integer divisions in the final line
+are ordinary nonnegative integer operations.
+\begin{lstlisting}
+RecoverScalar(Q, G, n, zeta, b, H):
+    ell = bit_length(n - 1)
+    c   = (n * inverse_mod(2, b)) mod b
+    zi  = zeta^(b - 1)
+    eta = zeta^c / (zeta - zi)
+
+    Phase(P):
+        return eta * (H(CompleteAdd(P, G)) - zi * H(P))
+
+    R = Q
+    v = Phase(R)
+    B = 0
+    repeat ell times:
+        R = CompleteDouble(R)
+        w = Phase(R)
+        bit = 0 if w == v*v else 1
+        B = 2*B + bit
+        v = w
+    return (n*B + 2^ell - 1) // 2^ell
+\end{lstlisting}
+
+The group law is implemented with a complete branch atlas: return the
+other point when one input is $O$; return $O$ for inverse points; use
+$3x^2/(2y)$ for doubling otherwise; and use $(y_2-y_1)/(x_2-x_1)$
+when the abscissas differ. Denominators are nonzero in their active
+branches. A nonzero point in an odd-order subgroup has no order two,
+so $y=0$ cannot arise there. These branches implement the projective
+morphism; they do not assign arbitrary values at exceptional charts.
+
+\begin{table}[H]
+\centering
+\caption{Additional cost, excluding the oracle's internal operations.}
+\begin{tabular}{@{}lr@{}}\toprule
+Operation & Exact count\\\midrule
+Calls to $H$ & $2(\ell+1)$\\
+Point additions with $G$ & $\ell+1$\\
+Point doublings & $\ell$\\
+Multiplications in $k$, excluding squares & $2(\ell+1)$\\
+Squares in $k$ & $\ell$\\
+Subtractions in $k$ & $\ell+1$\\
+Equality tests in $k$ & $\ell$\\\bottomrule
+\end{tabular}
+\label{tab:cost}
+\end{table}
+
+To prepare $\zeta^{-1}$ and $\eta$, left-to-right binary powering,
+initialized at the leading bit, uses
+\[
+ \lfloor\log_2(b-1)\rfloor+\lfloor\log_2c\rfloor
+\]
+squares and
+\[
+ \pop(b-1)+\pop(c)-1
+\]
+multiplications, together with one subtraction and one inversion in $k$.
+Computing $c$ uses integer modular arithmetic. No field presentation
+or primitive root is constructed by this reduction: they are public
+inputs, as in the marked-norm problem.
+
+If the oracle has constructor cost $C_H$, evaluation cost $T_H$ and
+working space $M_H$, it is constructed once. The total is
+$C_H+2(\ell+1)T_H$ plus Table~\ref{tab:cost} and constant preparation.
+Extra storage is $O(1)$ field elements and group points, plus
+$O(\log n)$ bits; it is not an orbit table. The rolling integer $B$
+has at most $\ell$ bits. All costs are exact field/group operation
+counts, not processor-cycle measurements.
+
+A field-only formula for the carry bit is also available:
+\begin{equation}
+ e_i=\bigl(U(P_i)^2-U(P_{i+1})\bigr)^{q^{16}-1}\in\{0,1\}.
+ \label{eq:algebraicbit}
+\end{equation}
+It replaces each equality test by binary exponentiation, adding
+$O(\log q)$ field operations per bit. The final recovery still uses
+the bits as ordinary integers. This is not a claim that one arithmetic
+circuit over $k$ outputs the integer encoding without that convention.
+
+\section{The Green equation and compact operator syntax}
+Let $V=\operatorname{Map}(\Gamma,k)$ and define
+\[
+ (\tau f)(P)=f(P-G),\qquad D=\tau+\tau^{-1},\qquad
+ s=\zeta+\zeta^{-1},\qquad L=D-s.
+\]
+For $a\in\Gamma$, let $\delta_a$ be its indicator function.
+
+\begin{proposition}[Green equation]\label{prop:green}
+With
+\[
+ \Delta=(\zeta-\zeta^{-1})(\zeta^{-c}-\zeta^c)
+        =(\zeta-\zeta^{-1})\zeta^{-c}(1-\zeta^n)\ne0,
+\]
+one has
+\begin{equation}
+ LH=\Delta\delta_O.
+ \label{eq:green}
+\end{equation}
+The operator $L$ is invertible on $V$.
+\end{proposition}
+\begin{proof}
+The exponential recurrence $h_{r+1}+h_{r-1}=sh_r$ holds away from the
+cyclic seam; \eqref{eq:even} also handles $r=n-1$. At $r=0$ its defect
+is $2h_1-sh_0=\Delta$. Both factors displayed in $\Delta$ are nonzero.
+In $k[\tau]/(\tau^n-1)$,
+\[
+ L=\tau^{-1}(\tau-\zeta)(\tau-\zeta^{-1}).
+\]
+For any scalar $a$,
+\[
+ (\tau-a)\sum_{r=0}^{n-1}a^{n-1-r}\tau^r=1-a^n.
+\]
+For $a=\zeta^{\pm1}$ this scalar is nonzero, so both factors are
+invertible. This proof does not divide by $n$.
+\end{proof}
+
+As an operator identity,
+\begin{equation}
+ \Delta L^{-1}
+ =\sum_{r=0}^{n-1}h_r\tau^r
+ =\zeta^{-c}S_n(\zeta\tau)+\zeta^cS_n(\zeta^{-1}\tau),
+ \qquad S_d(X)=\sum_{r=0}^{d-1}X^r.
+ \label{eq:compact}
+\end{equation}
+The first equality follows by multiplying by $L$ and comparing cyclic
+coefficients; the second is a geometric sum.
+For $G_d(a)=S_d(a\tau)$, the identities
+\[
+ G_{u+v}(a)=G_u(a)+a^u\tau^uG_v(a),\qquad
+ a^{u+v}=a^ua^v
+\]
+produce a logarithmic-size operator DAG along a binary addition chain.
+Full coefficient support therefore does not imply linear circuit size.
+
+However, applying the doubling identity to $\delta_O$ at a point gives
+\[
+ (G_{2d}(a)\delta_O)(Q)
+ =(G_d(a)\delta_O)(Q)+a^d(G_d(a)\delta_O)(Q-[d]G).
+\]
+The two subexpressions are evaluated at different arguments. Eager
+expansion to length $n$ has the distinct leaves $Q-[r]G$, $0\le r<n$.
+That is a property of this evaluation procedure, not a universal
+arithmetic-circuit lower bound.
+
+\section{Sharp expansion in stable linear realizations}
+We now specify a class in which a precise lower bound is possible.
+This formulation uses the same cyclic-module viewpoint as the cocycle
+rank method in \cite{cocycle}, but proves the required bound directly.
+
+\begin{definition}[Stable linear realization]
+A $d$-coordinate realization consists of functions $F_1,\ldots,F_d$
+in $V$, constants $\lambda_j,B_{ij}\in k$ independent of the input
+point, and identities
+\begin{equation}
+ H=\sum_j\lambda_jF_j,\qquad DF_i=\sum_jB_{ij}F_j.
+ \label{eq:realization}
+\end{equation}
+Neither the degrees of the $F_i$ nor the way they are initially
+computed are restricted. The restriction is the linear readout and
+closure under the fixed operator $D$ with constant coefficients.
+\end{definition}
+
+\begin{theorem}[Exact minimum dimension]\label{thm:dimension}
+Every realization \eqref{eq:realization} has
+\begin{equation}
+ d\ge m+1=\frac{n+1}{2}.
+ \label{eq:dimension}
+\end{equation}
+This minimum is attained as an abstract linear realization.
+\end{theorem}
+\begin{proof}
+Let $W=\Span_k\{F_1,\ldots,F_d\}$. Then $H\in W$ and $DW\subseteq W$.
+By \eqref{eq:green},
+$e_0:=\delta_O=\Delta^{-1}(D-s)H\in W$.
+Set $e_r=\delta_{[r]G}+\delta_{[-r]G}$ for $1\le r\le m$.
+One has $e_1=De_0$. If $m\ge2$, then
+\[
+ e_2=De_1-2e_0,
+ \qquad e_{r+1}=De_r-e_{r-1}\quad(2\le r<m).
+\]
+Hence every $e_r$ lies in $W$. Their supports are disjoint nonempty
+inversion orbits, so the $m+1$ functions are linearly independent.
+Therefore $d\ge\dim_kW\ge m+1$.
+Conversely, all even functions on $\Gamma$ form a $D$-stable space
+of dimension $m+1$ containing $H$.
+\end{proof}
+
+\begin{corollary}[Full translation closure]
+If the second identity in \eqref{eq:realization} instead requires
+$\tau F_i=\sum_jB_{ij}F_j$, then $d\ge n$, and the bound is sharp.
+\end{corollary}
+\begin{proof}
+On the finite-dimensional invariant space, $\tau^n=1$ implies
+$\tau^{-1}=\tau^{n-1}$. Thus \eqref{eq:green} puts $\delta_O$ in it.
+Its $n$ translates are the independent point indicators. The entire
+space $V$ attains the bound.
+\end{proof}
+
+These statements locate the expansion in the closure
+$H\mapsto\delta_O\mapsto e_1\mapsto\cdots\mapsto e_m$.
+If the realization materializes an explicit state vector, it needs
+at least $m+1$ field slots and at least $m+1$ slot writes to materialize
+it. These are storage and access bounds, not multiplication counts
+inferred from a dense polynomial. A compact recipe for a state is not
+its explicit materialization.
+
+\begin{theorem}[Degree-$16$ semilinear closure]\label{thm:semi}
+Suppose $k=\F_{q^{16}}$, the readout for $H$ remains $k$-linear, and
+\begin{equation}
+ DF_i=\sum_{j=1}^d\sum_{t=0}^{15}B_{ijt}F_j^{q^t},
+ \qquad B_{ijt}\in k.
+ \label{eq:semi}
+\end{equation}
+Then $16d\ge m+1$. If $D$ is replaced by $\tau$ in
+\eqref{eq:semi}, then $16d\ge n$.
+\end{theorem}
+\begin{proof}
+Take $W=\Span_k\{F_j^{q^t}:1\le j\le d,\ 0\le t<16\}$.
+The operators $D$ and $\tau$ commute with pointwise Frobenius, and
+$F_j^{q^{16}}=F_j$. Applying Frobenius to \eqref{eq:semi} shows that
+$W$ is stable under the stated operator. It contains $H$ and has
+dimension at most $16d$. Apply the preceding results.
+\end{proof}
+
+The class excludes arbitrary nonlinear state updates, nonlinear
+readouts, and input-dependent transition matrices. The bounds do not
+exclude succinct high-degree nonlinear formulas. This distinction is
+consistent with the explicit circuit-model limitations in \cite{rigidity}.
+
+\section{Uniformity, representatives and exceptional charts}
+All algebraic identities above are valid over the following base:
+a commutative ring $R$ in which $42b$ is invertible, a unit $\zeta$
+with $\zeta^b=1$, and the further localization in which
+$\zeta-\zeta^{-1}$ and $1-\zeta^n$ are units. Let the smooth cubic
+$E_R$ contain a closed constant cyclic subgroup scheme
+$\Gamma\simeq(\Z/n\Z)_R$ with marked generator $G$.
+The rank-$m$ algebra of its nonzero inversion orbits is finite
+\'{e}tale. Its abscissa sections are pairwise separated; equivalently,
+the factors $x_i-x_j$ are units on this base. Proposition~\ref{prop:norm}
+can also be read after explicitly restricting to that separation locus.
+Norm formation commutes with base change, so the product proof descends.
+
+The phase and Green identities are Laurent-polynomial identities in
+$\zeta$ and identities in the constant subgroup algebra. The closure
+proof exhibits $m+1$ independent indicator sections. No inversion of
+$n$ is used in these arguments. The integer-recovery procedure is then
+applied on finite-field fibres, where equality is decidable; it is not
+asserted to be an integer-valued morphism on an arbitrary base ring.
+
+Changing $c$ by a multiple of $b$ changes nothing. The values of $H$
+are independent of replacing a nonzero index by its negative, whereas
+$U$ is deliberately oriented relative to the marked generator $G$.
+Changing $G$ changes the coordinate system and is not an invariance
+claimed here. A field embedding transports $\zeta,H,\eta,U$ together.
+All identities and equality tests are preserved, so the recovered
+integer is unchanged by a different presentation of the coefficient field.
+
+The point $O$ is included by its separate prescribed value. Other
+exceptional addition charts are handled by the complete group law
+from Section~3. The split-algebra proof uses no rational addition
+formula. Thus poles of intermediate affine charts do not invalidate
+the pointwise identities.
+
+\section{Independent finite checks}
+The accompanying standard-library Python program implements polynomial
+arithmetic in $\F_q[u]/(u^{16}+au+d)$, complete curve addition, and the
+reduction in Section~3. For each small fibre it constructs an independent
+reference oracle by enumeration \emph{only for testing}. The reduction
+itself is not given the hidden index or the reference labels.
+
+\begin{table}[H]
+\centering\small
+\caption{All-point checks on the six prescribed fibres.}
+\begin{tabular}{@{}rrrrrr@{}}\toprule
+$q$ & $n$ & $G$ & $b$ & $c$ & $H$ calls\\\midrule
+67 & 79 & $(2,22)$ & 1153 & 616 & 16\\
+79 & 67 & $(1,18)$ & 97 & 82 & 16\\
+349 & 313 & $(2,109)$ & 449 & 381 & 20\\
+733 & 691 & $(6,174)$ & 337 & 177 & 22\\
+967 & 907 & $(1,88)$ & 10529 & 5718 & 22\\
+97 & 79 & $(1,28)$ & 51 & 14 & 16\\\bottomrule
+\end{tabular}
+\end{table}
+
+For reproducibility, the field polynomials used in this order are
+\[
+ u^{16}+u+6,\quad u^{16}+u+1,\quad u^{16}+u+2,\quad
+ u^{16}+u+16,\quad u^{16}+u+1,\quad u^{16}+u+19.
+\]
+The roots are obtained by raising $u+t$ to $(q^{16}-1)/b$, with $t=0$
+in the first five fibres and $t=6$ in the control. Irreducibility and
+exact order are checked. In total, all $2{,}136$ group points pass
+the Green equation, phase identity and scalar-recovery tests.
+
+Each fibre satisfies $q^{16}\equiv1\pmod b$ and $q^8\not\equiv1\pmod b$;
+these two checks prove $\ord_b(q)=16$. The two least nonnegative roots
+of $X^2+X+1\pmod n$ are, respectively,
+\[
+ (23,55),\ (29,37),\ (98,214),\ (253,437),\ (384,522),\ (23,55).
+\]
+For the first five fibres neither chosen lift is congruent to
+$\pm q^t\pmod b$ for any $0\le t<16$. The control has
+$23\equiv-97^3\pmod{51}$ and $55\equiv97^{12}\pmod{51}$.
+The lift convention is essential: a residue class modulo $n$ has no
+canonical reduction modulo the coprime integer $b$.
+No theorem in this note relies on either alignment or nonalignment.
+
+\subsection{The specified secp256k1 specialization}
+Use the standard base point, with hexadecimal affine coordinates
+\begin{lstlisting}
+Gx = 79BE667EF9DCBBAC55A06295CE870B07029BFCDB2DCE28D959F2815B16F81798
+Gy = 483ADA7726A3C4655DA4FBFC0E1108A8FD17B448A68554199C47D08FFB10D4B8
+\end{lstlisting}
+and the parameters
+\begin{lstlisting}
+p = 0xFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F
+n = 115792089237316195423570985008687907852837564279074904382605163141518161494337
+b = 733750304412278613618480432299585967297642727005020058270749377485
+c = 133669331655928231969945216350211556761951350162797964873188446181
+\end{lstlisting}
+Long integers in the listings are single integers, even when wrapped.
+The hypotheses on the curve and subgroup are those of the stated
+specialization. The verifier checks the curve equation and $[n]G=O$;
+it does not present these two checks alone as a primality certificate.
+
+Let $f(u)=u^{16}+u+9$. The exact checks
+\[
+ u^{p^{16}}\equiv u\pmod f,\qquad
+ \gcd(f,u^{p^8}-u)=1
+\]
+prove irreducibility by the finite-field criterion for degree $16$.
+Thus $k=\F_p[u]/(f)$ is a field. The canonical test choice
+\[
+ \zeta=u^{(p^{16}-1)/b}
+\]
+has exact order $b$: the verifier checks $\zeta^b=1$ and
+$\zeta^{b/\ell}\ne1$ for every prime factor $\ell$ of $b$.
+It also checks $\ord_b(p)=16$ and nonalignment of both least CM lifts.
+
+Here $\ell=256$, so the reduction uses exactly $514$ calls to $H$,
+$257$ additions with $G$ and $256$ doublings. The explicit-state bound is
+\begin{lstlisting}
+m + 1 = 57896044618658097711785492504343953926418782139537452191302581570759080747169
+\end{lstlisting}
+while the semilinear bound is
+\begin{lstlisting}
+d >= 3618502788666131106986593281521497120401173883721090761956411348172442546699
+\end{lstlisting}
+The reduction is tested on the six known scalars
+$0,1,(n-1)/2,(n+1)/2,n-2,n-1$. Reference oracle entries are generated
+from those known scalars. These are regression tests of the reduction,
+not solutions of six unknown discrete logarithms and not a compact
+construction of $H$.
+
+\section{Relation to the supplied source material}
+The marked cofactor identity is the split first-order norm identity
+used in \cite{marked}. Its role here is to identify exactly the
+function to which the phase formula applies. The cyclic quotient-module
+viewpoint in \cite{cocycle} motivates the stable-space formulation,
+but Theorem~\ref{thm:dimension} is proved without importing a matrix-rank
+claim as a general circuit lower bound. The distinction between degree
+and circuit length is explicit in \cite{rigidity}.
+
+The inspected formal modules in \cite{formal} supply algebraic identities
+for elliptic-curve addition and torsion characters. In particular,
+\texttt{TorsionCharacters.lean} defines a character using
+\texttt{Function.invFun}. This is an abstract coordinate choice, not a
+complexity bound for coordinate recovery. No unverified global theorem
+from that formalization is needed in the proofs above, and no claim is
+made here that its entire dependency tree has been rebuilt or audited.
+
+\paragraph{Conclusion.}
+The oriented phase and its carries give an explicit bridge
+\[
+ \text{marked norm values}\ \longrightarrow\ \zeta^r\
+ \longrightarrow\ \text{cyclic carry bits}\ \longrightarrow\ r.
+\]
+Separately, every stable linear realization of the symmetric translation
+operator expands to the full space of even functions. The result gives
+both a precise computational equivalence and a sharp expansion theorem
+inside the declared class. A low-cost nonlinear evaluator for $H$ is
+not supplied by this note.
+
+\begingroup\raggedright
+\begin{thebibliography}{9}\small
+\bibitem{marked}
+\emph{Sharp jet orders for marked norms on colliding plane branches}.
+Selected papers in algebra, combinatorics and mathematical computation,
+Volume II, Paper 15. Source: \texttt{volume-ii/15\_marked\_norms.tex}.
+\bibitem{cocycle}
+\emph{Exact matrix ranks of additive cocycles on finite cyclic groups}.
+Same collection, Volume II, Paper 19.
+Source: \texttt{volume-ii/19\_cocycle\_ranks.tex}.
+\bibitem{rigidity}
+\emph{Rigidity of univariate circuits at the degree bound}.
+Same collection, Volume I, Paper 05.
+Source: \texttt{papers/05\_rigid\_circuits.tex}.
+\bibitem{formal}
+\emph{gln}, formal source repository, revision
+\texttt{9924a353b78b2920c20fdf585ae0e302d6206451}.
+Modules \path{AbelianVarieties/EllipticCurves/VeluSum.lean} and
+\path{Results/AllFields/AbelianVarieties/TorsionCharacters.lean}.
+\end{thebibliography}
+\endgroup
+\end{document}
